@@ -82,6 +82,63 @@ This article must not invite illicit drug experimentation, medication omissions 
 - https://www.nice.org.uk/guidance/ng87/chapter/recommendations
 - https://www.jacc.org/doi/10.1016/j.jacc.2021.07.053
 
+## When a nerve fires, what reaches the next cell in time?
+
+*Research update for review · 15 December 2026 · General science*
+
+Imagine that two nerve terminals receive the same pair of electrical impulses. One releases a sharp pulse of dopamine after each impulse. The other releases the same total amount spread across the gap. A slow measurement could give the same reading for both. Could a nearby cell tell the two signals apart?
+
+That depends on what the receiving cell is doing. A process that responds to sustained exposure could cope well. One that needs a distinct change alongside another input could miss the first event or merge the two. This example is a thought experiment. Researchers have found several of its component mechanisms in real neurons.
+
+### A vesicle can be close to the membrane and still fail to release
+
+A vesicle is a tiny membrane-bound packet of transmitter. Docking places it next to the cell membrane. Priming prepares it to fuse. These steps overlap at the molecular level. Seeing a docked vesicle tells us little about how readily it will fuse when calcium arrives.
+
+The proteins syntaxin-1, SNAP-25 and synaptobrevin-2 (VAMP2) form a neuronal **SNARE complex**. Their assembly helps bring the membranes together. Munc13 and Munc18-1 help organise that assembly. Synaptotagmin-1 senses calcium and helps trigger fast release. Complexins help regulate when fusion happens. Changes at several points can produce a weak first response. [Molecular review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9490555/) · [Experiments on dopamine release sites](https://pubmed.ncbi.nlm.nih.gov/34767769/)
+
+**Human cells in culture.** Researchers engineered human glutamate-releasing neurons to carry the SNAP25 I67N variant. The electrical properties they measured were largely preserved. The estimated probability of release fell. During repeated stimulation, responses fell less steeply relative to the first response than in controls. Eight seconds after a burst, a test response reached about 140–150% of the altered cells’ own starting response. That comparison cannot establish superior performance against healthy cells. [Østergaard and colleagues, Figure 5](https://academic.oup.com/brain/article/148/9/3300/8105786)
+
+**Timing can change independently.** In cultured hippocampal neurons, researchers tested a different variant, SYT1 P401L. They found an increase in delayed release with the synchronous component preserved in their analysis. Extra late release can therefore appear without any corresponding loss of early release. Counting the delayed events alone would give a misleading picture. [Experimental study of SYT1 P401L](https://pmc.ncbi.nlm.nih.gov/articles/PMC11371641/)
+
+**Dopamine in mice.** Removing synaptotagmin-1 from dopamine neurons severely impaired fast release in brain slices. Average extracellular dopamine sampled over minutes in living mice was relatively well preserved. A later study also detected fluctuations in living mice after this manipulation. The recording method and preparation matter when deciding what a fast signal has lost. [Fast dopamine release study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7319770/) · [Follow-up in living mice, Extended Data Fig. 6](https://www.nature.com/articles/s41586-024-08038-z)
+
+### What can one event leave behind?
+
+There are at least three ways for an earlier input to affect a later response.
+
+1. **The terminal changes.** Residual calcium can make another release more likely. Using ready vesicles can have the opposite effect. In mouse dopamine terminals, synaptotagmin-7 helps sustain release during bursts. Removing it made the response decline more sharply. [Lebowitz and colleagues, 2024](https://pubmed.ncbi.nlm.nih.gov/38365841/)
+2. **The chemical signals overlap.** Dopamine spreads locally and transporters remove it. Closely spaced signals may overlap where the same receptors can detect them. The molecules carry no label identifying which action they belong to. In mouse striatum, researchers observed local dopamine responses along dendrites and different timing across pathways activated through the same D2 receptor type. [Liu and colleagues, 2021](https://pubmed.ncbi.nlm.nih.gov/33837376/) · [Yee and colleagues, 2025](https://pubmed.ncbi.nlm.nih.gov/40638729/)
+3. **The circuit changes how it responds.** In a mouse task, a larger reward-related dopamine pulse shifted the next movement earlier. A smaller pulse shifted it later. The next attempt came 10–60 seconds afterwards. The researchers proposed a change in how readily neurons respond to input. The experiment did not establish that dopamine remained outside cells throughout the interval. [Hamilos and colleagues, 2026](https://pubmed.ncbi.nlm.nih.gov/43127041/)
+
+The useful timing window depends on the job. In one mouse brain-slice experiment, dopamine promoted growth of a small dendritic spine when it arrived roughly 0.3–2 seconds **after** glutamate input. A delay was part of the effective sequence. That window applies to this particular change in a synapse. It cannot set the deadline for starting a movement or retrieving a word. [Yagishita and colleagues, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4225776/)
+
+### Which functions might be vulnerable?
+
+High demand can mean a tight deadline, a long run of repeated signals or a need to distinguish two events close together. They make different predictions. A weak first response might improve with repetition. A shortage of ready vesicles could allow a strong start followed by declining output. A broad pulse could support a sustained response while obscuring a second cue.
+
+An important counterexample comes from mice with a disrupted dopamine release-site protein called RIM. Rapid dopamine fluctuations were severely reduced. The mice retained spontaneous movement and could learn some cue distinctions, yet pursued rewards less vigorously. This illustrates how functions can separate within a circuit. It gives us no basis to rank those functions by biological importance or to assume that one receives another’s unused dopamine. [Mouse study in Nature, 2024](https://pubmed.ncbi.nlm.nih.gov/39415006/)
+
+### A test for the MJB model
+
+**Proposed simulation.** Compare trials with the first cue alone, the second alone, both cues and neither cue. Vary the gap. Keep the second input identical whenever present. Log which input generated each release, then hide those labels from the simulated receiver. Compare equal total release with different timing as well as genuinely reduced release.
+
+| Observation | What to check next |
+| --- | --- |
+| The first cue alone produces a response during the missing second cue’s window | Check whether fusion occurred late, dopamine cleared slowly or the receiver remained active. |
+| A second cue is needed for an enhanced response | Check whether the second input triggered more fusion or the receiver responded more strongly to the same amount. |
+| Early release is low and the total stays low even over a longer window | Separate fewer fusion events from less transmitter per event. |
+| The first response is preserved but later responses fade | Check recovery after a pause, vesicle availability, calcium entry and feedback inhibition. |
+
+Measure absolute responses as well as ratios. A second response can look impressive when divided by a weak first one. Keep failures in the analysis. If the simulated receiver responds identically after timing changes at equal total release, that result weighs against a timing explanation for that particular task.
+
+### What this can tell us about pain and ADHD
+
+Pain itself can change how the trunk muscles work. In experiments inducing lumbar pain, changes varied with the movement or postural challenge. Guarding can then alter how someone moves. A snapshot cannot tell us which change came first. [Systematic review of human experiments](https://pubmed.ncbi.nlm.nih.gov/36730706/)
+
+One PET study found a different dopamine response to painful stimulation in people with fibromyalgia. PET cannot identify the fusion timing of individual vesicles. A clinical diagnosis, an observed movement strategy and a molecular mechanism answer different questions. NICE recognises that chronic primary and secondary pain may coexist. [Wood and colleagues, 2007](https://pubmed.ncbi.nlm.nih.gov/17610577/) · [NICE NG193](https://www.nice.org.uk/guidance/ng193/chapter/recommendations)
+
+Rare disorders of release machinery show what is biologically possible. Neither a pattern of strengths and difficulties nor a response to medication identifies an individual fusion defect. Establishing its relevance to ADHD would require independent evidence connecting a defined cellular change to a reproducible difficulty in a specified circuit and task. [Clinical SNAP25 cohort](https://pubmed.ncbi.nlm.nih.gov/33299146/) · [ADHD rare-variant study](https://pubmed.ncbi.nlm.nih.gov/41224997/)
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
