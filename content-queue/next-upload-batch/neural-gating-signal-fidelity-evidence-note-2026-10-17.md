@@ -185,6 +185,35 @@ Researchers could specify in advance how they will compare the change from early
 
 The immediate gain is a more precise account of when people encounter difficulty. Connecting that pattern to a particular biochemical pathway would require separate evidence linking the pathway to the task and showing that it explains the results better than simpler alternatives.
 
+### Does a lower pulse mean the same work got easier?
+
+*Evidence extension for Open research questions, Q4 and Q5. General science only. Held for editorial review, 16 December 2026.*
+
+Imagine two visits to a research clinic. A volunteer pedals a stationary bike at the same power for the same length of time. On the second visit the highest pulse is 12 beats per minute lower. Has exercise become easier?
+
+| Illustrative readings in beats per minute | Seated before starting | Peak during the task | Rise from the start |
+|---|---:|---:|---:|
+| Visit A | 84 | 132 | 48 |
+| Visit B | 72 | 120 | 48 |
+
+The entire difference was present before the pedals moved. The rise was identical. We still need to ask how hard the cycling felt and how soon the volunteer could carry on with the rest of their day. If we want to know how quickly the pulse rose, we also need readings during the task.
+
+#### Three ways to measure a pulse
+
+- **At rest.** A [meta-analysis of ten adult ADHD trials](https://pubmed.ncbi.nlm.nih.gov/22796229/) found an average increase of 5.7 beats per minute with stimulants compared with placebo. Most trials were short and studied long-acting preparations.
+- **Across the day.** An [observational wearable study](https://pubmed.ncbi.nlm.nih.gov/43072172/) followed 104 adults with usable data both off medication and on stable stimulant treatment. Daytime mean pulse was 2.46 beats per minute higher on medication. A daytime average includes the activities people do.
+- **At maximum effort.** In a [cross-sectional treadmill study](https://pubmed.ncbi.nlm.nih.gov/25840827/), 245 people taking stimulants reached a lower average peak pulse than 735 matched people who did not take them. Estimated aerobic capacity showed no statistically significant difference. More stimulant users met the study definition of an unusually limited heart-rate rise. The authors left its clinical significance open.
+
+The studies measured different things in different people. Subtracting one result from another would tell us little about any individual's response. The treadmill comparison cannot tell us what changed when someone began medication.
+
+#### A more useful comparison
+
+For a study of everyday function, record the starting posture and pulse, the pace and amount of work, support or breaks, perceived effort, and time until the next activity is possible. Include people who had to stop early. Record time since waking, medication timing and symptoms. When using a wrist device, flag periods of arm movement. [Wearable validation research](https://pmc.ncbi.nlm.nih.gov/articles/PMC8273688/) shows that some movements introduce substantial error.
+
+If pulse settles quickly but the participant remains exhausted, report both outcomes. A time limit on recovery measurements can hide a cost that appears later. Tracking these outcomes cannot identify a molecular cause.
+
+These examples are for interpreting research. There is no need to attempt a maximal effort test or change treatment at home. [NICE recommendations 1.8.9–1.8.11](https://www.nice.org.uk/guidance/ng87/chapter/Recommendations#maintenance-and-monitoring) describe clinical pulse and blood pressure monitoring during ADHD treatment.
+
 ## Could many ADHD genes affect a few shared processes?
 
 *Evidence extension for Genetics, layers 2 and 5, linked to Open research questions Q2 and Q5. Staged for review on 16 December 2026.*
