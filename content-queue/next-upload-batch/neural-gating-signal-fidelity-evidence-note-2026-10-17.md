@@ -7,6 +7,7 @@ publication: not-authorised
 integration_targets:
   - guidebook/content/pages/60-03-nerve-pain.md
   - guidebook/content/pages/11-how-medicines-act.md
+  - guidebook/content/pages/32-genetics.md
   - guidebook/content/pages/37-open-questions.md
 purpose: "Extend existing pages, do not create a duplicate standalone article"
 ---
@@ -183,6 +184,50 @@ This is an example of compensation in a specific mouse preparation. It offers no
 Researchers could specify in advance how they will compare the change from early to late blocks between groups. They should report the starting levels too, account for practice and speed–accuracy trade-offs, and consider sleep, pain, task difficulty and medication timing. A study that finds stable pace, accuracy, effort and recovery under comparable demand should count against a hidden-cost explanation in that setting.
 
 The immediate gain is a more precise account of when people encounter difficulty. Connecting that pattern to a particular biochemical pathway would require separate evidence linking the pathway to the task and showing that it explains the results better than simpler alternatives.
+
+## Could many ADHD genes affect a few shared processes?
+
+*Evidence extension for Genetics, layers 2 and 5, linked to Open research questions Q2 and Q5. Staged for review on 16 December 2026.*
+
+Suppose a nerve cell sends a weaker signal than expected. It might have fewer packets of transmitter ready to release. It might have trouble getting those packets to the right place. Or the next cell might respond less strongly to exactly the same amount of transmitter. The final measurement could look similar in all three cases.
+
+Genetics can help us choose between these ideas. The first challenge is working out how many independent clues we have.
+
+### How 39 regions became 204 candidate genes
+
+A **locus** is a region of the genome. When researchers find a statistical association in a region, several nearby genetic differences may travel together through families. The strongest signal can help locate a region while leaving the relevant gene uncertain. Some differences affect when or where a gene is active.
+
+The [2023 ADHD study](https://www.nature.com/articles/s41588-022-01285-8) described in the guidebook identified 27 regions and highlighted 76 genes. A [2025 study combining childhood symptoms and ADHD diagnoses](https://www.nature.com/articles/s41588-025-02295-y) used several ways of interpreting its results.
+
+| What the researchers counted | Result |
+|---|---|
+| Leading DNA markers | 43 |
+| Independent regions represented by those markers | 39 |
+| Genes mapped to those regions using a tool called FUMA | 204 |
+| Genes supported in a separate statistical analysis called MAGMA | 64 |
+| Possible effector genes prioritised by a method called FLAMES | 22 |
+
+Fourteen of the 22 were also among the 64. These lists overlap. If six genes near one marker all look relevant to a theory, counting them as six independent discoveries would inflate the apparent support. The results also depend on the test used. One broad analysis of gene sets found none that passed correction for the number of comparisons. A more focused analysis reported signals involving the receiving side of synapses. [Full paper, pages 2428–2429](https://pure.amsterdamumc.nl/ws/portalfiles/portal/156871289/Genome-wide-association-meta-analysis-of-childhood-adhd-symptoms-and-diagnosis-identifies-new-loci-and-potential-effecto.pdf#page=5)
+
+### A shared process worth testing
+
+A [separate study of rare variants](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823435/) implicated MAP1A, ANO8 and ANK2. In two types of human cells grown in the laboratory, researchers found 36 proteins associated with more than one of the three proteins. That gives researchers specific connections to examine.
+
+One possible theme is **where things are inside a cell**. MAP1A helps organise microtubules, structures that also act as tracks for transport. ANO8 helps organise calcium-signalling proteins where two membranes come close together. ANK2 produces ankyrin-B, which helps link several kinds of cargo to the machinery that moves them. [Calcium signalling study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6576175/) · [Transport study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4274267/)
+
+In mouse neurons, loss of ankyrin-B disrupted the movement of mitochondria, lysosomes, endosomes and cargo associated with transmitter release. Those structures help supply energy, break down material and recycle cellular components. Movement problems could affect several jobs at once. A measurement of the total amount of each component in a cell might miss a local shortage.
+
+There are limits to this argument. The ANK2 signal in the human genetic study came mainly from participants who also had autism or intellectual disability. The mouse experiment did not establish which effects of human variants matter for attention. Neither result identifies the cause of an individual’s symptoms.
+
+### What would challenge a release-first explanation?
+
+Consider the cell receiving the signal. One of the 22 prioritised genes, CTNNA2, encodes a protein that helps stabilise small projections where many incoming connections form. In another line of research, studies of SORCS3 implicated the sorting of receptors on the receiving side. Experiments on these proteins give a useful rival prediction. Transmitter release could be preserved while the receiving cell responds differently. [Dendritic spine experiments](https://pubmed.ncbi.nlm.nih.gov/15034585/) · [Receptor sorting experiments](https://pubmed.ncbi.nlm.nih.gov/24069373/)
+
+A useful research comparison would measure how much cargo reaches a nerve ending, how much transmitter comes out, and how strongly the next cell responds to a matched signal. If delivery is normal but release falls, attention shifts towards the release mechanism. If both are normal, the receiving side deserves closer inspection.
+
+There is also a statistical test for the broader idea. Define the proposed processes before examining which genes fit. Compare them with other explanations, including development and changes in receiving cells. Account for gene size, expression and how extensively researchers have studied each protein. Repeat the analysis after removing the genes that inspired the theory, then check whether the pattern holds in an independent sample.
+
+If the pattern disappears when a few favourite genes are removed, it may still describe an important mechanism for a subgroup. The evidence for a common explanation would be weaker. That distinction determines which people and outcomes a future study should include.
 
 ## Integration instructions
 
