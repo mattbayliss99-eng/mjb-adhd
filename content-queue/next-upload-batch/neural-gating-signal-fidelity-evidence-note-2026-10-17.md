@@ -139,6 +139,51 @@ One PET study found a different dopamine response to painful stimulation in peop
 
 Rare disorders of release machinery show what is biologically possible. Neither a pattern of strengths and difficulties nor a response to medication identifies an individual fusion defect. Establishing its relevance to ADHD would require independent evidence connecting a defined cellular change to a reproducible difficulty in a specified circuit and task. [Clinical SNAP25 cohort](https://pubmed.ncbi.nlm.nih.gov/33299146/) · [ADHD rare-variant study](https://pubmed.ncbi.nlm.nih.gov/41224997/)
 
+## Can a good start hide the cost of keeping going?
+
+*Evidence extension for Open research questions, Q5. Cross-reference Q2 on vesicle storage and Q4 on physical effort. General science only. Held for editorial review, 16 December 2026.*
+
+Two people complete 80 out of 100 items correctly. One manages 40 in each half. The other gets 48 right in the first half and 32 in the second. A single score has lost the most useful difference between them.
+
+There is a second problem. Imagine that both people manage 40 in each half, but one slows down to protect accuracy and needs longer to recover. Splitting the score in half still misses something important. To understand performance under sustained demand, a study has to record what a person does, the effort involved and what happens afterwards.
+
+### What the human ADHD evidence shows
+
+A [meta-analysis of 47 studies in children](https://pmc.ncbi.nlm.nih.gov/articles/PMC3664643/) looked at continuous performance tests, which typically ask someone to identify a target repeatedly among other signals. The authors found large differences in overall performance between groups. Only a handful of studies reported how performance changed over time. In those studies the differences in decline were small to moderate. How easily participants could distinguish targets from distractions may have influenced the result.
+
+A [study of children and adults](https://pubmed.ncbi.nlm.nih.gov/18400983/) illustrates why that distinction matters. The groups with ADHD performed less well overall. Performance fell over time, but the researchers found no evidence that it fell faster in people with ADHD. A universal theory of faster exhaustion would struggle to explain this result. The experiment leaves open whether particular tasks or groups show a different pattern.
+
+### Two ways for a neuron to meet rising demand
+
+Every time a nerve cell fires, it spends energy restoring the distribution of charged particles across its membrane. Packaging chemical messengers and recovering the little sacs that carry them also cost energy. How does the cell increase supply as the work increases?
+
+Calcium can help in at least two places. It can enter mitochondria through a gate called the mitochondrial calcium uniporter, or MCU. Inside, it can stimulate enzymes involved in energy production. Calcium outside the mitochondrial matrix can also activate a carrier in the **malate–aspartate shuttle**. This route moves electrons from one side of the inner mitochondrial membrane to the other by exchanging molecules. It allows mitochondria to use part of the energy released as the cell breaks down glucose. [Calcium signalling experiments](https://pubmed.ncbi.nlm.nih.gov/19129175/) · [Shuttle review](https://onlinelibrary.wiley.com/doi/full/10.1002/jimd.12402)
+
+These routes overlap. Both can provide NADH inside mitochondria. The respiratory chain receives electrons from this NADH through complex I. If the limiting step lies there, making more NADH available may do little. Another shuttle, based on glycerol-3-phosphate, feeds electrons into the chain further along. [Experiments in hippocampal neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC9525167/) show that this route can help sustain electrical activity when other support is limited. Different neurons may have different options.
+
+### A revealing experiment in mouse dopamine neurons
+
+[Zampese and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC9524841/) studied dopamine neurons in a part of the mouse brain called the substantia nigra. When the researchers interfered with reactions used by the malate–aspartate shuttle, firing slowed in neurons lacking MCU. Some fell silent. Control neurons showed little change in firing under the same conditions.
+
+That pattern suggests the altered cells relied more heavily on a second route. There are limits to how far it takes us. The chemical used affects [multiple enzymes](https://pmc.ncbi.nlm.nih.gov/articles/PMC7277093/). The researchers recorded the consequences of the intervention. They did not directly count how much material passed through the shuttle.
+
+In a separate part of the experiment, the researchers changed the fuel available to the cells and asked them to fire faster. Both groups accelerated at first. The cells lacking MCU struggled to keep up. Yet an energy measure sampled every five minutes looked similar between the groups. A faster recording detected a rapid fall in an ATP-sensitive signal. The researchers changed both the sampling interval and the measurement, so timing alone cannot explain the discrepancy with certainty.
+
+This is an example of compensation in a specific mouse preparation. It offers no diagnostic test for ADHD. The fact that malate and aspartate take part in the cycle also tells us very little about how taking either substance by mouth would affect a particular neuron.
+
+### What a better study could record
+
+| Question | A useful measure | What could otherwise be missed |
+|---|---|---|
+| How hard is it to start? | Time to the first correct response and early errors | A long delay before otherwise steady performance |
+| Can the person keep going? | Correct responses per minute, error rate and pauses in successive blocks | Slower work that preserves accuracy |
+| What does the same output cost? | Effort ratings at comparable workloads | Increasing effort while scores stay level |
+| What happens next? | Recovery after a defined break, including participants unable to resume | A delayed cost or a misleading average based only on finishers |
+
+Researchers could specify in advance how they will compare the change from early to late blocks between groups. They should report the starting levels too, account for practice and speed–accuracy trade-offs, and consider sleep, pain, task difficulty and medication timing. A study that finds stable pace, accuracy, effort and recovery under comparable demand should count against a hidden-cost explanation in that setting.
+
+The immediate gain is a more precise account of when people encounter difficulty. Connecting that pattern to a particular biochemical pathway would require separate evidence linking the pathway to the task and showing that it explains the results better than simpler alternatives.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
