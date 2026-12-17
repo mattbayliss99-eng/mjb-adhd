@@ -55,6 +55,14 @@ Imagine a recording of an audience applauding. Did more people join in, or did t
 
 The next response can also grow. At [several other mouse synapses](https://pubmed.ncbi.nlm.nih.gov/26738595/), calcium remaining after a pulse acts through a sensitive protein called synaptotagmin-7 to help the next pulse release more transmitter. The direction depends on what the first event changed and how soon the next one arrives.
 
+### Does a smaller signal save energy?
+
+Suppose a nerve cell could deliver the same message using less calcium. That might reduce some of the work of [pumping calcium back out](https://pmc.ncbi.nlm.nih.gov/articles/PMC2670047/). First we would have to check that the message still got through.
+
+[Kramer and colleagues, figures 3 and 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC7462615/) activated GABA-A receptors in slices of mouse striatum. Close to the stimulus, the measured calcium response in dopamine axons changed little. Farther along the branches, it fell to about **36% of its starting size**. In a separate measurement, stimulation released about **38% less dopamine** on average. The background dopamine reading showed no clear change.
+
+Distance mattered. A signal could look relatively intact close to the starting point while reaching fewer distant branches effectively. These measurements cannot be divided to calculate efficiency. The study did not measure the energy cost of producing the same timed output. It also did not test ADHD or a treatment for it.
+
 ## What changes under sustained demand?
 
 There is a separate question about replacing supplies. A nerve ending needs choline to make fresh acetylcholine. In [rodent experiments](https://pubmed.ncbi.nlm.nih.gov/14585997/), stimulation brought extra choline transporters to the surface, increasing the terminal’s capacity to collect choline. Release itself may help prepare the terminal for further work.
