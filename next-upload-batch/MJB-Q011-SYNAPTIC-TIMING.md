@@ -43,6 +43,8 @@ A [second group studying mice](https://pmc.ncbi.nlm.nih.gov/articles/PMC11976267
 
 **The test stimulus released less dopamine after the first stimulus.** The effect lasted up to about a tenth of a second. The axon was briefly harder to activate again. The researchers ruled out depletion of dopamine and acetylcholine as the reason for this particular effect. A detector can miss very small amounts, so “undetectable” still matters here.
 
+How could a signal arrive intact yet have less effect? [Brill-Weil and colleagues](https://pubmed.ncbi.nlm.nih.gov/41313682/) studied another control on dopamine axons. Blocking one kind of receptor for the messenger GABA made the axons’ calcium response to acetylcholine stronger. The measured release of acetylcholine stayed much the same. Measuring the sender alone would have missed the change.
+
 The next response can also grow. At [several other mouse synapses](https://pubmed.ncbi.nlm.nih.gov/26738595/), calcium remaining after a pulse acts through a sensitive protein called synaptotagmin-7 to help the next pulse release more transmitter. The direction depends on what the first event changed and how soon the next one arrives.
 
 ## What changes under sustained demand?
