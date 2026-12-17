@@ -52,6 +52,16 @@ On the second attempt the muscle became active 70 ms earlier, yet the button reg
 
 **Human experiment.** [Scaltritti and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC12052872/) used this method with 44 participants in their final analysis. Participants decided whether a string of letters was a real word. Even the time *after* muscle activity began differed between real words and invented ones. Decision and movement can overlap. Labelling the first interval “thinking” and the second “muscle strength” would go beyond what the electrode measures.
 
+### Can you hear the words and still lose the thread?
+
+Think of a song playing while you read a timetable. You can hear the singer and follow the beat. Could you also say what the last line meant? And did you have to start reading the timetable again?
+
+In a [study of 39 young adults with normal hearing](https://pubmed.ncbi.nlm.nih.gov/31747524/), the researchers found no clear difference in speech perception between the ADHD and comparison groups. Listening took a greater toll on a simultaneous visual and motor task in the ADHD group. That gives us one way to estimate effort. It also depends on how people divide attention between tasks.
+
+[Another experiment](https://pubmed.ncbi.nlm.nih.gov/7860836/) asked listeners to identify the last word of each sentence and recall the words later. With more competing speech, people remembered fewer words they had identified. This was a study of speech and ageing. Applying that finding to song lyrics is an open question.
+
+**Try noticing one difference.** At a comfortable volume, can you follow the beat, pick out the words and keep the meaning of a line in mind? A familiar chorus can supply words from memory. Avoid turning up the sound to test yourself. [Sleep loss](https://pubmed.ncbi.nlm.nih.gov/20819145/) can affect attention to both sounds and sights. A difficult day tells you little about the underlying cause.
+
 ### Is a missing picture a missing memory?
 
 Consider the lowercase letter **p**. Does its capital have a curve? Notice the difference between knowing the answer and experiencing a picture of the capital.
