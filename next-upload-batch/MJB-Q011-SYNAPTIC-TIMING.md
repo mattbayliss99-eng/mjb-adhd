@@ -1,0 +1,64 @@
+# MJB-Q011 · Timing and release
+
+**Review draft · 17 December 2026 · Awaiting approval**
+
+**Placement.** Extend Q2 of `guidebook/content/pages/37-open-questions.md` in an optional deeper section. Cross-link from `35-heterogeneity.md` and the timing section of Q009. Use the table as the accessible text version. Include the headline, study settings and the limits of the analogy together.
+
+---
+
+## When a signal misses its moment
+
+A message can arrive after you need it. It can also fail to arrive at all. If you only check whether it helped in time, those two failures look identical.
+
+That distinction matters when people talk about dopamine and ADHD. How much dopamine is available, how reliably it is released and when it arrives are different questions. Even an excellent measure of one can leave the others unanswered.
+
+## Eight chances to send a signal
+
+Imagine eight separate trials. On each trial a pulse reaches the sending end of a nerve cell. A detector records whether a packet of chemical messenger appears and when. For this example, count a packet as useful if it appears within five time units of the pulse. The numbers are invented. A real cell need not have such a sharp deadline.
+
+| Pattern | When packets appear | By time 5 | By time 8 |
+|---|---|---|---|
+| Steady | All eight at time 4 | 8 | 8 |
+| Consistently late | All eight at time 7 | 0 | 8 |
+| Variable timing | Four at time 1, four at time 7 | 4 | 8 |
+| Missed releases | Four at time 4, four absent | 4 | 4 |
+
+The steady and variable rows have the same average delay of four units. The variable and missed rows have the same number of useful packets at time five. Extending the observation window separates them. In a real recording a very late or very small event could still look absent.
+
+This gives four useful questions. Did a pulse arrive? How often did it trigger release? How long did successful releases take, and how widely did those times vary? How much came out each time?
+
+## Has anyone measured a genuine delay?
+
+Yes. [Wang and colleagues, Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4229348/) studied a circuit in slices of mouse brain. A nerve cell releasing acetylcholine can prompt a nearby dopamine terminal to release dopamine. When the researchers inhibited the loading of acetylcholine into vesicles, the dopamine response became much smaller and the time to detect it shifted from **20.7 to 24.9 milliseconds**.
+
+The stopwatch started at the initial stimulation and ended at the measured dopamine response. That interval includes several steps. The extra 4.2 milliseconds cannot all be assigned to the final vesicle opening. The experiment did not test ADHD.
+
+## A normal background reading can miss a fast change
+
+[Banerjee and colleagues](https://pubmed.ncbi.nlm.nih.gov/32490813/) studied mice missing a calcium sensor called synaptotagmin-1 in dopamine neurons. Fast release locked to stimulation disappeared in striatal slices. Release outside that narrow timing pattern continued during repeated stimulation. In living mice, researchers could still measure substantial extracellular dopamine.
+
+A [separate mouse study](https://pubmed.ncbi.nlm.nih.gov/37433762/) found that basal extracellular dopamine in the striatum and performance on several basic movement tasks were preserved despite a large loss of rapid release from axons. This cuts both ways. A background measure can miss an important change in timing. Even a striking change in fast release does not tell us which everyday abilities will suffer.
+
+## Where does ANO8 fit?
+
+A [large genetic study](https://www.nature.com/articles/s41586-025-09702-8) compared 8,895 people with ADHD and 53,780 controls. Rare changes predicted to truncate the ANO8 protein were more common in the ADHD group. The researchers also studied which developing cells expressed a wider set of risk genes. That analysis pointed towards dopamine and GABA neurons. It never timed release from those neurons in people carrying ANO8 variants.
+
+There is a useful clue. In [cell experiments](https://pubmed.ncbi.nlm.nih.gov/31061173/), ANO8 helped bring calcium-handling proteins together where an internal calcium store meets the cell’s outer membrane. In [separate work on nerve terminals](https://pubmed.ncbi.nlm.nih.gov/28162809/), the calcium level inside that store affected how likely a nerve impulse was to trigger release.
+
+The most direct question is whether a particular ANO8 change affects release probability. Variable timing, altered recovery between bursts or no detectable effect are all live alternatives.
+
+## Why a second condition cannot settle the answer
+
+Consider α-synuclein, a protein studied in Parkinson’s disease. [Large clusters of the protein](https://pubmed.ncbi.nlm.nih.gov/23431141/) interfered with docking in a simplified membrane experiment. In [cultured mouse dopamine neurons](https://pubmed.ncbi.nlm.nih.gov/41837580/), exposure to clusters outside the cells slowed spontaneous electrical firing while increasing the frequency of dopamine release events. Researchers changed different things and measured different outcomes. Neither result establishes a shared disease mechanism with ADHD.
+
+## What could this explain about losing a thought?
+
+A missing response leaves several possibilities. The information may never have registered, it may have become difficult to retrieve, or it may have been available without an action following. In a [human working-memory experiment](https://pubmed.ncbi.nlm.nih.gov/27934762/), a brain signal associated with unattended information became detectable again after stimulation when the information still mattered for the task.
+
+An everyday example is losing your place after an interruption. If a cue helps you resume, that tells you what support worked. It cannot reveal which molecule was involved. The useful research question is whether timing predicts anything beyond the number of successful responses, the effort involved and the amount of information retained.
+
+---
+
+**Draft social summary**
+
+Four out of eight signals arrive in time. Did the other four arrive late or never arrive at all? A simple example shows why experiments need to measure timing and reliability separately, and what ADHD genetics can tell us so far.
