@@ -62,6 +62,16 @@ People with aphantasia report little or no voluntary visual imagery. Three exper
 - **Can you hold an angle in mind?** [Reeder and colleagues (2024)](https://pubmed.ncbi.nlm.nih.gov/39067318/) tested whether a striped pattern had shifted by 3°, 6° or 10°. Performance was similar between aphantasia and typical imagery groups across difficulty levels. People with aphantasia often described using spatial relationships or a sense of movement. These strategies were self-reported.
 - **What does a correct answer cost?** In [two mental rotation tasks, Kay and colleagues (2024)](https://pubmed.ncbi.nlm.nih.gov/38657474/) found that the aphantasia group responded more slowly but more accurately on average. Speed alone would have missed half the finding.
 
+### Can words help carry the shape?
+
+Imagine the letter **B**. You might know it as “one upright with two bumps on the right”. That description preserves enough detail to answer a question about curves. It might be less useful for recognising an unfamiliar typeface.
+
+In a [2025 study by Liu and colleagues](https://doi.org/10.1016/j.cortex.2025.01.013), eight of ten participants with aphantasia said they broke pictures into parts and recalled labels for them. That was their account of a strategy. The researchers also found similar accuracy across groups on imagery tasks, with slower responses in the aphantasia group.
+
+How far can labels take us? [Delhaye and colleagues (2026)](https://pubmed.ncbi.nlm.nih.gov/41793936/) tested short-term memory for colours paired with shapes. Easy names helped both groups. Participants with aphantasia also performed well above chance when shapes were hard to name.
+
+The familiar-letter task leaves an important question open. How well could someone learn a new alphabet and recognise it a week later? None of these results shows that a single strategy explains both familiar shapes and wordplay.
+
 These studies concern imagery. They cannot establish an ADHD subtype or explain an individual person's memory.
 
 ### A useful prediction from the shader analogy
