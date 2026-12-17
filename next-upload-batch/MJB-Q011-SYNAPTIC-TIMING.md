@@ -43,7 +43,15 @@ A [second group studying mice](https://pmc.ncbi.nlm.nih.gov/articles/PMC11976267
 
 **The test stimulus released less dopamine after the first stimulus.** The effect lasted up to about a tenth of a second. The axon was briefly harder to activate again. The researchers ruled out depletion of dopamine and acetylcholine as the reason for this particular effect. A detector can miss very small amounts, so “undetectable” still matters here.
 
-How could a signal arrive intact yet have less effect? [Brill-Weil and colleagues](https://pubmed.ncbi.nlm.nih.gov/41313682/) studied another control on dopamine axons. Blocking one kind of receptor for the messenger GABA made the axons’ calcium response to acetylcholine stronger. The measured release of acetylcholine stayed much the same. Measuring the sender alone would have missed the change.
+## Can the same input have a different effect?
+
+The word *nicotinic* names a receptor that acetylcholine normally activates. Nicotine can activate it too. Think of a phone call. Someone can still be on the line even after sound stops getting through. [Researchers captured a human nicotinic receptor with nicotine bound and its channel shut](https://pmc.ncbi.nlm.nih.gov/articles/PMC5161573/). Time bound, time conducting and time until the next effective response are three different measurements.
+
+There is another control on the receiving axon. [Brill-Weil and colleagues, figures 3 and 4](https://www.sciencedirect.com/science/article/pii/S2211124725013269) studied slices of mouse striatum. Electrical stimulation produced an early response in dopamine axons and a later one driven by local acetylcholine. They called the later response *nicotinic* because of the receptor involved. This experiment involved no nicotine dose.
+
+When the researchers blocked GABA-A receptors, the fastest rise in the later calcium signal was about **22% steeper**. That steepest point came **0.59 milliseconds earlier**. A separate sensor showed no clear change in the amount of acetylcholine reaching it. Those numbers describe a fluorescent signal in a group of axons. They cannot tell us how much dopamine was released or how quickly a person could react.
+
+Imagine a recording of an audience applauding. Did more people join in, or did the same people clap harder? The researchers faced a similar problem. They could measure a stronger response across the group, but would need recordings from individual axons to distinguish those explanations. A [comparison of mice and macaques](https://pubmed.ncbi.nlm.nih.gov/39837662/) also found that the influence of acetylcholine on dopamine release varied substantially between species.
 
 The next response can also grow. At [several other mouse synapses](https://pubmed.ncbi.nlm.nih.gov/26738595/), calcium remaining after a pulse acts through a sensitive protein called synaptotagmin-7 to help the next pulse release more transmitter. The direction depends on what the first event changed and how soon the next one arrives.
 
