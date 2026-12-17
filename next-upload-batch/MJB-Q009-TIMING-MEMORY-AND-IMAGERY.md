@@ -58,9 +58,13 @@ Think of a song playing while you read a timetable. You can hear the singer and 
 
 In a [study of 39 young adults with normal hearing](https://pubmed.ncbi.nlm.nih.gov/31747524/), the researchers found no clear difference in speech perception between the ADHD and comparison groups. Listening took a greater toll on a simultaneous visual and motor task in the ADHD group. That gives us one way to estimate effort. It also depends on how people divide attention between tasks.
 
-[Another experiment](https://pubmed.ncbi.nlm.nih.gov/7860836/) asked listeners to identify the last word of each sentence and recall the words later. With more competing speech, people remembered fewer words they had identified. This was a study of speech and ageing. Applying that finding to song lyrics is an open question.
+In a [speech experiment](https://pubmed.ncbi.nlm.nih.gov/7860836/), people had more trouble recalling words they had correctly identified when competing speech was louder. What happens when the words are sung?
 
-**Try noticing one difference.** At a comfortable volume, can you follow the beat, pick out the words and keep the meaning of a line in mind? A familiar chorus can supply words from memory. Avoid turning up the sound to test yourself. [Sleep loss](https://pubmed.ncbi.nlm.nih.gov/20819145/) can affect attention to both sounds and sights. A difficult day tells you little about the underlying cause.
+[Chien and Chan (2015)](https://doi.org/10.1016/j.jneuroling.2015.02.002) played part of a song, then showed listeners a written word. Brain responses differed depending on whether that word was related in meaning to the last sung word. Listeners had been asked to judge how concrete the written word was. Some meaning had registered even without instructions to analyse the lyrics.
+
+The music itself can also suggest ideas. In a [different experiment with 50 listeners](https://doi.org/10.3389/fpsyg.2026.1659797), people responded faster to words linked to the music than to words linked to the lyrics. Neither study tells us why someone picked a favourite song.
+
+**Try noticing one difference.** At a comfortable volume, can you anticipate the rhythm of the next line, identify the words as they arrive and then say what they meant? These can come apart. A familiar chorus supplies clues from memory. Keep the volume comfortable and skip the test in noisy places. [Sleep loss](https://pubmed.ncbi.nlm.nih.gov/20819145/) can affect attention to both sounds and sights.
 
 ### Is a missing picture a missing memory?
 
