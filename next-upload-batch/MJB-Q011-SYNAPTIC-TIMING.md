@@ -2,7 +2,7 @@
 
 **Review draft · 17 December 2026 · Awaiting approval**
 
-**Placement.** Extend Q2 of `guidebook/content/pages/37-open-questions.md` in an optional deeper section. Cross-link from `35-heterogeneity.md` and the timing section of Q009. Use the table as the accessible text version. Include the headline, study settings and the limits of the analogy together.
+**Placement.** Extend Q2 of `guidebook/content/pages/37-open-questions.md` in an optional deeper section. Cross-link from `35-heterogeneity.md` and the timing section of Q009. Use the table as the accessible text version. The paired-stimulus and sustained-demand examples can each be expanded independently. Include the headline, study settings and the limits of the analogy together.
 
 ---
 
@@ -31,7 +31,27 @@ This gives four useful questions. Did a pulse arrive? How often did it trigger r
 
 Yes. [Wang and colleagues, Figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4229348/) studied a circuit in slices of mouse brain. A nerve cell releasing acetylcholine can prompt a nearby dopamine terminal to release dopamine. When the researchers inhibited the loading of acetylcholine into vesicles, the dopamine response became much smaller and the time to detect it shifted from **20.7 to 24.9 milliseconds**.
 
-The stopwatch started at the initial stimulation and ended at the measured dopamine response. That interval includes several steps. The extra 4.2 milliseconds cannot all be assigned to the final vesicle opening. The experiment did not test ADHD.
+The stopwatch started at the initial stimulation and ended at the measured dopamine response. That interval includes several steps. The extra 4.2 milliseconds cannot all be assigned to the final vesicle opening. The researchers did not test whether the response missed a biological deadline, or whether this happens in ADHD.
+
+## Can a missed signal change the next one?
+
+Imagine pressing a key, seeing nothing appear and pressing again. The first press might still have changed how the keyboard responds. Researchers can ask a similar question at the branches of a dopamine neuron. Does the second signal change even when the detector picks up nothing the first time?
+
+In the striatum, a region involved in movement and learning, nearby nerve cells release acetylcholine. [Liu and colleagues recorded directly from mouse dopamine axons](https://pubmed.ncbi.nlm.nih.gov/35324301/). Acetylcholine opened channels called nicotinic receptors. Under the right conditions, the resulting change in voltage started an electrical impulse locally, far from the cell body. That impulse could trigger dopamine release.
+
+A [second group studying mice](https://pmc.ncbi.nlm.nih.gov/articles/PMC11976267/) tried a particularly revealing comparison. They gave a weak first stimulus to cells that release acetylcholine. It produced no detectable dopamine signal. They then delivered a test stimulus and compared it with the same test given alone.
+
+**The test stimulus released less dopamine after the first stimulus.** The effect lasted up to about a tenth of a second. The axon was briefly harder to activate again. The researchers ruled out depletion of dopamine and acetylcholine as the reason for this particular effect. A detector can miss very small amounts, so “undetectable” still matters here.
+
+The next response can also grow. At [several other mouse synapses](https://pubmed.ncbi.nlm.nih.gov/26738595/), calcium remaining after a pulse acts through a sensitive protein called synaptotagmin-7 to help the next pulse release more transmitter. The direction depends on what the first event changed and how soon the next one arrives.
+
+## What changes under sustained demand?
+
+There is a separate question about replacing supplies. A nerve ending needs choline to make fresh acetylcholine. In [rodent experiments](https://pubmed.ncbi.nlm.nih.gov/14585997/), stimulation brought extra choline transporters to the surface, increasing the terminal’s capacity to collect choline. Release itself may help prepare the terminal for further work.
+
+In [mice with a particular change in the transporter](https://pubmed.ncbi.nlm.nih.gov/35232764/), researchers found similar amounts of transporter protein in the membrane samples they tested. Yet choline clearance was impaired, and the mice released less acetylcholine when tested five and ten minutes after repeated stimulation.
+
+These are separate experiments spanning milliseconds to minutes. Explaining fatigue over a day would require evidence across that longer interval. A useful starting point is to compare the first attempt with later attempts and ask what recovers during a pause.
 
 ## A normal background reading can miss a fast change
 
