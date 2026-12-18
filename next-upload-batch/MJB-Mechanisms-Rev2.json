@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": "1.1",
+  "updated": "2026-12-18",
+  "note": "MJB review copy. The seven questions are our editorial framework. Evidence codes indicate type, not a quality ranking.",
+  "methodology": [
+    "1. What is the system supposed to achieve?",
+    "2. What happens when a component underperforms?",
+    "3. How is that underperformance detected?",
+    "4. What compensatory mechanisms exist?",
+    "5. What additional costs do they introduce?",
+    "6. What happens under sustained demand?",
+    "7. What evidence would disprove our explanation?"
+  ],
+  "mechanisms": [
+    {
+      "id": "MECH-01",
+      "slug": "biological-redundancy",
+      "series": "How the nervous system compensates",
+      "title": "When the receiving side weakens, can the sender adjust?",
+      "centralQuestion": "How could a synapse keep producing the same response after a fault?",
+      "domain": "Synaptic plasticity & homeostatic control",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Fruit fly nerve–muscle experiments. A causal mechanism in this preparation, with no demonstrated link to an individual’s ADHD.",
+      "updatedDate": "2026-12-18",
+      "summary": "One way to compensate is to use a different pathway. Another is to change the amount sent through the same connection. The second strategy has a name when a nerve ending increases release to restore a weakened response — presynaptic homeostatic potentiation.",
+      "descartes": {
+        "systemGoal": "Keep the muscle’s electrical response to a nerve impulse within a useful range.",
+        "failureModes": "If muscle receptors respond less strongly, each vesicle of transmitter has a smaller effect.",
+        "detection": "Researchers compare the response to a single packet with the response evoked by an impulse. Signals travel back towards the nerve ending, though the measurements alone do not identify the first sensor.",
+        "compensatoryMechanisms": "More calcium enters the nerve ending during an impulse, supporting the release of more vesicles. The original receptor problem can remain.",
+        "secondaryCosts": "Extra release may require more vesicle recycling and ion transport. The size of that cost needs a separate measurement.",
+        "sustainedDemand": "Compare the first response, the response late in a train and recovery after a pause. Stable output throughout would argue against rapid exhaustion in that preparation.",
+        "competingExplanations": "An increase in calcium alone has several explanations. The compensation account is stronger if a known reduction on the receiving side precedes it and blocking the adjustment prevents recovery."
+      },
+      "sources": [
+        {
+          "label": "Frank et al. (2006) · How quickly the fly synapse adjusts",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2673733/"
+        },
+        {
+          "label": "Müller & Davis (2012) · Calcium entry and restored release",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4367479/"
+        }
+      ],
+      "relatedMechanisms": [
+        "cost-of-compensation",
+        "calcium-clearance",
+        "synaptic-transmission-windows"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020",
+        "MJB-SOC-149"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        }
+      ],
+      "caseStudy": {
+        "finding": "Frank and colleagues reduced the response of glutamate receptors on fruit fly muscle. Within 5–10 minutes the nerve released more transmitter per impulse. A later study found that a change to a presynaptic calcium channel prevented both the rise in calcium entry and the extra release.",
+        "limit": "The experiments concern a single type of nerve–muscle connection. They do not show a spare circuit taking over, an inevitable increase in fatigue or a human dopamine defect.",
+        "example": "Imagine each packet now produces half the response. In a simplified linear system, releasing twice as many packets could hide the change completely. Measuring the effect of one packet alongside the total response would expose it."
+      },
+      "shortTitle": "Synaptic compensation"
+    },
+    {
+      "id": "MECH-02",
+      "slug": "cost-of-compensation",
+      "series": "How the nervous system compensates",
+      "title": "The cost of compensation",
+      "centralQuestion": "Can two people get the same score with very different levels of effort?",
+      "domain": "Cognitive energetics & clinical assessment",
+      "evidenceTags": [
+        "E",
+        "F"
+      ],
+      "evidenceStrength": "Human self-report alongside a working memory task. The five observations below are a practical framework, without diagnostic cut-offs.",
+      "updatedDate": "2026-12-18",
+      "summary": "A correct answer tells you that a person got there. It says little about how long it took to start, how many checks were needed, or what they could do afterwards. Those outcomes can be recorded separately.",
+      "descartes": {
+        "systemGoal": "Describe both the outcome and what completing it required.",
+        "failureModes": "A test that begins when a person presses Start may omit the longest part of the task. Counting only completed attempts also excludes attempts that never began.",
+        "detection": "Record five things separately — whether the goal was clear, time to first action, accuracy, effort or help required, and the ability to repeat the task. Keep “never started” distinct from missing data.",
+        "compensatoryMechanisms": "Written prompts, slower checking or help from someone else can support an accurate result. The support belongs in the record.",
+        "secondaryCosts": "Extra time, discomfort or a later task left undone are outcomes worth asking about. None follows automatically from a high score.",
+        "sustainedDemand": "Compare early and late attempts at similar difficulty. Look for different patterns in effort and accuracy, including improvement with practice.",
+        "competingExplanations": "Pain, sleep, anxiety and task familiarity can change effort. If reducing the number of checks changes neither effort nor time, checking alone is a weaker explanation."
+      },
+      "sources": [
+        {
+          "label": "Hsu, Eastwood & Toplak (2017) · Perceived effort and discomfort in students",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5359313/"
+        },
+        {
+          "label": "MJB visual model · Same score, different performance over time",
+          "url": "/visual-guide/"
+        }
+      ],
+      "relatedMechanisms": [
+        "biological-redundancy",
+        "summary-score-80-of-100-decay",
+        "working-memory-reconstruction"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-058",
+        "MJB-SOC-060"
+      ],
+      "relatedMedihacker": [],
+      "caseStudy": {
+        "finding": "In a study of 235 undergraduates, 136 screened at risk for ADHD and 99 did not. The higher-risk group reported more effort and discomfort on a working memory task even in comparisons that accounted for accuracy.",
+        "limit": "A screening result is different from a clinical diagnosis. The study measured perceived effort during a task. It did not measure ATP use, a compensatory brain pathway or delayed exhaustion.",
+        "example": "Two people return the same form. One finishes in a sitting. The other needs reminders, checks the wording repeatedly and postpones another task. A tick in “completed” misses the difference."
+      },
+      "shortTitle": "Effort & reserve"
+    },
+    {
+      "id": "MECH-03",
+      "slug": "malate-aspartate-shuttle",
+      "series": "How the nervous system compensates",
+      "title": "The malate–aspartate shuttle",
+      "centralQuestion": "How does a cell move the energy carried by NADH across a membrane it cannot cross directly?",
+      "domain": "Cellular bioenergetics & neurochemistry",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Established biochemistry and experiments in mouse cortical neurons. Links to everyday fatigue in ADHD remain unproven.",
+      "updatedDate": "2026-12-18",
+      "summary": "When a cell breaks down glucose, it transfers electrons to a carrier called NADH. The inner mitochondrial membrane blocks direct passage of that NADH. The malate–aspartate shuttle moves the electrons across through a series of chemical exchanges, leaving the carriers on their own sides.",
+      "descartes": {
+        "systemGoal": "Regenerate NAD⁺ so glucose breakdown can continue outside mitochondria, while making reducing power available to the respiratory chain inside.",
+        "failureModes": "If one shuttle component limits transfer, the balance of NADH to NAD⁺ can change. Malate is just one participant in a cycle involving several enzymes and transporters.",
+        "detection": "Researchers can compare oxygen consumption with the electron balance on each side of the membrane. One lactate measurement cannot locate a fault in the cycle.",
+        "compensatoryMechanisms": "Converting pyruvate to lactate can also regenerate NAD⁺ in the cytosol. This reaction serves a different purpose from transferring electrons into mitochondria.",
+        "secondaryCosts": "If less pyruvate enters mitochondria, immediate fuel use can change. Lactate can itself be used as fuel, so its appearance alone does not demonstrate energy failure.",
+        "sustainedDemand": "Calcium can increase demand for ion pumping and also help stimulate mitochondrial fuel use through ARALAR. Lowering a calcium signal could affect both sides of that balance.",
+        "competingExplanations": "Limited glucose delivery or a problem downstream in the respiratory chain could also reduce oxygen consumption. Preserved shuttle activity during a decline would weaken a shuttle-specific explanation."
+      },
+      "sources": [
+        {
+          "label": "Llorente-Folch et al. (2013) · ARALAR, calcium and respiration in mouse neurons",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6618512/"
+        },
+        {
+          "label": "Koch et al. (2024) · Shuttle components, cellular models and rare inherited disorders",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38945121/"
+        }
+      ],
+      "relatedMechanisms": [
+        "calcium-clearance",
+        "cost-of-compensation"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020"
+      ],
+      "relatedMedihacker": [],
+      "caseStudy": {
+        "finding": "In mouse cortical neurons supplied with glucose, resting oxygen consumption was 46% lower in cells lacking the shuttle component ARALAR than in control cells. Their response to increased demand depended on how the researchers stimulated them.",
+        "limit": "The 46% refers to respiration in a particular cell preparation. It cannot be read as a percentage of ATP lost, a measure of human fatigue or an expected effect of consuming malate.",
+        "example": "Think of two separate pools of NADH. The cytosolic pool can give up electrons while the mitochondrial pool gains them. Measuring the total across both pools could hide a change in opposite directions."
+      },
+      "shortTitle": "Malate–aspartate shuttle"
+    },
+    {
+      "id": "MECH-04",
+      "slug": "inverted-u-response",
+      "series": "How the nervous system compensates",
+      "title": "The inverted U and dopamine D1 receptors",
+      "centralQuestion": "Why might stronger stimulation first sharpen a signal and then weaken it?",
+      "domain": "Prefrontal neuromodulation & pharmacology",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Prefrontal recordings in monkeys and a cross-species meta-analysis. The curve illustrates a relationship, with no individual dose scale.",
+      "updatedDate": "2026-12-18",
+      "summary": "To hold a location in mind, it helps if the activity associated with that location stands out from the alternatives. D1 receptor stimulation can quiet the alternatives. At a stronger level it can quiet the useful signal too.",
+      "chartType": "inverted-u",
+      "descartes": {
+        "systemGoal": "Keep the remembered location distinguishable from competing locations during a delay.",
+        "failureModes": "Responses to competing locations may be too similar, or all responses may be too weak to separate reliably.",
+        "detection": "Compare responses to preferred and other directions at several stimulation levels. Two points alone cannot demonstrate a rise followed by a fall.",
+        "compensatoryMechanisms": "Suppressing responses to competing directions can improve selectivity. This effect does not establish that the circuit sensed a fault and corrected it.",
+        "secondaryCosts": "Further suppression can reduce the response that carries the useful information.",
+        "sustainedDemand": "Time on task and strength of stimulation are separate variables. A loss of precision late in a task does not show that stimulation increased.",
+        "competingExplanations": "Practice, task difficulty and alertness can shift performance. A steady rise or plateau across the measured range would weaken the case for a downturn in that range."
+      },
+      "sources": [
+        {
+          "label": "Vijayraghavan et al. (2007) · D1 stimulation and spatial tuning in monkeys",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17277774/"
+        },
+        {
+          "label": "Weber et al. (2022) · Meta-analysis of prefrontal dopamine and working memory",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9364670/"
+        }
+      ],
+      "relatedMechanisms": [
+        "receptor-desensitisation",
+        "pharmacological-compensation",
+        "executive-dysfunction-initiation"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020",
+        "MJB-SOC-069",
+        "MJB-SOC-GB-18-p1"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        },
+        {
+          "perkId": "perk-caffeine",
+          "title": "Caffeine"
+        }
+      ],
+      "caseStudy": {
+        "finding": "In monkeys remembering a location, lower D1 stimulation reduced firing for directions a neuron responded to less strongly. Higher stimulation reduced firing across directions. A separate analysis of 75 studies found an inverted-U pattern but considerable variation around it.",
+        "limit": "This graph concerns a particular receptor and outcome. The Yerkes–Dodson idea about arousal and performance is a separate comparison. Neither curve identifies an individual’s drug dose or predicts the effect of combining substances.",
+        "example": "Imagine lowering the volume of distracting voices while one speaker stays clear. If every voice then gets quieter, understanding the speaker may get harder again. Measuring only the total sound would miss that distinction."
+      },
+      "shortTitle": "Inverted U"
+    },
+    {
+      "id": "MECH-05",
+      "slug": "synaptic-transmission-windows",
+      "series": "How the nervous system compensates",
+      "title": "Synaptic transmission windows",
+      "centralQuestion": "When does spreading a signal over time help?",
+      "domain": "Synaptic timing & signal integration",
+      "evidenceTags": [
+        "E",
+        "P",
+        "F"
+      ],
+      "evidenceStrength": "Mouse cerebellar recordings and a separate MJB mathematical illustration. The model uses arbitrary units.",
+      "updatedDate": "2026-12-18",
+      "summary": "Two signals can reach the same height but deliver different amounts early on. Whether the difference helps depends on how the receiving cell responds. A short burst may cross a threshold quickly. A broader signal may support activity over a longer interval.",
+      "chartType": "peak-auc",
+      "descartes": {
+        "systemGoal": "Deliver a signal that the receiving cell can use when it matters.",
+        "failureModes": "Late arrival, fewer releasing vesicles, less cargo per vesicle or faster removal could each reduce the amount present early.",
+        "detection": "Compare onset, peak height, area in a preselected time window and the receiving cell’s response. Each answers a different question.",
+        "compensatoryMechanisms": "A receiver that sums inputs for longer may still respond to a dispersed signal. Some responses benefit from dispersion.",
+        "secondaryCosts": "A wider window could combine events that need to stay distinct. The practical cost depends on the task.",
+        "sustainedDemand": "With repeated inputs, changing intervals can alter both the number of vesicles released and when they fuse. Measure both.",
+        "competingExplanations": "Compare traces with equal cargo and uptake while changing timing alone. If the receiver responds equally, the difference in early exposure may have little functional consequence in that system."
+      },
+      "sources": [
+        {
+          "label": "Rudolph et al. (2011) · Dispersed vesicle release and Purkinje cell output",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3148031/"
+        },
+        {
+          "label": "MJB visual guide · Exposure during the first 25 ms",
+          "url": "/visual-guide/"
+        }
+      ],
+      "relatedMechanisms": [
+        "signal-peak-vs-25ms-window",
+        "dopamine-vesicle-packet",
+        "biological-redundancy",
+        "gaba-axon-gating"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020",
+        "MJB-SOC-149",
+        "MJB-SOC-155"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        },
+        {
+          "perkId": "perk-dexamfetamine",
+          "title": "Release Bypass"
+        }
+      ],
+      "visualGuideHref": "/visual-guide/",
+      "caseStudy": {
+        "finding": "Rudolph and colleagues studied connections onto Purkinje cells in the mouse cerebellum. Spreading the release of several vesicles over slightly different times slowed the current. It also helped individual components of a complex electrical spike travel along the receiving cell’s axon.",
+        "limit": "This finding concerns a particular glutamate synapse. It does not establish a dopamine timing defect in ADHD. The 25 ms window in the MJB example is a modelling choice, with no universal biological cut-off.",
+        "example": "In the visual guide, the first 25 ms contain 29.66 versus 19.98 model units × ms, about 48% more for A relative to B. The model changes cargo and uptake as well as timing. It illustrates ambiguity and cannot isolate the effect of timing alone."
+      },
+      "shortTitle": "Release timing"
+    },
+    {
+      "id": "MECH-06",
+      "slug": "calcium-clearance",
+      "series": "How the nervous system compensates",
+      "title": "Calcium clearance and the next signal",
+      "centralQuestion": "Can a synapse use leftover calcium before it has finished clearing it?",
+      "domain": "Ion homeostasis & synaptic recovery",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Rat and mouse synapse experiments. Neither study measures the energy cost of a person’s daily activity.",
+      "updatedDate": "2026-12-18",
+      "summary": "Yes. A second impulse can arrive while calcium from the first remains in the nerve ending. At some synapses, a calcium sensor helps the second impulse release more transmitter. The same residual calcium signal can have different effects depending on which sensors are working.",
+      "descartes": {
+        "systemGoal": "Control calcium in the nerve ending so it can trigger release and influence the next response.",
+        "failureModes": "A prolonged rise can reflect extra calcium entry, slower removal or temporary storage followed by release.",
+        "detection": "Measure peak size and decay separately. Compare the response to a second impulse at different intervals.",
+        "compensatoryMechanisms": "The plasma membrane calcium pump uses ATP directly. Exchangers draw on ion gradients that require energy to maintain. Mitochondria can temporarily take up calcium.",
+        "secondaryCosts": "Restoring ion gradients costs energy. A fluorescence trace measures changes in calcium and cannot by itself give the ATP bill.",
+        "sustainedDemand": "Residual calcium can favour another release, while fewer ready vesicles may limit the next response. Which effect wins depends on the synapse and timing.",
+        "competingExplanations": "Unchanged calcium with a different release response points towards how the signal is read or how many vesicles are ready. That weakens a clearance-only explanation."
+      },
+      "sources": [
+        {
+          "label": "Kim et al. (2005) · How an auditory synapse clears calcium",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6725060/"
+        },
+        {
+          "label": "Jackman et al. (2016) · A calcium sensor required for facilitation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4729191/"
+        },
+        {
+          "label": "Harris et al. (2012) · Energy use and supply at synapses",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22958818/"
+        }
+      ],
+      "relatedMechanisms": [
+        "biological-redundancy",
+        "malate-aspartate-shuttle",
+        "synaptic-transmission-windows",
+        "gaba-axon-gating"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020"
+      ],
+      "relatedMedihacker": [],
+      "caseStudy": {
+        "finding": "At a large rat auditory synapse, blocking sodium–calcium exchange slowed the rate of calcium decay by 68%. Mitochondria contributed more during larger or prolonged rises. In a separate mouse study, removing the calcium sensor synaptotagmin 7 eliminated short-term facilitation at several synapses despite similar residual calcium.",
+        "limit": "The 68% concerns a decay rate under specific experimental conditions. It says nothing about the fraction of the brain’s energy spent on clearance. A smaller calcium signal could also mean fewer impulses arrived.",
+        "example": "To test whether a circuit is more efficient, compare useful output, timing and energy use under the same demand. If calcium entry and output both fall, the circuit may simply be doing less work."
+      },
+      "shortTitle": "Calcium clearance"
+    },
+    {
+      "id": "MECH-07",
+      "slug": "receptor-desensitisation",
+      "series": "How the nervous system compensates",
+      "title": "Receptor desensitisation and a fading benefit",
+      "centralQuestion": "Does a weaker effect always mean the receptors have adapted?",
+      "domain": "Pharmacology & receptor dynamics",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Laboratory evidence for one receptor type. Evidence for common long-term tolerance to ADHD treatment is limited.",
+      "updatedDate": "2026-12-18",
+      "summary": "A receptor can become temporarily less responsive even while a chemical that activates it is present. This is desensitisation. A report that a medicine feels less effective over time is a different observation. Many steps connect exposure, receptor activity and everyday function.",
+      "descartes": {
+        "systemGoal": "Explain how a receptor’s response changes during continuing stimulation and after a pause.",
+        "failureModes": "A receptor channel can enter a state in which it conducts little current even though an activating molecule remains present.",
+        "detection": "In a laboratory, researchers compare responses to matched signals before and after exposure. Everyday observations alone cannot establish a receptor state.",
+        "compensatoryMechanisms": "Some receptors regain responsiveness as they leave the desensitised state. The time course depends on the receptor and its exposure history.",
+        "secondaryCosts": "Reducing sensitivity may limit prolonged signalling but can also reduce the response to a new signal.",
+        "sustainedDemand": "Fast changes during exposure and a change in clinical benefit over months require different evidence. A fading sensation and a loss of function can diverge.",
+        "competingExplanations": "Changing demands, sleep, timing and symptom variability can alter perceived benefit. A fall in drug exposure could also reduce response even if receptor sensitivity stayed the same."
+      },
+      "sources": [
+        {
+          "label": "Smith et al. (2026) · Systematic review of tolerance to ADHD medicines",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41627718/"
+        },
+        {
+          "label": "Yu et al. (2009) · Nicotinic receptor recovery in cultured cells",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4002368/"
+        }
+      ],
+      "relatedMechanisms": [
+        "inverted-u-response",
+        "pharmacological-compensation",
+        "acetylcholine-local-trigger"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-062",
+        "MJB-SOC-069"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        },
+        {
+          "perkId": "perk-dexamfetamine",
+          "title": "Release Bypass"
+        }
+      ],
+      "caseStudy": {
+        "finding": "Yu and colleagues studied cells expressing human α4β2 nicotinic receptors. Recovery took longer after longer exposure, and was slower after nicotine than after acetylcholine under the conditions tested. Separately, a 2026 review of 17 ADHD medication studies found little support for common long-term loss of therapeutic benefit through tolerance.",
+        "limit": "The cell experiment concerns nicotinic receptors. It cannot explain why an ADHD medicine seems to work differently. Most studies in the clinical review had methodological limitations, leaving uncertainty about individual experiences.",
+        "example": "“The effect feels less obvious”, “I can no longer finish this task” and “it wears off earlier” describe three different changes. A useful record preserves the distinction."
+      },
+      "shortTitle": "Desensitisation"
+    },
+    {
+      "id": "MECH-08",
+      "slug": "working-memory-reconstruction",
+      "series": "How the nervous system compensates",
+      "title": "Working memory and reconstruction",
+      "centralQuestion": "Can you reconstruct an instruction even when its exact wording is gone?",
+      "domain": "Memory systems & cognitive compensation",
+      "evidenceTags": [
+        "E",
+        "F"
+      ],
+      "evidenceStrength": "Human research on remembering future actions. Reconstruction as a personal workaround is a hypothesis.",
+      "updatedDate": "2026-12-18",
+      "summary": "You might remember the goal of a message, infer a sensible next step, and still miss the date it specified. Keeping something in mind, recalling it later and remembering to act at the right moment can come apart.",
+      "descartes": {
+        "systemGoal": "Hold the next step in mind, retain important details and bring the intention back at the right moment.",
+        "failureModes": "A detail can be missed on first reading, lost during an interruption, hard to retrieve later or recalled after the deadline.",
+        "detection": "Separate what someone can explain immediately, recall later, recognise with a cue and act on independently. No single answer identifies a faulty brain region.",
+        "compensatoryMechanisms": "Reconstructing the next action from the goal may help. A written cue that includes the exact date and action reduces reliance on inference.",
+        "secondaryCosts": "Reconstruction takes time and can generate a plausible but incorrect detail. The original wording matters most where a mistake has consequences.",
+        "sustainedDemand": "Interruptions may disrupt a multi-step plan even when individual steps are familiar. Compare what survives before and after a break.",
+        "competingExplanations": "If an instruction was unclear at first reading, later difficulty may reflect comprehension. If the instruction is recalled accurately but action still stalls, retrieval alone cannot explain the delay."
+      },
+      "sources": [
+        {
+          "label": "Fuermaier et al. (2013) · Planning and remembering future actions in adults with ADHD",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3590133/"
+        },
+        {
+          "label": "MJB 041 · What kind of remembering feels difficult?",
+          "url": "/posts/what-kind-of-remembering-feels-difficult-memory-self-profile"
+        }
+      ],
+      "relatedMechanisms": [
+        "cost-of-compensation",
+        "executive-dysfunction-initiation",
+        "healthcare-accessibility-paradox"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-041",
+        "MJB-SOC-060"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-environmental-adjustments",
+          "title": "Put the answer where you'll use it"
+        }
+      ],
+      "caseStudy": {
+        "finding": "Fuermaier and colleagues compared 45 adults with ADHD who were not taking stimulant medication with 45 matched controls. On one complex task, the largest group difference was in making a plan. Differences in recalling the plan, initiating it and carrying it out were small or negligible.",
+        "limit": "That result does not rule out severe difficulty starting in other settings. It also does not show that reasoning ability hides memory problems. The study tested a future intention, without directly measuring reconstruction.",
+        "example": "Suppose a letter says “send the signed form by Friday”. You may infer that a form needs returning from the envelope on the desk. The envelope alone cannot reliably tell you whether it needs a signature or when it is due."
+      },
+      "shortTitle": "Recall & reconstruction"
+    },
+    {
+      "id": "MECH-09",
+      "slug": "sensory-processing-music-lyrics",
+      "series": "How the nervous system compensates",
+      "title": "Following the beat and losing the words",
+      "centralQuestion": "How can a song be easy to follow but its lyrics hard to understand?",
+      "domain": "Listening, language and attention",
+      "evidenceTags": [
+        "E",
+        "F",
+        "P"
+      ],
+      "evidenceStrength": "Human listening experiments show that visual cues and competing sounds affect intelligibility. The listening checklist is an MJB framework.",
+      "updatedDate": "2026-12-18",
+      "summary": "Picking out a voice, identifying its words and remembering the line are separate achievements. Someone might recognise the first few notes, hum along and still miss the words. Turning up the whole mix raises the backing track as well as the voice.",
+      "descartes": {
+        "systemGoal": "Follow a selected voice, recognise the words and hold enough of the line in mind to interpret it.",
+        "failureModes": "The voice may blend into the accompaniment. Or the words may be clear at first and unavailable a moment later.",
+        "detection": "Ask separately whether the listener can follow the rhythm, pick out the voice, identify one word immediately and recall the line later. A single loudness rating misses these distinctions.",
+        "compensatoryMechanisms": "Seeing the singer, reading captions or reducing competing sound can supply extra clues. Familiarity can also help a listener predict what comes next.",
+        "secondaryCosts": "Captions take visual attention. A familiar phrase can fill in a gap so convincingly that a misheard lyric survives many replays.",
+        "sustainedDemand": "Track effort separately from accuracy. Someone may keep up with one verse and still find a long conversation in background noise exhausting.",
+        "competingExplanations": "The recording, hearing, language familiarity, divided attention and memory can all matter. Difficulty that also occurs with clear speech in quiet weakens a masking-only explanation."
+      },
+      "sources": [
+        {
+          "label": "Jesse & Massaro (2010) · Seeing the singer and understanding lyrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20551353/"
+        },
+        {
+          "label": "Brouwer et al. (2022) · Understanding speech over music with and without lyrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34323547/"
+        }
+      ],
+      "relatedMechanisms": [
+        "working-memory-reconstruction",
+        "cost-of-compensation"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-060"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-music-dopamine-drop",
+          "title": "Music cue"
+        }
+      ],
+      "caseStudy": {
+        "finding": "Jesse and Massaro found that seeing the singer helped listeners recognise lyrics. In a different experiment with 108 Dutch listeners, target sentences were easier to understand over instrumental versions of songs than over versions with vocals.",
+        "limit": "One study tested the words being sung. The other tested speech competing with a song. Neither establishes an ADHD-specific hearing pattern.",
+        "example": "Imagine a listener who chooses the correct lyric from two captions straight away but cannot repeat it later. That points to a different follow-up question from missing the word even at first hearing. Recognition also supplies clues that recall lacks."
+      },
+      "shortTitle": "Music & lyrics"
+    },
+    {
+      "id": "MECH-10",
+      "slug": "executive-dysfunction-initiation",
+      "series": "How the nervous system compensates",
+      "title": "Knowing what to do and getting started",
+      "centralQuestion": "What gets lost between remembering a task and taking the first step?",
+      "domain": "Planning, prospective memory and initiation",
+      "evidenceTags": [
+        "E",
+        "F",
+        "P"
+      ],
+      "evidenceStrength": "Studies of adults with ADHD found different patterns in everyday and structured tasks. Counting opportunities to start is a proposed way to describe function.",
+      "updatedDate": "2026-12-18",
+      "summary": "“I knew I had to do it” leaves several questions open. Was there a workable plan? Did the intention come back at the right time? Was it possible to act then? A task completed accurately after a long delay tells us little about the effort of starting.",
+      "descartes": {
+        "systemGoal": "Bring an intention to mind when action is possible, choose a first step, begin and stay with the task.",
+        "failureModes": "A reminder may arrive when the task is impossible. Later, a person may remember the goal but have no clear first action, or know that action and still struggle to begin.",
+        "detection": "Count genuine opportunities, starts and completions separately. For started tasks record the delay. Keep missed starts visible alongside the delay figure.",
+        "compensatoryMechanisms": "A cue at a workable time, an already-open form or a clearly written first step may help different parts of the sequence. These are suggestions for discussion.",
+        "secondaryCosts": "Setting up reminders takes work. Repeated prompts can interrupt other tasks, and a plan that needs another person depends on their availability.",
+        "sustainedDemand": "Compare the first task with later ones and record whether demands changed. Measure attention after starting separately from the chance of starting at all.",
+        "competingExplanations": "Pain, fear, competing responsibilities, confusing forms or missing information can block action. If clear instructions resolve a delay, planning deserves attention. One ineffective prompt settles very little."
+      },
+      "sources": [
+        {
+          "label": "Altgassen et al. (2019) · Everyday intentions and procrastination",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30927231/"
+        },
+        {
+          "label": "Fuermaier et al. (2013) · Planning, recall, self-initiation and execution",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23484020/"
+        },
+        {
+          "label": "MJB post 060 · Starting and focusing are different questions",
+          "url": "/posts/starting-and-focusing-are-different-questions"
+        }
+      ],
+      "relatedMechanisms": [
+        "cost-of-compensation",
+        "working-memory-reconstruction",
+        "healthcare-accessibility-paradox"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-060",
+        "MJB-SOC-041",
+        "MJB-SOC-058"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-music-dopamine-drop",
+          "title": "Music cue"
+        }
+      ],
+      "caseStudy": {
+        "finding": "Altgassen and colleagues found that 29 adults with ADHD recalled and carried out fewer everyday intentions than 24 controls. In a separate structured task with 45 adults per group, Fuermaier and colleagues found the clearest difference in planning. Differences in self-initiation were small.",
+        "limit": "These studies used different people and tasks. The contrast suggests questions about context. It cannot identify a single initiation circuit or explain every delayed start.",
+        "example": "Suppose five forms are available, two get started and both are finished. The completion rate among starts is 100%. Across all available forms it is 40%. A service looking only at opened forms misses three opportunities."
+      },
+      "shortTitle": "Task initiation"
+    },
+    {
+      "id": "MECH-11",
+      "slug": "pharmacological-compensation",
+      "series": "How the nervous system compensates",
+      "title": "What a medicine response can tell us",
+      "centralQuestion": "Can two medicines improve a similar difficulty through different routes?",
+      "domain": "ADHD treatment and clinical pharmacology",
+      "evidenceTags": [
+        "E",
+        "G",
+        "P"
+      ],
+      "evidenceStrength": "Human trials measure group-level benefits and harms. Cellular pharmacology explains possible drug actions. Inferring a particular person’s underlying biology from a response remains uncertain.",
+      "updatedDate": "2026-12-18",
+      "summary": "Methylphenidate and amphetamines both affect dopamine and noradrenaline signalling. Their actions overlap and also differ. A meaningful change in daily function is worth documenting even when the molecular reason is unknown.",
+      "descartes": {
+        "systemGoal": "Improve meaningful daily activities while keeping unwanted effects manageable. The same symptom score can conceal very different daily outcomes.",
+        "failureModes": "Benefit may be incomplete, come at an inconvenient time or coincide with unwanted effects. A person may find it easier to concentrate but still struggle to begin.",
+        "detection": "Record the specific activity, whether it was possible, when it became easier and what else changed. Include unwanted effects and functioning across the day.",
+        "compensatoryMechanisms": "Methylphenidate inhibits transporters that take dopamine and noradrenaline back into cells. Amphetamines also interact with transporters and can promote outward movement of these messengers. Either route can alter how much reaches receptors.",
+        "secondaryCosts": "Changes to appetite, sleep, pulse or blood pressure can matter alongside symptom improvement. NICE includes monitoring and review in ongoing care.",
+        "sustainedDemand": "Repeated observations can show whether gains persist in different settings. Effects of a treatment gap vary. A supply interruption cannot serve as a controlled test of the original cause.",
+        "competingExplanations": "Exposure, formulation, sleep, expectations and task demands could influence a comparison. A better response to one medicine alone cannot identify a problem with vesicles, receptors or transmitter supply."
+      },
+      "sources": [
+        {
+          "label": "Cortese et al. (2018) · ADHD medication efficacy and tolerability across ages",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30097390/"
+        },
+        {
+          "label": "Faraone (2018) · Pharmacology of amphetamine and methylphenidate",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29428394/"
+        },
+        {
+          "label": "NICE NG87 · Monitoring and review, sections 1.8 and 1.10",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/Recommendations"
+        }
+      ],
+      "relatedMechanisms": [
+        "inverted-u-response",
+        "receptor-desensitisation",
+        "synaptic-transmission-windows",
+        "dopamine-vesicle-packet"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-GB-18-p1",
+        "MJB-SOC-149",
+        "MJB-SOC-155",
+        "MJB-SOC-069"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        },
+        {
+          "perkId": "perk-dexamfetamine",
+          "title": "Release Bypass"
+        }
+      ],
+      "caseStudy": {
+        "finding": "A 2018 review included 133 double-blind randomised trials. Efficacy analyses closest to 12 weeks included 8,131 adults. On average, both methylphenidate and amphetamines improved clinician-rated adult ADHD symptoms compared with placebo.",
+        "limit": "The review found less evidence for longer follow-up. Some comparisons were indirect. The averages cannot predict an individual’s best treatment or establish the cause of their symptoms.",
+        "example": "A useful report might say “I can finish the report once I sit down, but I still miss the deadline for opening it.” That distinguishes a functional gain from a remaining difficulty without guessing a biochemical cause."
+      },
+      "shortTitle": "Medicine response"
+    },
+    {
+      "id": "MECH-12",
+      "slug": "healthcare-accessibility-paradox",
+      "series": "How the nervous system compensates",
+      "title": "When accessing care takes the very skills that are difficult",
+      "centralQuestion": "Which steps between a referral and receiving care leave people without support?",
+      "domain": "Access, continuity and the cost of care",
+      "evidenceTags": [
+        "E",
+        "G",
+        "F",
+        "O"
+      ],
+      "evidenceStrength": "Interviews document barriers. NICE recommends continuity of care. The pathway diagram and cost comparison are illustrations for local audit.",
+      "updatedDate": "2026-12-18",
+      "summary": "A referral can be sent, acknowledged and still leave the next review unresolved. A pathway that depends on repeated calls, memory and paperwork can place a heavy load on people already struggling with those tasks.",
+      "chartType": "accessibility-funnel",
+      "descartes": {
+        "systemGoal": "Make the next action, responsible team and interim plan clear, including what happens if an expected reply never arrives.",
+        "failureModes": "A request may be sent without receipt being confirmed. A team may agree to assess while nobody has confirmed who will review treatment in the meantime.",
+        "detection": "Count people eligible to enter the pathway as well as those who reach appointments. Record time at each stage and distinguish a declined offer, a failed contact and a missing record.",
+        "compensatoryMechanisms": "A named contact, a written next step and a follow-up date can reduce the need to start again. Services can check whether each handover has actually been accepted.",
+        "secondaryCosts": "Measure staff time, urgent care, patient spending, unpaid help and lost work separately. Specify whose costs are being measured and avoid counting the same loss twice.",
+        "sustainedDemand": "Repeated requests can create more work for patients and services. Compare delays, gaps, repeated contacts and unexpected care over the same follow-up period.",
+        "competingExplanations": "Waits may also reflect capacity, referral complexity or clinical review. A fair comparison needs similar starting needs and outcomes alongside costs. A difference alone cannot establish intent."
+      },
+      "sources": [
+        {
+          "label": "Matheson et al. (2013) · Adult ADHD service experiences in England",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23692803/"
+        },
+        {
+          "label": "NICE NG87 · Continuity and shared planning, section 1.5",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/Recommendations"
+        },
+        {
+          "label": "HM Treasury (2026) · The Green Book, chapter 6 on comparing costs",
+          "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf#page=51"
+        }
+      ],
+      "relatedMechanisms": [
+        "executive-dysfunction-initiation",
+        "working-memory-reconstruction",
+        "cost-of-compensation"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-036",
+        "MJB-SOC-058",
+        "MJB-SOC-074"
+      ],
+      "relatedMedihacker": [],
+      "caseStudy": {
+        "finding": "Matheson and colleagues interviewed 30 adults with ADHD in England, recruited through a charity and two clinics. Participants described difficulties accessing assessment and treatment. NICE NG87 sections 1.5.1 and 1.5.2 address continuity and shared planning.",
+        "limit": "Interviews can show how a barrier works. They cannot estimate the national proportion affected or prove that any one pathway increases total spending.",
+        "example": "An appointment is due on Friday. The sending team confirms a referral went out on Monday. Which team has agreed to handle Friday’s review? A useful handover records the answer or names the person who will find out."
+      },
+      "shortTitle": "Care access"
+    },
+    {
+      "id": "MECH-13",
+      "slug": "gwas-39-loci-204-genes",
+      "series": "Visual Guide briefings",
+      "title": "How can 39 regions point to 204 genes?",
+      "centralQuestion": "When a genetic study flags a stretch of DNA, which gene should scientists investigate?",
+      "domain": "Population genetics and ADHD",
+      "evidenceTags": [
+        "E",
+        "F"
+      ],
+      "evidenceStrength": "Human genetic association studies. Gene mapping gives researchers possible leads. Individual diagnosis and prediction require different evidence.",
+      "updatedDate": "2026-12-18",
+      "summary": "A genome-wide association study looks for genetic markers that vary with a trait across many people. Nearby markers often travel together through inheritance. One statistically associated region can therefore point to several genes, including genes regulated from a distance.",
+      "chartType": "gwas-loci",
+      "descartes": {
+        "systemGoal": "Locate regions associated with ADHD and identify promising leads for follow-up. Here the seven questions test a research method.",
+        "failureModes": "A study can detect an association without locating the causal change. The closest gene is one possibility among several.",
+        "detection": "Check whether a reported number refers to markers, regions, mapped genes or prioritised genes. Each answers a different question.",
+        "compensatoryMechanisms": "Researchers can combine statistical mapping with information about how DNA controls gene activity. Agreement across independent methods can guide further work.",
+        "secondaryCosts": "Combining studies can increase statistical power while bringing together different definitions of symptoms and diagnosis. Comparisons should describe who was included.",
+        "sustainedDemand": "Check whether the association appears again in other samples. As data and methods change, some regions may move above or below the statistical threshold.",
+        "competingExplanations": "Another inherited marker may explain the association. Evidence from more precise mapping or studies of gene function could favour a different gene in the same region."
+      },
+      "sources": [
+        {
+          "label": "van der Laan et al. (2025) · Combined ADHD symptom and diagnosis analysis",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40962958/"
+        },
+        {
+          "label": "Demontis et al. (2023) · 27 regions associated with ADHD",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36702997/"
+        },
+        {
+          "label": "Demontis et al. · Rare coding variants in ADHD",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41224997/"
+        },
+        {
+          "label": "US FDA · Limits of direct-to-consumer genetic tests",
+          "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/direct-consumer-tests"
+        },
+        {
+          "label": "MJB Visual Guide · Genes",
+          "url": "/visual-guide/#genes"
+        }
+      ],
+      "relatedMechanisms": [
+        "dopamine-vesicle-packet",
+        "biological-redundancy"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-100",
+        "MJB-SOC-020"
+      ],
+      "relatedMedihacker": [],
+      "visualGuideHref": "/visual-guide/#genes",
+      "caseStudy": {
+        "finding": "The 2023 study identified 27 regions. A 2025 analysis combining diagnosis and childhood symptom data found 39, including 22 in common. It mapped 43 lead markers to 204 genes. A separate prioritisation method highlighted 22 potential effector genes.",
+        "limit": "The two counts of 22 refer to different things. One counts shared regions, the other candidate genes. The rare-variant findings for ANO8, MAP1A and ANK2 come from another study with a different design.",
+        "example": "A commercial test can report no flagged variants while covering only selected sites. Check what was examined and which kinds of change the test could detect. A population study cannot fill those gaps in a personal report."
+      },
+      "shortTitle": "Genetic mapping"
+    },
+    {
+      "id": "MECH-14",
+      "slug": "dopamine-vesicle-packet",
+      "series": "Visual Guide briefings",
+      "title": "Where does a packet of dopamine go?",
+      "centralQuestion": "Can a brief burst of release change even when dopamine is still detectable?",
+      "domain": "Dopamine storage, release and uptake",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Mouse experiments distinguish fast and slow release. The four-part diagram simplifies the many paths dopamine can take between cells.",
+      "updatedDate": "2026-12-18",
+      "summary": "A vesicle is a tiny sac that holds dopamine. When it fuses with the cell membrane, molecules can spread, reach receptors or be taken back up. The amount stored, timing of release, sensitivity of the receiving cell and speed of uptake can all affect the response.",
+      "descartes": {
+        "systemGoal": "Make a signal available where and when a receiving cell can respond to it.",
+        "failureModes": "Fewer vesicles might open, each might carry less, uptake might be faster or the receiving cell might respond less strongly.",
+        "detection": "Compare a time-resolved signal outside the releasing cell with the receiving cell’s response. A tissue measurement by itself cannot separate stored dopamine from a precisely timed burst.",
+        "compensatoryMechanisms": "Slower release can contribute to extracellular dopamine when a fast route is disrupted. Whether it preserves the function that depended on the burst is a separate question.",
+        "secondaryCosts": "A signal spread over time may reach receptors after the original event. A longer-lasting signal could also overlap with the next one. These are model predictions.",
+        "sustainedDemand": "Compare isolated impulses with repeated ones. Repeated activity can bring differences in timing, vesicle supply and recovery into view.",
+        "competingExplanations": "If extracellular dopamine has the same timing and amplitude but the response differs, investigate receptor sensitivity or downstream processing before assuming a release problem."
+      },
+      "sources": [
+        {
+          "label": "Banerjee et al. (2020) · Fast dopamine release in mice",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32490813/"
+        },
+        {
+          "label": "Özçete et al. (2024) · How chemical signals spread between cells",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38789677/"
+        },
+        {
+          "label": "MJB Visual Guide · Release",
+          "url": "/visual-guide/#release"
+        }
+      ],
+      "relatedMechanisms": [
+        "synaptic-transmission-windows",
+        "pharmacological-compensation",
+        "signal-peak-vs-25ms-window",
+        "acetylcholine-local-trigger"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020",
+        "MJB-SOC-149",
+        "MJB-SOC-155"
+      ],
+      "relatedMedihacker": [
+        {
+          "perkId": "perk-methylphenidate",
+          "title": "Gatekeeper"
+        },
+        {
+          "perkId": "perk-dexamfetamine",
+          "title": "Release Bypass"
+        }
+      ],
+      "visualGuideHref": "/visual-guide/#release",
+      "caseStudy": {
+        "finding": "Banerjee and colleagues removed the calcium sensor synaptotagmin-1 from dopamine neurons in mice. In striatal tissue, fast synchronised release disappeared while slower, asynchronous release during repeated stimulation remained detectable.",
+        "limit": "Preserving one mode of release does not show that another mode was replaced successfully. The experiment cannot establish a similar defect in people with ADHD.",
+        "example": "A slow measurement may show plenty of dopamine over a long interval. A faster measurement could still reveal a missing burst immediately after an impulse. Both observations could be correct."
+      },
+      "shortTitle": "Vesicle release"
+    },
+    {
+      "id": "MECH-15",
+      "slug": "signal-peak-vs-25ms-window",
+      "series": "Visual Guide briefings",
+      "title": "What does a peak miss?",
+      "centralQuestion": "How much can two signals differ in the first 25 milliseconds if their peaks almost match?",
+      "domain": "Signal timing and mathematical models",
+      "evidenceTags": [
+        "F",
+        "P"
+      ],
+      "evidenceStrength": "An MJB simulation using artificial signals. The values describe a worked example. The time window is a modelling choice.",
+      "updatedDate": "2026-12-18",
+      "summary": "Peak height answers “how high?” The area under a curve adds up the signal over time. Signal A reaches its peak immediately. Signal B arrives in three portions 10 milliseconds apart. By the time their heights look similar, their earlier histories differ.",
+      "chartType": "peak-auc",
+      "descartes": {
+        "systemGoal": "Compare exposure within a specified time window. Keep that measurement separate from the modelled response inside the receiving cell.",
+        "failureModes": "Peak height alone loses the onset, the delay to the peak and the length of time spent near it.",
+        "detection": "In the model data, add the first 25 exposure values, each lasting 1 ms. Divide the difference between the two sums by B’s sum to express how much larger A is.",
+        "compensatoryMechanisms": "An idealised receiver that adds up input over a longer period could be less sensitive to this early difference. That depends on how it handles old and new information.",
+        "secondaryCosts": "A longer window includes more of the signal but makes it harder to separate closely spaced events. A short window depends on knowing precisely when the event began.",
+        "sustainedDemand": "The example uses a single event. To predict repeated responses, a model would need to address overlap, recovery and how quickly a new signal can be produced.",
+        "competingExplanations": "The model changes the amount per fusion, the spacing of release and the behaviour of uptake together. Varying one at a time would help distinguish their effects. Measuring time to peak also separates the two traces."
+      },
+      "sources": [
+        {
+          "label": "MJB Visual Guide · Timing, downloadable traces and model code",
+          "url": "/visual-guide/#timing"
+        }
+      ],
+      "relatedMechanisms": [
+        "synaptic-transmission-windows",
+        "dopamine-vesicle-packet",
+        "summary-score-80-of-100-decay"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020"
+      ],
+      "relatedMedihacker": [],
+      "visualGuideHref": "/visual-guide/#timing",
+      "caseStudy": {
+        "finding": "The simulated exposure peaks round to 1.33 and 1.32 units. Over 25 ms the totals are 29.66 and 19.98 model units × ms. Relative to B, A’s early area is about 48% larger. A peaks at 0 ms and B at 20 ms.",
+        "limit": "That percentage is a difference in early exposure. It says nothing by itself about how much a person notices, how fast they respond or which measurement window a real cell uses.",
+        "example": "Change only the window. Summing the same downloadable traces over 50 ms reduces A’s advantage to about 12%. By 100 ms it is about 3%. The traces stayed the same. The question changed."
+      },
+      "shortTitle": "Early signal"
+    },
+    {
+      "id": "MECH-16",
+      "slug": "summary-score-80-of-100-decay",
+      "series": "Visual Guide briefings",
+      "title": "Can 80 out of 100 hide a change?",
+      "centralQuestion": "How can two identical totals conceal different patterns over time?",
+      "domain": "Measurement and sustained attention",
+      "evidenceTags": [
+        "E",
+        "F"
+      ],
+      "evidenceStrength": "Two invented scores illustrate a mathematical point. Human attention studies give mixed results for change over time.",
+      "updatedDate": "2026-12-18",
+      "summary": "Run A earns 40 points in each half. Run B earns 48 then 32. Both total 80 out of 100. Keeping the halves separate reveals a difference that the overall score cannot show.",
+      "chartType": "score-halves",
+      "descartes": {
+        "systemGoal": "Measure overall accuracy and change over time separately. A third question is how much effort it took to keep going.",
+        "failureModes": "One average can hide a slow start, a difficult stretch or a late drop. Even two halves can hide a brief interruption or a recovery.",
+        "detection": "Keep trial order, response times and missed responses. Record changes in difficulty and whether faster responses came with more errors.",
+        "compensatoryMechanisms": "A planned pause might restore performance. Comparing similar task blocks with and without a break can help test that possibility.",
+        "secondaryCosts": "Better accuracy may come at the cost of slower responses or more effort. A break also changes the total elapsed time.",
+        "sustainedDemand": "Run B falls from 96% to 64%, a drop of 32 percentage points. These two blocks cannot tell us what would happen in a third.",
+        "competingExplanations": "If the difficult items always appear later, item difficulty could explain the fall. Change the order across comparable runs and check whether errors follow the items or the elapsed time."
+      },
+      "sources": [
+        {
+          "label": "Tucha et al. (2009) · Vigilance in children and adults",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18400983/"
+        },
+        {
+          "label": "Tucha et al. (2017) · Four sustained attention tasks in adults",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26206605/"
+        },
+        {
+          "label": "Huang-Pollock et al. (2012) · Review of 47 studies in children",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22428793/"
+        },
+        {
+          "label": "MJB Visual Guide · Invented scores",
+          "url": "/visual-guide/#attention"
+        }
+      ],
+      "relatedMechanisms": [
+        "cost-of-compensation",
+        "executive-dysfunction-initiation",
+        "signal-peak-vs-25ms-window"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-058",
+        "MJB-SOC-060"
+      ],
+      "relatedMedihacker": [],
+      "visualGuideHref": "/visual-guide/#attention",
+      "caseStudy": {
+        "finding": "In a study of children and adults, Tucha and colleagues found lower overall performance in ADHD groups without a reliably steeper decline. A later study with 29 adults with ADHD and 30 controls found greater difficulties over time on several measures across four 20-minute tasks.",
+        "limit": "Task demands, participants and measures differed. Neither invented run represents an ADHD group. A drop in accuracy alone cannot identify fatigue, its cause or a diagnosis.",
+        "example": "Curious about consistency? A run with 40 correct in each half could still include ten misses in a row. Ask when those misses happened and whether the person recovered before the next block."
+      },
+      "shortTitle": "Scores over time"
+    },
+    {
+      "id": "MECH-17",
+      "slug": "acetylcholine-local-trigger",
+      "series": "Inside a dopamine axon",
+      "title": "Can acetylcholine trigger dopamine release locally?",
+      "centralQuestion": "Does a command have to travel all the way from the cell body?",
+      "domain": "Striatal circuits",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Mouse striatal experiments. The application to symptoms in people with ADHD is an open question.",
+      "updatedDate": "2026-12-18",
+      "summary": "Some dopamine axons can start an electrical impulse near the release site. In the mouse striatum, local cells release acetylcholine. It opens nicotinic receptor channels on nearby dopamine axons. If enough current arrives together, an impulse can start there and spread along the axon.",
+      "caseStudy": {
+        "finding": "Liu and colleagues recorded travelling electrical impulses in dopamine axons after activating cholinergic neurons. In moving mice, local interference with nicotinic receptors also altered dopamine signals and movement. The electrical recordings and the movement observations answer different questions.",
+        "limit": "The experiment shows that a local trigger exists. It does not measure the share of anyone’s movement or attention controlled this way. Nor does acetylcholine carry a shopping list of the transmitters a cell needs.",
+        "example": "Imagine an axon as a long cable with two places where a pulse can start. A sensor at the far end records a pulse. To work out which source started it, you need the order of arrival at more than one location."
+      },
+      "descartes": {
+        "systemGoal": "Give local circuits some control over when dopamine becomes available, alongside activity travelling from the midbrain.",
+        "failureModes": "A smaller response could begin with less acetylcholine, fewer responsive channels, weaker axonal propagation or a change at the release site.",
+        "detection": "Compare local acetylcholine, the electrical response in the axon and dopamine outside the cell. One measurement cannot substitute for all three.",
+        "compensatoryMechanisms": "Local and distant initiation provide two routes to an impulse. Evidence for two routes alone cannot tell us whether one takes over when the other fails.",
+        "secondaryCosts": "The two routes can recruit overlapping axon branches. They need not add linearly, and sharing a release site may constrain the second response.",
+        "sustainedDemand": "During repeated activity, compare the first response with later ones and measure recovery after a pause. These are separate from the height of a single peak.",
+        "competingExplanations": "If the electrical impulse consistently begins near the cell body and survives interruption of local nicotinic input, a local trigger is a weaker explanation for that event."
+      },
+      "sources": [
+        {
+          "label": "Liu et al. (2022) · Action potentials beginning in distal dopamine axons",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35324301/"
+        },
+        {
+          "label": "Threlfell et al. (2012) · Synchronised cholinergic interneurons and dopamine release",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22794260/"
+        },
+        {
+          "label": "Cell Reports (2025) · GABA-A receptors and nicotinic input to dopamine axons",
+          "url": "https://doi.org/10.1016/j.celrep.2025.116555"
+        }
+      ],
+      "relatedMechanisms": [
+        "dopamine-vesicle-packet",
+        "synaptic-transmission-windows",
+        "receptor-desensitisation",
+        "gaba-axon-gating"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-071",
+        "MJB-SOC-124"
+      ],
+      "relatedMedihacker": [],
+      "shortTitle": "Local acetylcholine"
+    },
+    {
+      "id": "MECH-18",
+      "slug": "gaba-axon-gating",
+      "series": "Inside a dopamine axon",
+      "title": "Why a smaller calcium signal can be misleading",
+      "centralQuestion": "Can the same acetylcholine input produce a different response?",
+      "domain": "Axonal inhibition",
+      "evidenceTags": [
+        "E",
+        "P"
+      ],
+      "evidenceStrength": "Mouse striatal experiments. The application to symptoms in people with ADHD is an open question.",
+      "updatedDate": "2026-12-18",
+      "summary": "Yes, in mouse striatal circuits. A signal can arrive at a dopamine axon while the axon’s response changes. GABA-A receptors can change that response by altering electrical conductance. A smaller calcium signal alone cannot tell us if the circuit has saved energy or failed to transmit part of the signal.",
+      "caseStudy": {
+        "finding": "In a 2025 study, blocking GABA-A receptors with gabazine selectively increased the calcium response driven through nicotinic receptors. Researchers detected no corresponding change in acetylcholine release. In a different experiment in 2020, activating GABA-A receptors with muscimol reduced the calcium response after distant stimulation to 36.4% of baseline in five slices. Local stimulation showed no statistically significant change. A separate dopamine measurement fell by 38.2%.",
+        "limit": "The calcium and dopamine measurements came from different comparisons. Dividing the percentages would give a meaningless efficiency estimate. Neither experiment measured ATP saved per useful response. These experiments cannot predict a person’s response to a drug.",
+        "example": "A quieter amplifier may reduce hiss or make a useful voice inaudible. To distinguish those outcomes, measure recognition of the words and the noise separately. Here the equivalents might be correctly timed output, background activity and energy used during recovery."
+      },
+      "descartes": {
+        "systemGoal": "Integrate excitatory nicotinic input and inhibitory influence on the axon before release.",
+        "failureModes": "Opening a GABA-A channel increases conductance. A current that previously changed the voltage substantially may now have a smaller effect. Partial sodium-channel inactivation can also reduce spike size.",
+        "detection": "Separate the acetylcholine signal, axonal voltage, calcium entry and released dopamine. A change at one stage may be hidden in another readout.",
+        "compensatoryMechanisms": "If inhibition suppresses unwanted activity more than useful events, performance might be preserved. That selective advantage would need independent evidence.",
+        "secondaryCosts": "Reduced calcium entry might lower part of the pumping workload. Failed propagation could also reduce useful output, so the direction of the overall trade-off is unknown.",
+        "sustainedDemand": "Compare the timing and success of repeated signals, recovery and energy expenditure under equal demand. A single peak cannot demonstrate an endurance benefit.",
+        "competingExplanations": "Loss of time-locked output would count against the efficiency explanation. Another pitfall is that picrotoxin can inhibit nicotinic receptors in this preparation, confounding a comparison intended to isolate GABA-A."
+      },
+      "sources": [
+        {
+          "label": "Cell Reports (2025) · GABA-A receptors and nicotinic input to dopamine axons",
+          "url": "https://doi.org/10.1016/j.celrep.2025.116555"
+        },
+        {
+          "label": "Kramer et al. (2020) · Figures 3 and 5, evoked dopamine and calcium measurements",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7462615/"
+        },
+        {
+          "label": "Liu et al. (2022) · Action potentials beginning in distal dopamine axons",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35324301/"
+        }
+      ],
+      "relatedMechanisms": [
+        "acetylcholine-local-trigger",
+        "calcium-clearance",
+        "dopamine-vesicle-packet",
+        "signal-peak-vs-25ms-window"
+      ],
+      "relatedPosts": [
+        "MJB-SOC-020",
+        "MJB-SOC-071"
+      ],
+      "relatedMedihacker": [],
+      "shortTitle": "GABA-A gating",
+      "chartType": "axon"
+    }
+  ]
+}
