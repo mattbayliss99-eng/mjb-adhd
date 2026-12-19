@@ -258,6 +258,52 @@ There is also a statistical test for the broader idea. Define the proposed proce
 
 If the pattern disappears when a few favourite genes are removed, it may still describe an important mechanism for a subgroup. The evidence for a common explanation would be weaker. That distinction determines which people and outcomes a future study should include.
 
+## Can dopamine get out when the timing mechanism fails?
+
+*Evidence extension for review · 19 December 2026 · For the dopamine supply chain, Process Atlas F05 and the medicines guide*
+
+A scientist sends a brief electrical signal into a dopamine neuron and sees almost no response from a neighbouring cell. Then the scientist adds amphetamine and gets a response. What did the first experiment require that the second could do without?
+
+Researchers were able to ask this question in [mouse midbrain tissue](https://pmc.ncbi.nlm.nih.gov/articles/PMC6754207/). They removed two organising proteins, RIM1 and RIM2, from dopamine neurons. They measured an electrical current produced when dopamine activated D2 receptors. The response to electrical stimulation almost disappeared. Spontaneous events persisted. The researchers still recorded a response to amphetamine applied directly to the tissue, with no significant group difference detected in that small comparison.
+
+The experiment concerned release from cell bodies and dendrites. It establishes a way for two responses to come apart. Working backwards from a person's response to a tablet would require knowing which of several actions of the medicine mattered, in which cells and at what concentration.
+
+### A vesicle has to be ready when the signal arrives
+
+A vesicle holds transmitter inside a membrane. The receiving cell has receptors that respond once the transmitter is outside. Between those two states, a release site has to bring two membranes together, prepare them and let them merge at the right moment.
+
+- **RIM** helps organise the release site. One part binds Munc13. Another interacts with a scaffold called Liprin-α. In [mouse striatal dopamine axons](https://pubmed.ncbi.nlm.nih.gov/34767769/) these interactions helped explain why loss of RIM so strongly impaired evoked release. Removing Munc13 also changed axon structure, which complicates interpretation.
+- **Munc13** helps make the vesicle ready to fuse. Experiments at other synapses show how [RIM can relieve a self-inhibited state of Munc13](https://pmc.ncbi.nlm.nih.gov/articles/PMC3063404/). Munc13 can [bridge membranes](https://pubmed.ncbi.nlm.nih.gov/27213521/). Its MUN domain helps [open syntaxin](https://www.nature.com/articles/nsmb.3038) so proteins known as SNAREs can assemble and draw the membranes together.
+- **Calcium** entering after an electrical impulse activates sensors including [synaptotagmin-1](https://pubmed.ncbi.nlm.nih.gov/32490813/) that help trigger fast fusion. A full vesicle can miss an opportunity if it is still being prepared.
+
+A [2026 mouse study](https://pubmed.ncbi.nlm.nih.gov/42362379/) found that removing Munc13 reduced evoked dopamine transmission from cell bodies and dendrites while spontaneous transmission persisted. A change in one mode of release can leave another available.
+
+### How does the terminal cope with a second request?
+
+Imagine two terminals with one ready site each. A releases one unit with a probability of one half. B releases two units with a probability of one quarter. Both deliver **half a unit on average** on the first request. A single trial might deliver zero, one or two units.
+
+Now send a second request before either site can refill. A still has a ready site in half the trials. B still has one in three quarters. Assuming the same chance of release from each ready site, A now delivers 0.25 units on average and B delivers 0.375. B started with the lower release probability and kept more sites available. If the sites recover fully between requests, the difference disappears.
+
+These are invented numbers. The useful prediction is that varying the gap can reveal a difference that a single pulse conceals. Experiments in [PC12 cells](https://pubmed.ncbi.nlm.nih.gov/8592133/) illustrate why scientists separate these variables. L-DOPA raised the average amount released per event to at least 250% of control without increasing event frequency under the conditions tested. That is at least 2.5 times the original amount, a rise of at least 150%. It gives no human treatment multiplier.
+
+### The incoming signal can change too
+
+[Local acetylcholine release](https://www.sciencedirect.com/science/article/pii/S0896627312004436) can activate nicotinic receptors on dopamine axons and trigger dopamine release. In a [second mouse study](https://www.nature.com/articles/s41593-025-01906-5), that local activation could also leave the axon harder to excite again for roughly 100 milliseconds. Even a weak input that produced no detectable dopamine could suppress the response to the next input. The effect varied across the striatum.
+
+That changes how we interpret a weak second response. Before concluding the vesicles had run out, we would want to know whether the second electrical signal reached the release site and whether calcium entered.
+
+### What a medicine changes
+
+Dexamfetamine can affect dopamine and noradrenaline. Their transporters normally take transmitter back into a cell. Amphetamine can compete with uptake and can favour outward transport. The balance depends on the preparation and exposure. [Transporter experiments](https://pubmed.ncbi.nlm.nih.gov/10531412/) and [mouse slice experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3988413/) help distinguish these actions. Experiments in [fruit flies](https://www.nature.com/articles/ncomms10652) also reveal how amphetamine can change the acidity of vesicles and redistribute stored transmitter.
+
+A [rat study](https://pubmed.ncbi.nlm.nih.gov/23303926/) found more frequent and longer dopamine transients. A transient is a measurable change in local concentration. A single transient can reflect many terminals, release events and changes in uptake. [Human PET after oral dexamfetamine](https://pubmed.ncbi.nlm.nih.gov/14579423/) gives an indirect measure over a much longer interval. Neither measurement counts individual fusions in a person's brain.
+
+### What would count as restored function?
+
+In [mice with severely impaired fast dopamine signalling](https://www.nature.com/articles/s41586-024-08038-z), baseline dopamine persisted and spontaneous movement remained possible. Behaviour directed towards reward was impaired. That result gives a reason to measure several functions separately before treating any one improvement as evidence that the whole system has recovered.
+
+For ADHD research, the useful question is which measure would distinguish a shortfall in available transmitter from a timing problem or a change in how the receiving circuit uses an input. These experiments offer ways of testing that question. [Human ADHD evidence](https://pubmed.ncbi.nlm.nih.gov/39619336/) does not establish one shared dopamine defect.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
