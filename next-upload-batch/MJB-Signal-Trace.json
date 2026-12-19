@@ -1,0 +1,282 @@
+{
+  "title": "From amino acids to a dopamine signal",
+  "revision": "2026-12-19",
+  "status": "Editorial review only",
+  "integration": "Extend existing Rev 3.1 briefings using briefing and slug. The related array contains reading links, not causal edges. Keep measurement questions separate from findings. No production URLs assumed.",
+  "sections": [
+    {
+      "id": "supply",
+      "title": "Amino acids",
+      "step": "Phenylalanine → tyrosine",
+      "component": "PAH · phenylalanine hydroxylase",
+      "summary": "The liver can turn dietary phenylalanine into tyrosine. Food and protein turnover also supply tyrosine.",
+      "mechanism": "PAH uses tetrahydrobiopterin (BH₄), oxygen and active-site iron. Tyrosine entering blood joins a pool shared by many tissues.",
+      "context": "Other sources of tyrosine can obscure a change in this conversion. A blood concentration captures the balance of production and use.",
+      "discriminator": "An isotope label can distinguish newly converted molecules from those already in the pool. A concentration alone cannot.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/17513421/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1945210/"
+      ],
+      "related": [
+        "lat1",
+        "th"
+      ],
+      "briefing": "MECH-13",
+      "slug": "gwas-39-loci-204-genes"
+    },
+    {
+      "id": "lat1",
+      "title": "Barrier transport",
+      "step": "Blood ↔ brain barrier cells",
+      "component": "LAT1 · SLC7A5 with CD98 / SLC3A2",
+      "summary": "Tyrosine shares a transport system with other large neutral amino acids. The mix matters as well as the amount.",
+      "mechanism": "LAT1 exchanges substrates across a membrane. Its partner CD98 supports surface expression. A brain capillary endothelial cell has two faces, and crossing one membrane is only part of delivery to brain tissue.",
+      "context": "Competitors such as leucine and phenylalanine, substrates on the far side and available transporters all influence exchange. Extra circulating tyrosine need not produce a proportional increase downstream.",
+      "discriminator": "Compare transport at matched tyrosine with different competing amino acid mixtures. A plasma ratio alone cannot establish a transporter defect.",
+      "evidenceSetting": "Transport studies",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6023973/",
+        "https://pubmed.ncbi.nlm.nih.gov/17513421/"
+      ],
+      "related": [
+        "supply",
+        "th"
+      ],
+      "briefing": "MECH-11",
+      "slug": "pharmacological-compensation"
+    },
+    {
+      "id": "th",
+      "title": "First conversion",
+      "step": "Tyrosine → L-DOPA",
+      "component": "TH · tyrosine hydroxylase",
+      "summary": "In a dopamine-producing neuron this reaction adds a hydroxyl group to tyrosine.",
+      "mechanism": "TH requires oxygen, reduced iron and BH₄. Phosphorylation, substrate availability and feedback from catecholamines help regulate its activity. PAH and TH both use BH₄ in different reactions.",
+      "context": "Supply can matter more when demand is high. When enzyme capacity or regulation limits conversion, higher precursor availability may make little difference.",
+      "discriminator": "Compare labelled precursor entry with product formation under matched activity. Normal entry alongside reduced conversion would weaken a transport-only account.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/8798695/",
+        "https://pubmed.ncbi.nlm.nih.gov/17513421/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603479/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1945210/"
+      ],
+      "related": [
+        "aadc",
+        "supply"
+      ],
+      "briefing": "MECH-14",
+      "slug": "dopamine-vesicle-packet"
+    },
+    {
+      "id": "aadc",
+      "title": "Dopamine synthesis",
+      "step": "L-DOPA → dopamine + CO₂",
+      "component": "AADC · DDC",
+      "summary": "Aromatic L-amino acid decarboxylase removes a carboxyl group. Dopamine is now present in the cell’s fluid compartment.",
+      "mechanism": "This enzyme uses pyridoxal phosphate, the active coenzyme form of vitamin B6. It also converts 5-HTP to serotonin. Sharing an enzyme does not require simultaneous production in the same terminal.",
+      "context": "Enzyme distribution and access to precursors matter. A change in dopamine production need not change the amount inside a release-ready vesicle.",
+      "discriminator": "Separate newly synthesised dopamine from vesicle content and evoked release. Neither a perceived benefit nor a cofactor requirement demonstrates deficiency.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603479/",
+        "https://pubmed.ncbi.nlm.nih.gov/8281440/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13706940/"
+      ],
+      "related": [
+        "load",
+        "methyl"
+      ],
+      "briefing": "MECH-14",
+      "slug": "dopamine-vesicle-packet"
+    },
+    {
+      "id": "chain",
+      "title": "Electron transport",
+      "step": "Redox energy → proton gradient",
+      "component": "Respiratory complexes I–IV",
+      "summary": "Electrons from fuel oxidation pass through carriers to oxygen. Complexes I, III and IV use energy from those transfers to pump protons across the inner mitochondrial membrane.",
+      "mechanism": "NADH feeds complex I. Complex II provides another entry point via ubiquinone without pumping protons itself. The resulting electrochemical gradient has a voltage component and a pH component.",
+      "context": "Alternative electron entry can preserve some flow with a different proton yield. Oxygen availability, supply of reducing equivalents and proton leak all affect the outcome.",
+      "discriminator": "Oxygen consumption can continue while ATP yield falls. Compare respiration with ATP production and membrane potential before assigning a bottleneck.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK26904/"
+      ],
+      "related": [
+        "atp",
+        "shuttle"
+      ],
+      "briefing": "MECH-03",
+      "slug": "malate-aspartate-shuttle"
+    },
+    {
+      "id": "shuttle",
+      "title": "Metabolic support",
+      "step": "Cytosolic reducing power → mitochondria",
+      "component": "Malate–aspartate shuttle",
+      "summary": "Paired reactions and carriers transfer reducing equivalents across the inner membrane while NADH itself stays in its compartment.",
+      "mechanism": "Malate and oxaloacetate interconvert on either side. Aspartate, glutamate and other intermediates help complete the cycle. In mouse substantia nigra dopamine neurons calcium also helps tune this pathway to activity.",
+      "context": "A second calcium-sensitive route uses the mitochondrial calcium uniporter. In the mouse study, interfering with either route impaired sustained firing. Their contributions overlapped but were not interchangeable.",
+      "discriminator": "Compare early spikes with late firing and ATP balance under sustained demand. This experiment did not measure fatigue in people with ADHD or test dietary malate.",
+      "evidenceSetting": "Mouse neurons",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/36179023/",
+        "https://pubmed.ncbi.nlm.nih.gov/38945121/"
+      ],
+      "related": [
+        "chain",
+        "voltage"
+      ],
+      "briefing": "MECH-03",
+      "slug": "malate-aspartate-shuttle"
+    },
+    {
+      "id": "atp",
+      "title": "Energy conversion",
+      "step": "Proton gradient → ATP",
+      "component": "F₀F₁ ATP synthase",
+      "summary": "Proton flow back towards the mitochondrial matrix can drive the formation of ATP from ADP and phosphate.",
+      "mechanism": "A rotating membrane sector couples proton movement to catalytic changes. ATP is a transferable chemical energy source. A mitochondrial voltage and the voltage across a neuron’s surface are separate quantities.",
+      "context": "ATP use, glycolysis and buffering can keep a concentration steady even while production rates change. Under load, reserve capacity may become important.",
+      "discriminator": "Compare the rate of ATP replacement with demand and recovery. A single resting ATP value cannot quantify the available reserve.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK26904/",
+        "https://pubmed.ncbi.nlm.nih.gov/36179023/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK26894/"
+      ],
+      "related": [
+        "voltage",
+        "load"
+      ],
+      "briefing": "MECH-03",
+      "slug": "malate-aspartate-shuttle"
+    },
+    {
+      "id": "voltage",
+      "title": "Excitability",
+      "step": "Ion gradients → action potential",
+      "component": "Na⁺/K⁺ ATPase · voltage-gated channels",
+      "summary": "The pump uses ATP to move three sodium ions out and two potassium ions in. Selective ion permeability helps establish the resting voltage.",
+      "mechanism": "During a typical axonal spike, sodium channels open rapidly and then inactivate. Increased potassium conductance helps repolarise the membrane. The pump maintains gradients over longer periods.",
+      "context": "Recent firing alters channel availability. The next stimulus can arrive while some channels are still recovering even if ATP remains adequate.",
+      "discriminator": "Compare spike arrival at the terminal with calcium entry and release. A missing spike and a spike that fails to evoke fusion predict different recordings.",
+      "evidenceSetting": "Electrophysiology",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+        "https://pubmed.ncbi.nlm.nih.gov/35324301/"
+      ],
+      "related": [
+        "trigger",
+        "atp"
+      ],
+      "briefing": "MECH-05",
+      "slug": "synaptic-transmission-windows"
+    },
+    {
+      "id": "load",
+      "title": "Vesicle filling",
+      "step": "Cytosolic dopamine → vesicle",
+      "component": "V-ATPase · VMAT2 / SLC18A2",
+      "summary": "A pump spends ATP to acidify a vesicle. A separate transporter uses the gradient to concentrate monoamines inside.",
+      "mechanism": "VMAT2 exchanges one monoamine for approximately two protons moving out. This membrane surrounds a vesicle. The mitochondrial proton gradient cannot directly fill it.",
+      "context": "A smaller cargo, fewer ready vesicles and lower fusion probability can each reduce the signal. Changing cytosolic supply helps only when that supply constrains filling.",
+      "discriminator": "Compare vesicle acidity, transmitter content and fusion events independently. Normal cargo with few fusion events weakens a filling-only account.",
+      "evidenceSetting": "Transport studies",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3625309/"
+      ],
+      "related": [
+        "trigger",
+        "aadc"
+      ],
+      "briefing": "MECH-14",
+      "slug": "dopamine-vesicle-packet"
+    },
+    {
+      "id": "trigger",
+      "title": "Local control",
+      "step": "Acetylcholine → axonal excitation",
+      "component": "Nicotinic acetylcholine receptors",
+      "summary": "In mouse striatum, local acetylcholine can initiate an electrical impulse in a dopamine axon.",
+      "mechanism": "Activation of nicotinic receptors allows cations to move across the membrane. Under suitable conditions depolarisation recruits voltage-gated channels and triggers a local action potential.",
+      "context": "Receptor availability, prior activation and axonal excitability affect the response. A similar acetylcholine signal need not produce an identical axonal response.",
+      "discriminator": "Measure acetylcholine, axonal voltage and dopamine separately. A change after the first measurement leaves more than one possible downstream explanation.",
+      "evidenceSetting": "Mouse axons",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/35324301/",
+        "https://pubmed.ncbi.nlm.nih.gov/22794260/"
+      ],
+      "related": [
+        "voltage",
+        "fusion"
+      ],
+      "briefing": "MECH-17",
+      "slug": "acetylcholine-local-trigger"
+    },
+    {
+      "id": "fusion",
+      "title": "Fast release",
+      "step": "Ca²⁺ entry → vesicle fusion",
+      "component": "Synaptotagmin-1 · release machinery",
+      "summary": "A spike can open calcium channels. Calcium near a prepared vesicle can trigger rapid fusion and release.",
+      "mechanism": "In mouse striatum, disrupting synaptotagmin-1 strongly impaired fast action-potential-driven dopamine release. Spontaneous release could still occur. Different release modes have different requirements.",
+      "context": "The distance between channels and sensors, available vesicles and prior activity all matter. Calcium averaged over the axon may miss the signal at the sensor.",
+      "discriminator": "Record early and delayed release separately. A preserved total across a long window could conceal a smaller early response. The example is a prediction, not a personal measurement.",
+      "evidenceSetting": "Mouse experiment",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/32490813/"
+      ],
+      "related": [
+        "clearance",
+        "load"
+      ],
+      "briefing": "MECH-18",
+      "slug": "gaba-axon-gating"
+    },
+    {
+      "id": "clearance",
+      "title": "Signal duration",
+      "step": "Extracellular dopamine → uptake or spread",
+      "component": "DAT · SLC6A3",
+      "summary": "An extracellular measurement reflects what arrived and what left the sampled space.",
+      "mechanism": "The dopamine transporter returns dopamine to cells using ion gradients. Diffusion also redistributes molecules. A recovered molecule can be repackaged or metabolised.",
+      "context": "Slower removal can partly offset smaller release in an accumulated measurement. Equal peaks can have different rising and falling phases.",
+      "discriminator": "Compare the falling phase after a defined input with an independent estimate of release. Fitting both from a single peak requires assumptions.",
+      "evidenceSetting": "Experimental model",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3598088/",
+        "https://pubmed.ncbi.nlm.nih.gov/38789677/"
+      ],
+      "related": [
+        "methyl",
+        "load"
+      ],
+      "briefing": "MECH-15",
+      "slug": "signal-peak-vs-25ms-window"
+    },
+    {
+      "id": "methyl",
+      "title": "Methyl transfer",
+      "step": "Methionine → SAM → methylated product",
+      "component": "MAT · COMT",
+      "summary": "Methionine adenosyltransferase uses methionine and ATP to make S-adenosylmethionine (SAM). Many enzymes draw on this donor.",
+      "mechanism": "Catechol-O-methyltransferase transfers a methyl group from SAM to a catechol, forming S-adenosylhomocysteine. Dopamine can become 3-methoxytyramine. Other enzymes and uptake routes also influence dopamine’s fate.",
+      "context": "The balance varies by tissue, compartment and substrate. Methylation of a catechol and methylation of DNA involve different enzymes. Neither has a single whole-body speed setting.",
+      "discriminator": "A metabolite level depends on formation and subsequent clearance. It cannot identify a general methylation deficit or predict the response to a supplement.",
+      "evidenceSetting": "Biochemistry",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6826121/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11263458/"
+      ],
+      "related": [
+        "clearance",
+        "atp"
+      ],
+      "briefing": "MECH-11",
+      "slug": "pharmacological-compensation"
+    }
+  ]
+}
