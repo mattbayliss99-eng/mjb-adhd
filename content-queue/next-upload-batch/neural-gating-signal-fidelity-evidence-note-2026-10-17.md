@@ -304,6 +304,42 @@ In [mice with severely impaired fast dopamine signalling](https://www.nature.com
 
 For ADHD research, the useful question is which measure would distinguish a shortfall in available transmitter from a timing problem or a change in how the receiving circuit uses an input. These experiments offer ways of testing that question. [Human ADHD evidence](https://pubmed.ncbi.nlm.nih.gov/39619336/) does not establish one shared dopamine defect.
 
+## How can we tell whether a mitochondrion stopped in the right place?
+
+*20 December 2026 · Evidence extension for editorial review · Cross-reference the movement guide and the question about sustaining activity.*
+
+Imagine two axons, each with five visible mitochondria. In each axon one mitochondrion is moving. In the first axon three of the others have stopped beside an active site where the neuron releases a chemical messenger. In the second, all four are sitting near the cell body, far from that site.
+
+Both measurements say 20% moving. Only the first tells a story of successful delivery to that particular site. These numbers are invented. Researchers can test the distinction by tracking where the mitochondria go and measuring what happens there.
+
+### How a neuron changes the distribution
+
+Microtubules form tracks inside the neuron. In an axon, kinesin-1 usually carries mitochondria away from the cell body and dynein carries them back. Dendrites have a mixture of track orientations. A motor travelling towards one end of a microtubule can therefore travel in different directions relative to the cell body. Proteins called Miro and TRAK help connect mitochondria to motors. The distribution of these adaptors can influence which branch receives a mitochondrion. [Transport review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7373250/) · [TRAK experiments](https://doi.org/10.1016/j.neuron.2012.11.027)
+
+Once a mitochondrion reaches an active region, several mechanisms can hold it there. A local increase in calcium can contribute to a pause. In one experimental model, intense synaptic activity created a local energy deficit that activated a sensor called AMPK. A chain of signals involving PAK and myosin VI enabled syntaphilin to help secure mitochondria to actin near release sites. Interfering with this response impaired recovery after repeated stimulation. [Calcium and stopping](https://doi.org/10.1016/j.neuron.2009.01.030) · [Energy sensing and capture](https://pmc.ncbi.nlm.nih.gov/articles/PMC7572785/)
+
+That creates a feedback loop. Activity changes the demand for ATP. Demand can affect where mitochondria stop. Their position then affects the local capacity to supply ATP and handle calcium during further activity.
+
+A second study reached the problem from the other direction. Researchers partially inhibited mitochondrial energy production. In their models, AMPK altered TRAK1 through phosphorylation and mitochondrial movement fell. A change in energy production can therefore precede a change in transport. Establishing an oscillation would take additional evidence of a repeating sequence under stable conditions. [Falk and colleagues, 2026](https://pubmed.ncbi.nlm.nih.gov/41615403/)
+
+### Three experiments that separate speed from movement
+
+**ATL1 and the number of journeys.** Atlastin-1 helps fuse membranes in the endoplasmic reticulum, a connected network within the cell. In neurons derived from a person with an ATL1 p.Pro342Ser variant, fewer mitochondria moved and researchers counted fewer fast outward movements. They detected no significant difference in the speeds of the movements they measured. In another experiment involving the same variant, cargo labelled with a synaptic vesicle protein called synaptophysin travelled outwards more slowly. The cargo matters. [Mitochondria, figure 7](https://pmc.ncbi.nlm.nih.gov/articles/PMC4189900/) · [Synaptophysin, figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720406/)
+
+**SACS and the fraction moving.** Sacsin helps organise the internal structure of cells. In cultured mouse spinal motor neurons lacking sacsin, 8% of axonal mitochondria showed sustained movement in one direction at day 21, compared with 32% in controls. By day 35 the figures were 3–4% and 20%. For a separate comparison, researchers timed mitochondria moving over 11 micrometres. They detected no significant speed difference, although this comparison included only five to ten mitochondria per condition. [Larivière and colleagues, figure 8G–J](https://pmc.ncbi.nlm.nih.gov/articles/PMC4291249/) · [Sacsin and microtubules](https://pmc.ncbi.nlm.nih.gov/articles/PMC9437860/)
+
+**SPG7 and outward speed.** Paraplegin is part of a protein quality-control complex in the inner mitochondrial membrane. In cortical neurons derived from three people with SPG7-related disease and three controls, mean outward mitochondrial velocity was 37% lower in the affected group at day 14 of differentiation. The difference narrowed by day 28. Return speed and the share of movements directed outwards were similar between groups. The authors proposed both mechanical constraints and altered calcium regulation as possible explanations. [Neubauer and colleagues, figure 3 and supplementary figures 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13296996/)
+
+One reason to compare methods is that a speed threshold can change an event count. A run slowing from 0.35 to 0.25 micrometres per second would disappear from the ATL1 study’s count of events above 0.30. The SPG7 investigators found fewer fast outward movements and more slow ones. This illustrates why a smaller count of fast events alone cannot identify a failure to start moving.
+
+### Where the dendrites come in
+
+In a separate mouse experiment, cerebellar Purkinje cells lacking sacsin had similar total mitochondrial volume relative to cell size as controls. Yet the cell bodies contained more mitochondria by volume, while distant dendrites contained less. The endoplasmic reticulum showed a similar redistribution. A whole-cell measurement would have missed that finding. [Dendrite measurements, figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10371240/)
+
+A useful test would follow the same region through repeated demands. Did mitochondria arrive, stay and later move on? Did local ATP and calcium recover? Did the next signal get through? ATP can also spread from neighbouring sites, so a synapse without a resident mitochondrion may still function well. [ATP and vesicle recycling](https://pubmed.ncbi.nlm.nih.gov/26126824/)
+
+These studies explain how to distinguish several cellular processes. They do not establish that a particular pattern of fatigue, attention or medication response identifies any of these genetic conditions.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
