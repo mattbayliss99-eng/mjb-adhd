@@ -1,0 +1,5 @@
+levels,allowed_pct,allowed_peak_ms,targets,eight_measures,plus_two_decay_measures,plus_first_25ms
+6,3,5,4110,1644,462,216
+6,5,8,6738,6234,3630,2304
+7,3,5,10612,7175,2541,1176
+7,5,8,17486,16870,11389,8085
