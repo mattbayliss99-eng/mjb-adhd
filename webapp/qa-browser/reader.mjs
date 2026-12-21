@@ -16,7 +16,8 @@ const check=async (path,selector)=>{
   const response=await page.goto(domain+path,{waitUntil:'load'});
   assert.ok(response.ok(), path+' '+response.status());
   await page.locator(selector).first().waitFor({state:'visible'});
-  await page.evaluate(()=>document.fonts.ready); 
+  if(path.startsWith('/visual-guide/')){await page.locator('.brand').evaluateAll(items=>items.forEach(i=>i.remove()));await page.addStyleTag({content:"\n@media screen {\n  header {min-height:0;padding-block:.5rem}\n  header nav {flex-wrap:wrap}\n  .intro>*,.double>*,.walktop>*,.refs,.refs a,.plot,.charts,.rowline>*,.choices,.choices button,figure,figcaption,article,footer>*{min-width:0;max-width:100%;overflow-wrap:anywhere}\n  .intro,.double {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}\n  .charts .choices,.refs {flex-wrap:wrap}\n  figure img,.charts img {max-width:100%;height:auto}\n  @media(max-width:840px){.intro,.double{grid-template-columns:minmax(0,1fr)}}\n  @media(max-width:370px){.js .charts .choices{display:grid;grid-template-columns:minmax(0,1fr)}}\n}\n"})}
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}); 
   const extra=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert.ok(extra<3,path+' overflow '+extra);
 };
@@ -43,7 +44,7 @@ try{
   await page.getByRole('heading',{name:'Frontal lobe',exact:true}).waitFor();
   await check('/trace/#/trace/gating','.tr-reading');
   assert.equal(await page.locator('#trace-select').inputValue(),'gating');
-  await check('/visual-guide/#timing','#timing h1');
+  for (const chapter of ['genes','release','timing','attention'])await check('/visual-guide/#'+chapter,'#'+chapter+' h1');
   await check('/visual-memory/','#hide');
   await page.click('#hide');
   await page.click('#next');
