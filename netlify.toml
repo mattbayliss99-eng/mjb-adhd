@@ -1,6 +1,9 @@
-# Pushes to main must not republish the old static site.
-# The app is on release/prep-20261107. It is not published from this branch.
-# Exit 0 tells Netlify to skip the build, so the published deploy stays as it is.
+# Production reader. The earlier static site and editorial queue stay outside the publish tree.
 [build]
-  publish = "site"
-  ignore = "exit 0"
+  base = "webapp"
+  publish = "dist"
+  command = "node scripts/check-mjb-release.mjs && npm run build:netlify"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_AUTH_ENABLED = "false"

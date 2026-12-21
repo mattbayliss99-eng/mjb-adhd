@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261221"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261221"><meta property="og:image" content="https://mjb-adhd.org.uk/assets/og-share.jpg?v=20261221"><meta property="og:site_name" content="MJB ADHD"><meta name="theme-color" content="#11110f"><link rel="stylesheet" href="/research/nav.css"><meta name="referrer" content="no-referrer"><title>Brain atlas · MJB ADHD</title><style>/* Keep the reading surface fluid at high zoom. */
+:root{--surface:#171715;--bg:#11110f;--card:#1b1b19;--border:#403f38;--muted:#c7c6b9;--gold-title:#f0d78d;--gold-trim:#e6bd5b;--teal:#8dddd0;--cream:#f5f1e8;--radius:14px;color-scheme:dark}
+.ba *{min-width:0;overflow-wrap:anywhere}
+.ba-head,.ba-grid,.ba-foot{display:grid;gap:18px;grid-template-columns:1.28fr 1fr}
+.ba-head{align-items:center;margin:.6rem 0 1rem}
+.ba-head label{justify-self:end;color:var(--teal);font-size:.84rem;font-weight:600}
+.ba-head h1{margin:0;font-size:clamp(2rem,4vw,2.65rem);letter-spacing:-.04em}
+.ba-head p,.ba-foot p{margin:3px 0 8px}
+.ba select{display:block;width:100%;margin-top:.25rem;min-height:44px;border:1px solid #615f55;padding:.5rem .8rem;border-radius:9px;font:inherit;color:var(--cream);background:#191a17}
+.ba-map,.ba-sheet,.ba-foot{border-radius:18px;border:1px solid #45463e;overflow:hidden;background:#1a1b19}
+.ba-map{align-self:start;background:#121b1b}
+.ba-tabs{display:flex;flex-wrap:wrap;background:#192221;padding:.4rem;gap:.2rem}
+.ba-tab,.ba-other,.ba-name,.ba-pin{display:flex;color:#dfebe8;align-items:center;font-weight:550;text-decoration:none;line-height:1.25}
+.ba-tab{justify-content:center;flex:auto;padding:.65rem .4rem;font-size:.9rem;border-radius:10px;text-align:center;min-height:44px}
+.ba-tab[aria-current],.ba-other[aria-current]{background:#9ae4d3;color:#152723}
+.ba-draw{position:relative;background:radial-gradient(ellipse,#243435,transparent 69%),radial-gradient(#364643 .8px,transparent 1px) 50% 50%/17px 17px}
+.ba-draw svg{width:100%;height:auto;display:block}
+.ba-draw .shape,.ba-draw .ghost{stroke:#141d1d;stroke-width:4;stroke-linejoin:round}
+.ba-draw .ghost{fill:#223638;stroke:#5b7776;stroke-width:2}
+.ba-draw .axis{fill:#adc2bf;font:600 14px system-ui;letter-spacing:2px}
+.ba-draw .fold{stroke:#102023;stroke-linecap:round;stroke-width:5;fill:none;opacity:.48}
+.ba-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;justify-content:center;width:clamp(24px,3vw,35px);aspect-ratio:1;background:#0f1d1e;color:#ecfffc;border:2px solid #e5fff6;box-shadow:0 1px 6px #10141675;font:700 .9rem system-ui}
+.ba-pin[aria-current]{background:#ffdc8b;border-color:#181917;color:#181917;box-shadow:0 0 0 4px #ffe0a16e}
+.ba :is(.ba-name,.ba-pin,.ba-tab,.ba-other):is(:focus-visible,:hover){outline:3px solid #f6d998;outline-offset:1px;color:#fff;background:#314747}
+.ba-key{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:5px .75rem}
+.ba-name{gap:9px;padding:7px;min-height:44px;border-radius:9px;font-size:.93rem}
+.ba-name b{flex:none;border-radius:50%;width:1.45rem;line-height:1.45rem;background:#263837;text-align:center;font-size:.81rem}
+.ba-name[aria-current]{color:#ffe09f;background:#393127}
+.ba-name[aria-current] b{background:#ffdc8b;color:#151515}
+.ba small{display:block;color:#bcc8c3;font-size:.83rem;line-height:1.42}
+.ba-map small{padding:.48rem 1.25rem .95rem}
+.ba-sheet,.ba-foot{padding:1.3rem 1.45rem}
+.ba-type{color:var(--teal);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.ba-sheet h2{font-size:1.9rem;letter-spacing:-.04em;margin:.1rem 0 .55rem}
+.ba-sheet p{margin:.1rem 0 .9rem;line-height:1.52}
+.ba-intro{font-size:1.09rem}
+.ba-sheet details{border:0;border-top:1px solid #44443c;border-radius:0;background:transparent;padding:0;margin:0}
+.ba-sheet details:last-of-type{margin-bottom:.9rem;border-bottom:1px solid #44443c}
+.ba-sheet summary{color:var(--gold-title);padding:.73rem 0;cursor:pointer;font-weight:650}
+.ba-refs{display:grid;gap:10px;padding-bottom:14px}
+.ba-next{display:flex;gap:7px;flex-wrap:wrap;margin:.55rem 0}
+.ba-other{font-size:.88rem;background:#253331;color:var(--teal);padding:.58rem .68rem;border-radius:9px}
+.ba-link{padding:.8rem .94rem;background:#27251e;border-left:3px solid #e8c679;margin-top:1rem}
+.ba-link a{display:block;font-weight:600;color:#ffe1a1}
+.ba-foot{margin:18px 0 .8rem;grid-template-columns:1fr 2fr}
+.ba-foot h2{font-size:1.18rem;margin:0 0 .6rem}
+.ba-proof{font-size:.88rem;color:#98dece;font-weight:600;margin:.6rem 0 .2rem}
+@media(max-width:1190px){.topbar-inner{flex-wrap:wrap}.nav-links{flex-wrap:wrap}}
+@media(max-width:850px){.ba-head,.ba-grid,.ba-foot{grid-template-columns:minmax(0,1fr);gap:10px}.ba-head label{justify-self:stretch}.ba-sheet,.ba-foot{padding:1rem}.ba-tab{font-size:.83rem}.ba-key{padding:0 .36rem}.ba-name{font-size:.85rem;padding:6px;gap:.35rem}.ba-pin{font-size:12px}.ba-tabs{display:grid;grid-template-columns:1fr 1fr}.ba-map small{padding:.5rem .8rem}.ba-sheet h2{font-size:1.6rem}.ba-head p{margin:0}.ba-head{margin:.25rem 0 .75rem}}
+@media print{.ba-tabs,.ba-head label,.ba-foot,.ba-next{display:none}.ba-grid{display:block}.ba-pin{color:#111!important;background:white!important;border-color:#444}.ba-sheet,.ba-map{break-inside:avoid}.ba-map{max-width:420px}}
+
+.ba-draw .fold,.ba-draw svg>path:not(.shape){pointer-events:none}
+.ba-draw path.shape{cursor:pointer}
+.ba-draw path.shape:hover{stroke:#fff4cb;stroke-width:5px}
+.ba-sheet:focus{outline-offset:-3px}
+.ba-return{display:none}
+@media(max-width:850px){.ba-return{display:block;margin:0 0 .6rem}.ba-sheet,.ba-tabs{scroll-margin-top:.5rem}}
+@media(max-width:349px){.ba-pin{width:22px}.ba-key .ba-name{font-size:.82rem}}
+
+*{box-sizing:border-box}body{background:#11110f;color:#f5f1e8;font:16px/1.55 system-ui,sans-serif;margin:0}
+main,header{max-width:1150px;margin:auto;padding:14px 17px;overflow-wrap:anywhere}
+header{border-bottom:1px solid #464541;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header strong{background:#f4d583;color:#191915;border-radius:6px;padding:3px 8px}header small{color:#c0c9c5}
+h1,h2,h3,a{color:#f2d992;margin:.45rem 0;line-height:1.25}a{line-height:1.4}
+a,button,summary,select{cursor:pointer}
+button{font:inherit;color:#fff;border:1px solid #7f806d;background:#282720;border-radius:8px;padding:.45rem .85rem}
+:focus-visible{outline:3px solid #92e9db;outline-offset:3px}.muted{color:#c5c8c4}
+.mini{max-width:790px;margin:auto}.mini a{display:block;padding:9px 0}
+.mini summary{padding:14px 0;font-weight:700;color:#97dfd4}.mini details{border-top:1px solid #4a4a41}
+.ba a{margin:0}.ba-head h1{color:#fff6e9}
+</style></head><body><div class="mjb-strip"><a href="/" class="mjb-name" aria-label="MJB ADHD home"><img width="36" height="36" src="/media/mjb-emblem.jpg?v=20261221" alt="">MJB ADHD</a><a href="/research/">Guides</a><a href="/brain/">Brain atlas</a><a href="/trace/">Signal trace</a><a href="/visual-guide/">Evidence</a><a href="/visual-memory/">Memory</a><a href="https://www.reddit.com/user/MJB-ADHD/" rel="noopener noreferrer">Reddit ↗</a></div><main tabindex="-1">Turn on JavaScript to explore the atlas.</main><script>const MECHANISMS_LIST=[{"id": "MECH-01", "slug": "biological-redundancy", "title": "When the receiving side weakens, can the sender adjust?", "summary": "One way to compensate is to use a different pathway. Another is to change the amount sent through the same connection. The second strategy has a name when a nerve ending increases release to restore a weakened response — presynaptic homeostatic potentiation.", "centralQuestion": "How could a synapse keep producing the same response after a fault?", "sources": [{"label": "Frank et al. (2006) · How quickly the fly synapse adjusts", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2673733/"}, {"label": "Müller & Davis (2012) · Calcium entry and restored release", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4367479/"}], "descartes": {"systemGoal": "Keep the muscle’s electrical response to a nerve impulse within a useful range.", "failureModes": "If muscle receptors respond less strongly, each vesicle of transmitter has a smaller effect.", "detection": "Researchers compare the response to a single packet with the response evoked by an impulse. Signals travel back towards the nerve ending, though the measurements alone do not identify the first sensor.", "compensatoryMechanisms": "More calcium enters the nerve ending during an impulse, supporting the release of more vesicles. The original receptor problem can remain.", "secondaryCosts": "Extra release may require more vesicle recycling and ion transport. The size of that cost needs a separate measurement.", "sustainedDemand": "Compare the first response, the response late in a train and recovery after a pause. Stable output throughout would argue against rapid exhaustion in that preparation.", "competingExplanations": "An increase in calcium alone has several explanations. The compensation account is stronger if a known reduction on the receiving side precedes it and blocking the adjustment prevents recovery."}}, {"id": "MECH-02", "slug": "cost-of-compensation", "title": "The cost of compensation", "summary": "A correct answer tells you that a person got there. It says little about how long it took to start, how many checks were needed, or what they could do afterwards. Those outcomes can be recorded separately.", "centralQuestion": "Can two people get the same score with very different levels of effort?", "sources": [{"label": "Hsu, Eastwood & Toplak (2017) · Perceived effort and discomfort in students", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5359313/"}], "descartes": {"systemGoal": "Describe both the outcome and what completing it required.", "failureModes": "A test that begins when a person presses Start may omit the longest part of the task. Counting only completed attempts also excludes attempts that never began.", "detection": "Record five things separately — whether the goal was clear, time to first action, accuracy, effort or help required, and the ability to repeat the task. Keep “never started” distinct from missing data.", "compensatoryMechanisms": "Written prompts, slower checking or help from someone else can support an accurate result. The support belongs in the record.", "secondaryCosts": "Extra time, discomfort or a later task left undone are outcomes worth asking about. None follows automatically from a high score.", "sustainedDemand": "Compare early and late attempts at similar difficulty. Look for different patterns in effort and accuracy, including improvement with practice.", "competingExplanations": "Pain, sleep, anxiety and task familiarity can change effort. If reducing the number of checks changes neither effort nor time, checking alone is a weaker explanation."}}, {"id": "MECH-03", "slug": "malate-aspartate-shuttle", "title": "The malate–aspartate shuttle", "summary": "When a cell breaks down glucose, it transfers electrons to a carrier called NADH. The inner mitochondrial membrane blocks direct passage of that NADH. The malate–aspartate shuttle moves the electrons across through a series of chemical exchanges, leaving the carriers on their own sides.", "centralQuestion": "How does a cell move the energy carried by NADH across a membrane it cannot cross directly?", "sources": [{"label": "Llorente-Folch et al. (2013) · ARALAR, calcium and respiration in mouse neurons", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6618512/"}, {"label": "Koch et al. (2024) · Shuttle components, cellular models and rare inherited disorders", "url": "https://pubmed.ncbi.nlm.nih.gov/38945121/"}], "descartes": {"systemGoal": "Regenerate NAD⁺ so glucose breakdown can continue outside mitochondria, while making reducing power available to the respiratory chain inside.", "failureModes": "If one shuttle component limits transfer, the balance of NADH to NAD⁺ can change. Malate is just one participant in a cycle involving several enzymes and transporters.", "detection": "Researchers can compare oxygen consumption with the electron balance on each side of the membrane. One lactate measurement cannot locate a fault in the cycle.", "compensatoryMechanisms": "Converting pyruvate to lactate can also regenerate NAD⁺ in the cytosol. This reaction serves a different purpose from transferring electrons into mitochondria.", "secondaryCosts": "If less pyruvate enters mitochondria, immediate fuel use can change. Lactate can itself be used as fuel, so its appearance alone does not demonstrate energy failure.", "sustainedDemand": "Calcium can increase demand for ion pumping and also help stimulate mitochondrial fuel use through ARALAR. Lowering a calcium signal could affect both sides of that balance.", "competingExplanations": "Limited glucose delivery or a problem downstream in the respiratory chain could also reduce oxygen consumption. Preserved shuttle activity during a decline would weaken a shuttle-specific explanation."}}, {"id": "MECH-04", "slug": "inverted-u-response", "title": "The inverted U and dopamine D1 receptors", "summary": "To hold a location in mind, it helps if the activity associated with that location stands out from the alternatives. D1 receptor stimulation can quiet the alternatives. At a stronger level it can quiet the useful signal too.", "centralQuestion": "Why might stronger stimulation first sharpen a signal and then weaken it?", "sources": [{"label": "Vijayraghavan et al. (2007) · D1 stimulation and spatial tuning in monkeys", "url": "https://pubmed.ncbi.nlm.nih.gov/17277774/"}, {"label": "Weber et al. (2022) · Meta-analysis of prefrontal dopamine and working memory", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9364670/"}], "descartes": {"systemGoal": "Keep the remembered location distinguishable from competing locations during a delay.", "failureModes": "Responses to competing locations may be too similar, or all responses may be too weak to separate reliably.", "detection": "Compare responses to preferred and other directions at several stimulation levels. Two points alone cannot demonstrate a rise followed by a fall.", "compensatoryMechanisms": "Suppressing responses to competing directions can improve selectivity. This effect does not establish that the circuit sensed a fault and corrected it.", "secondaryCosts": "Further suppression can reduce the response that carries the useful information.", "sustainedDemand": "Time on task and strength of stimulation are separate variables. A loss of precision late in a task does not show that stimulation increased.", "competingExplanations": "Practice, task difficulty and alertness can shift performance. A steady rise or plateau across the measured range would weaken the case for a downturn in that range."}}, {"id": "MECH-05", "slug": "synaptic-transmission-windows", "title": "Synaptic transmission windows", "summary": "Two signals can reach the same height but deliver different amounts early on. Whether the difference helps depends on how the receiving cell responds. A short burst may cross a threshold quickly. A broader signal may support activity over a longer interval.", "centralQuestion": "When does spreading a signal over time help?", "sources": [{"label": "Rudolph et al. (2011) · Dispersed vesicle release and Purkinje cell output", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3148031/"}], "descartes": {"systemGoal": "Deliver a signal that the receiving cell can use when it matters.", "failureModes": "Late arrival, fewer releasing vesicles, less cargo per vesicle or faster removal could each reduce the amount present early.", "detection": "Compare onset, peak height, area in a preselected time window and the receiving cell’s response. Each answers a different question.", "compensatoryMechanisms": "A receiver that sums inputs for longer may still respond to a dispersed signal. Some responses benefit from dispersion.", "secondaryCosts": "A wider window could combine events that need to stay distinct. The practical cost depends on the task.", "sustainedDemand": "With repeated inputs, changing intervals can alter both the number of vesicles released and when they fuse. Measure both.", "competingExplanations": "Compare traces with equal cargo and uptake while changing timing alone. If the receiver responds equally, the difference in early exposure may have little functional consequence in that system."}}, {"id": "MECH-06", "slug": "calcium-clearance", "title": "Calcium clearance and the next signal", "summary": "Yes. A second impulse can arrive while calcium from the first remains in the nerve ending. At some synapses, a calcium sensor helps the second impulse release more transmitter. The same residual calcium signal can have different effects depending on which sensors are working.", "centralQuestion": "Can a synapse use leftover calcium before it has finished clearing it?", "sources": [{"label": "Kim et al. (2005) · How an auditory synapse clears calcium", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6725060/"}, {"label": "Jackman et al. (2016) · A calcium sensor required for facilitation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4729191/"}, {"label": "Harris et al. (2012) · Energy use and supply at synapses", "url": "https://pubmed.ncbi.nlm.nih.gov/22958818/"}], "descartes": {"systemGoal": "Control calcium in the nerve ending so it can trigger release and influence the next response.", "failureModes": "A prolonged rise can reflect extra calcium entry, slower removal or temporary storage followed by release.", "detection": "Measure peak size and decay separately. Compare the response to a second impulse at different intervals.", "compensatoryMechanisms": "The plasma membrane calcium pump uses ATP directly. Exchangers draw on ion gradients that require energy to maintain. Mitochondria can temporarily take up calcium.", "secondaryCosts": "Restoring ion gradients costs energy. A fluorescence trace measures changes in calcium and cannot by itself give the ATP bill.", "sustainedDemand": "Residual calcium can favour another release, while fewer ready vesicles may limit the next response. Which effect wins depends on the synapse and timing.", "competingExplanations": "Unchanged calcium with a different release response points towards how the signal is read or how many vesicles are ready. That weakens a clearance-only explanation."}}, {"id": "MECH-07", "slug": "receptor-desensitisation", "title": "Receptor desensitisation and a fading benefit", "summary": "A receptor can become temporarily less responsive even while a chemical that activates it is present. This is desensitisation. A report that a medicine feels less effective over time is a different observation. Many steps connect exposure, receptor activity and everyday function.", "centralQuestion": "Does a weaker effect always mean the receptors have adapted?", "sources": [{"label": "Smith et al. (2026) · Systematic review of tolerance to ADHD medicines", "url": "https://pubmed.ncbi.nlm.nih.gov/41627718/"}, {"label": "Yu et al. (2009) · Nicotinic receptor recovery in cultured cells", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4002368/"}], "descartes": {"systemGoal": "Explain how a receptor’s response changes during continuing stimulation and after a pause.", "failureModes": "A receptor channel can enter a state in which it conducts little current even though an activating molecule remains present.", "detection": "In a laboratory, researchers compare responses to matched signals before and after exposure. Everyday observations alone cannot establish a receptor state.", "compensatoryMechanisms": "Some receptors regain responsiveness as they leave the desensitised state. The time course depends on the receptor and its exposure history.", "secondaryCosts": "Reducing sensitivity may limit prolonged signalling but can also reduce the response to a new signal.", "sustainedDemand": "Fast changes during exposure and a change in clinical benefit over months require different evidence. A fading sensation and a loss of function can diverge.", "competingExplanations": "Changing demands, sleep, timing and symptom variability can alter perceived benefit. A fall in drug exposure could also reduce response even if receptor sensitivity stayed the same."}}, {"id": "MECH-08", "slug": "working-memory-reconstruction", "title": "Working memory and reconstruction", "summary": "You might remember the goal of a message, infer a sensible next step, and still miss the date it specified. Keeping something in mind, recalling it later and remembering to act at the right moment can come apart.", "centralQuestion": "Can you reconstruct an instruction even when its exact wording is gone?", "sources": [{"label": "Fuermaier et al. (2013) · Planning and remembering future actions in adults with ADHD", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3590133/"}], "descartes": {"systemGoal": "Hold the next step in mind, retain important details and bring the intention back at the right moment.", "failureModes": "A detail can be missed on first reading, lost during an interruption, hard to retrieve later or recalled after the deadline.", "detection": "Separate what someone can explain immediately, recall later, recognise with a cue and act on independently. No single answer identifies a faulty brain region.", "compensatoryMechanisms": "Reconstructing the next action from the goal may help. A written cue that includes the exact date and action reduces reliance on inference.", "secondaryCosts": "Reconstruction takes time and can generate a plausible but incorrect detail. The original wording matters most where a mistake has consequences.", "sustainedDemand": "Interruptions may disrupt a multi-step plan even when individual steps are familiar. Compare what survives before and after a break.", "competingExplanations": "If an instruction was unclear at first reading, later difficulty may reflect comprehension. If the instruction is recalled accurately but action still stalls, retrieval alone cannot explain the delay."}}, {"id": "MECH-09", "slug": "sensory-processing-music-lyrics", "title": "Following the beat and losing the words", "summary": "Picking out a voice, identifying its words and remembering the line are separate achievements. Someone might recognise the first few notes, hum along and still miss the words. Turning up the whole mix raises the backing track as well as the voice.", "centralQuestion": "How can a song be easy to follow but its lyrics hard to understand?", "sources": [{"label": "Jesse & Massaro (2010) · Seeing the singer and understanding lyrics", "url": "https://pubmed.ncbi.nlm.nih.gov/20551353/"}, {"label": "Brouwer et al. (2022) · Understanding speech over music with and without lyrics", "url": "https://pubmed.ncbi.nlm.nih.gov/34323547/"}], "descartes": {"systemGoal": "Follow a selected voice, recognise the words and hold enough of the line in mind to interpret it.", "failureModes": "The voice may blend into the accompaniment. Or the words may be clear at first and unavailable a moment later.", "detection": "Ask separately whether the listener can follow the rhythm, pick out the voice, identify one word immediately and recall the line later. A single loudness rating misses these distinctions.", "compensatoryMechanisms": "Seeing the singer, reading captions or reducing competing sound can supply extra clues. Familiarity can also help a listener predict what comes next.", "secondaryCosts": "Captions take visual attention. A familiar phrase can fill in a gap so convincingly that a misheard lyric survives many replays.", "sustainedDemand": "Track effort separately from accuracy. Someone may keep up with one verse and still find a long conversation in background noise exhausting.", "competingExplanations": "The recording, hearing, language familiarity, divided attention and memory can all matter. Difficulty that also occurs with clear speech in quiet weakens a masking-only explanation."}}, {"id": "MECH-10", "slug": "executive-dysfunction-initiation", "title": "Knowing what to do and getting started", "summary": "“I knew I had to do it” leaves several questions open. Was there a workable plan? Did the intention come back at the right time? Was it possible to act then? A task completed accurately after a long delay tells us little about the effort of starting.", "centralQuestion": "What gets lost between remembering a task and taking the first step?", "sources": [{"label": "Altgassen et al. (2019) · Everyday intentions and procrastination", "url": "https://pubmed.ncbi.nlm.nih.gov/30927231/"}, {"label": "Fuermaier et al. (2013) · Planning, recall, self-initiation and execution", "url": "https://pubmed.ncbi.nlm.nih.gov/23484020/"}], "descartes": {"systemGoal": "Bring an intention to mind when action is possible, choose a first step, begin and stay with the task.", "failureModes": "A reminder may arrive when the task is impossible. Later, a person may remember the goal but have no clear first action, or know that action and still struggle to begin.", "detection": "Count genuine opportunities, starts and completions separately. For started tasks record the delay. Keep missed starts visible alongside the delay figure.", "compensatoryMechanisms": "A cue at a workable time, an already-open form or a clearly written first step may help different parts of the sequence. These are suggestions for discussion.", "secondaryCosts": "Setting up reminders takes work. Repeated prompts can interrupt other tasks, and a plan that needs another person depends on their availability.", "sustainedDemand": "Compare the first task with later ones and record whether demands changed. Measure attention after starting separately from the chance of starting at all.", "competingExplanations": "Pain, fear, competing responsibilities, confusing forms or missing information can block action. If clear instructions resolve a delay, planning deserves attention. One ineffective prompt settles very little."}}, {"id": "MECH-11", "slug": "pharmacological-compensation", "title": "What a medicine response can tell us", "summary": "Methylphenidate and amphetamines both affect dopamine and noradrenaline signalling. Their actions overlap and also differ. A meaningful change in daily function is worth documenting even when the molecular reason is unknown.", "centralQuestion": "Can two medicines improve a similar difficulty through different routes?", "sources": [{"label": "Cortese et al. (2018) · ADHD medication efficacy and tolerability across ages", "url": "https://pubmed.ncbi.nlm.nih.gov/30097390/"}, {"label": "Faraone (2018) · Pharmacology of amphetamine and methylphenidate", "url": "https://pubmed.ncbi.nlm.nih.gov/29428394/"}, {"label": "NICE NG87 · Monitoring and review, sections 1.8 and 1.10", "url": "https://www.nice.org.uk/guidance/ng87/chapter/Recommendations"}], "descartes": {"systemGoal": "Improve meaningful daily activities while keeping unwanted effects manageable. The same symptom score can conceal very different daily outcomes.", "failureModes": "Benefit may be incomplete, come at an inconvenient time or coincide with unwanted effects. A person may find it easier to concentrate but still struggle to begin.", "detection": "Record the specific activity, whether it was possible, when it became easier and what else changed. Include unwanted effects and functioning across the day.", "compensatoryMechanisms": "Methylphenidate inhibits transporters that take dopamine and noradrenaline back into cells. Amphetamines also interact with transporters and can promote outward movement of these messengers. Either route can alter how much reaches receptors.", "secondaryCosts": "Changes to appetite, sleep, pulse or blood pressure can matter alongside symptom improvement. NICE includes monitoring and review in ongoing care.", "sustainedDemand": "Repeated observations can show whether gains persist in different settings. Effects of a treatment gap vary. A supply interruption cannot serve as a controlled test of the original cause.", "competingExplanations": "Exposure, formulation, sleep, expectations and task demands could influence a comparison. A better response to one medicine alone cannot identify a problem with vesicles, receptors or transmitter supply."}}, {"id": "MECH-12", "slug": "healthcare-accessibility-paradox", "title": "When accessing care takes the very skills that are difficult", "summary": "A referral can be sent, acknowledged and still leave the next review unresolved. A pathway that depends on repeated calls, memory and paperwork can place a heavy load on people already struggling with those tasks.", "centralQuestion": "Which steps between a referral and receiving care leave people without support?", "sources": [{"label": "Matheson et al. (2013) · Adult ADHD service experiences in England", "url": "https://pubmed.ncbi.nlm.nih.gov/23692803/"}, {"label": "NICE NG87 · Continuity and shared planning, section 1.5", "url": "https://www.nice.org.uk/guidance/ng87/chapter/Recommendations"}, {"label": "HM Treasury (2026) · The Green Book, chapter 6 on comparing costs", "url": "https://assets.publishing.service.gov.uk/media/6ae0ba897b7111c482d80a3b/The_Green_Book_2026.pdf#page=51"}], "descartes": {"systemGoal": "Make the next action, responsible team and interim plan clear, including what happens if an expected reply never arrives.", "failureModes": "A request may be sent without receipt being confirmed. A team may agree to assess while nobody has confirmed who will review treatment in the meantime.", "detection": "Count people eligible to enter the pathway as well as those who reach appointments. Record time at each stage and distinguish a declined offer, a failed contact and a missing record.", "compensatoryMechanisms": "A named contact, a written next step and a follow-up date can reduce the need to start again. Services can check whether each handover has actually been accepted.", "secondaryCosts": "Measure staff time, urgent care, patient spending, unpaid help and lost work separately. Specify whose costs are being measured and avoid counting the same loss twice.", "sustainedDemand": "Repeated requests can create more work for patients and services. Compare delays, gaps, repeated contacts and unexpected care over the same follow-up period.", "competingExplanations": "Waits may also reflect capacity, referral complexity or clinical review. A fair comparison needs similar starting needs and outcomes alongside costs. A difference alone cannot establish intent."}}, {"id": "MECH-13", "slug": "gwas-39-loci-204-genes", "title": "How can 39 regions point to 204 genes?", "summary": "A genome-wide association study looks for genetic markers that vary with a trait across many people. Nearby markers often travel together through inheritance. One statistically associated region can therefore point to several genes, including genes regulated from a distance.", "centralQuestion": "When a genetic study flags a stretch of DNA, which gene should scientists investigate?", "sources": [{"label": "van der Laan et al. (2025) · Combined ADHD symptom and diagnosis analysis", "url": "https://pubmed.ncbi.nlm.nih.gov/40962958/"}, {"label": "Demontis et al. (2023) · 27 regions associated with ADHD", "url": "https://pubmed.ncbi.nlm.nih.gov/36702997/"}, {"label": "Demontis et al. · Rare coding variants in ADHD", "url": "https://pubmed.ncbi.nlm.nih.gov/41224997/"}, {"label": "US FDA · Limits of direct-to-consumer genetic tests", "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/direct-consumer-tests"}], "descartes": {"systemGoal": "Locate regions associated with ADHD and identify promising leads for follow-up. Here the seven questions test a research method.", "failureModes": "A study can detect an association without locating the causal change. The closest gene is one possibility among several.", "detection": "Check whether a reported number refers to markers, regions, mapped genes or prioritised genes. Each answers a different question.", "compensatoryMechanisms": "Researchers can combine statistical mapping with information about how DNA controls gene activity. Agreement across independent methods can guide further work.", "secondaryCosts": "Combining studies can increase statistical power while bringing together different definitions of symptoms and diagnosis. Comparisons should describe who was included.", "sustainedDemand": "Check whether the association appears again in other samples. As data and methods change, some regions may move above or below the statistical threshold.", "competingExplanations": "Another inherited marker may explain the association. Evidence from more precise mapping or studies of gene function could favour a different gene in the same region."}}, {"id": "MECH-14", "slug": "dopamine-vesicle-packet", "title": "Where does a packet of dopamine go?", "summary": "A vesicle is a tiny sac that holds dopamine. When it fuses with the cell membrane, molecules can spread, reach receptors or be taken back up. The amount stored, timing of release, sensitivity of the receiving cell and speed of uptake can all affect the response.", "centralQuestion": "Can a brief burst of release change even when dopamine is still detectable?", "sources": [{"label": "Banerjee et al. (2020) · Fast dopamine release in mice", "url": "https://pubmed.ncbi.nlm.nih.gov/32490813/"}, {"label": "Özçete et al. (2024) · How chemical signals spread between cells", "url": "https://pubmed.ncbi.nlm.nih.gov/38789677/"}], "descartes": {"systemGoal": "Make a signal available where and when a receiving cell can respond to it.", "failureModes": "Fewer vesicles might open, each might carry less, uptake might be faster or the receiving cell might respond less strongly.", "detection": "Compare a time-resolved signal outside the releasing cell with the receiving cell’s response. A tissue measurement by itself cannot separate stored dopamine from a precisely timed burst.", "compensatoryMechanisms": "Slower release can contribute to extracellular dopamine when a fast route is disrupted. Whether it preserves the function that depended on the burst is a separate question.", "secondaryCosts": "A signal spread over time may reach receptors after the original event. A longer-lasting signal could also overlap with the next one. These are model predictions.", "sustainedDemand": "Compare isolated impulses with repeated ones. Repeated activity can bring differences in timing, vesicle supply and recovery into view.", "competingExplanations": "If extracellular dopamine has the same timing and amplitude but the response differs, investigate receptor sensitivity or downstream processing before assuming a release problem."}}, {"id": "MECH-15", "slug": "signal-peak-vs-25ms-window", "title": "What does a peak miss?", "summary": "Peak height answers “how high?” The area under a curve adds up the signal over time. Signal A reaches its peak immediately. Signal B arrives in three portions 10 milliseconds apart. By the time their heights look similar, their earlier histories differ.", "centralQuestion": "How much can two signals differ in the first 25 milliseconds if their peaks almost match?", "sources": [], "descartes": {"systemGoal": "Compare exposure within a specified time window. Keep that measurement separate from the modelled response inside the receiving cell.", "failureModes": "Peak height alone loses the onset, the delay to the peak and the length of time spent near it.", "detection": "In the model data, add the first 25 exposure values, each lasting 1 ms. Divide the difference between the two sums by B’s sum to express how much larger A is.", "compensatoryMechanisms": "An idealised receiver that adds up input over a longer period could be less sensitive to this early difference. That depends on how it handles old and new information.", "secondaryCosts": "A longer window includes more of the signal but makes it harder to separate closely spaced events. A short window depends on knowing precisely when the event began.", "sustainedDemand": "The example uses a single event. To predict repeated responses, a model would need to address overlap, recovery and how quickly a new signal can be produced.", "competingExplanations": "The model changes the amount per fusion, the spacing of release and the behaviour of uptake together. Varying one at a time would help distinguish their effects. Measuring time to peak also separates the two traces."}}, {"id": "MECH-16", "slug": "summary-score-80-of-100-decay", "title": "Can 80 out of 100 hide a change?", "summary": "Run A earns 40 points in each half. Run B earns 48 then 32. Both total 80 out of 100. Keeping the halves separate reveals a difference that the overall score cannot show.", "centralQuestion": "How can two identical totals conceal different patterns over time?", "sources": [{"label": "Tucha et al. (2009) · Vigilance in children and adults", "url": "https://pubmed.ncbi.nlm.nih.gov/18400983/"}, {"label": "Tucha et al. (2017) · Four sustained attention tasks in adults", "url": "https://pubmed.ncbi.nlm.nih.gov/26206605/"}, {"label": "Huang-Pollock et al. (2012) · Review of 47 studies in children", "url": "https://pubmed.ncbi.nlm.nih.gov/22428793/"}], "descartes": {"systemGoal": "Measure overall accuracy and change over time separately. A third question is how much effort it took to keep going.", "failureModes": "One average can hide a slow start, a difficult stretch or a late drop. Even two halves can hide a brief interruption or a recovery.", "detection": "Keep trial order, response times and missed responses. Record changes in difficulty and whether faster responses came with more errors.", "compensatoryMechanisms": "A planned pause might restore performance. Comparing similar task blocks with and without a break can help test that possibility.", "secondaryCosts": "Better accuracy may come at the cost of slower responses or more effort. A break also changes the total elapsed time.", "sustainedDemand": "Run B falls from 96% to 64%, a drop of 32 percentage points. These two blocks cannot tell us what would happen in a third.", "competingExplanations": "If the difficult items always appear later, item difficulty could explain the fall. Change the order across comparable runs and check whether errors follow the items or the elapsed time."}}, {"id": "MECH-17", "slug": "acetylcholine-local-trigger", "title": "Can acetylcholine trigger dopamine release locally?", "summary": "Some dopamine axons can start an electrical impulse near the release site. In the mouse striatum, local cells release acetylcholine. It opens nicotinic receptor channels on nearby dopamine axons. If enough current arrives together, an impulse can start there and spread along the axon.", "centralQuestion": "Does a command have to travel all the way from the cell body?", "sources": [{"label": "Liu et al. (2022) · Action potentials beginning in distal dopamine axons", "url": "https://pubmed.ncbi.nlm.nih.gov/35324301/"}, {"label": "Threlfell et al. (2012) · Synchronised cholinergic interneurons and dopamine release", "url": "https://pubmed.ncbi.nlm.nih.gov/22794260/"}, {"label": "Cell Reports (2025) · GABA-A receptors and nicotinic input to dopamine axons", "url": "https://doi.org/10.1016/j.celrep.2025.116555"}], "descartes": {"systemGoal": "Give local circuits some control over when dopamine becomes available, alongside activity travelling from the midbrain.", "failureModes": "A smaller response could begin with less acetylcholine, fewer responsive channels, weaker axonal propagation or a change at the release site.", "detection": "Compare local acetylcholine, the electrical response in the axon and dopamine outside the cell. One measurement cannot substitute for all three.", "compensatoryMechanisms": "Local and distant initiation provide two routes to an impulse. Evidence for two routes alone cannot tell us whether one takes over when the other fails.", "secondaryCosts": "The two routes can recruit overlapping axon branches. They need not add linearly, and sharing a release site may constrain the second response.", "sustainedDemand": "During repeated activity, compare the first response with later ones and measure recovery after a pause. These are separate from the height of a single peak.", "competingExplanations": "If the electrical impulse consistently begins near the cell body and survives interruption of local nicotinic input, a local trigger is a weaker explanation for that event."}}, {"id": "MECH-18", "slug": "gaba-axon-gating", "title": "Why a smaller calcium signal can be misleading", "summary": "Yes, in mouse striatal circuits. A signal can arrive at a dopamine axon while the axon’s response changes. GABA-A receptors can change that response by altering electrical conductance. A smaller calcium signal alone cannot tell us if the circuit has saved energy or failed to transmit part of the signal.", "centralQuestion": "Can the same acetylcholine input produce a different response?", "sources": [{"label": "Cell Reports (2025) · GABA-A receptors and nicotinic input to dopamine axons", "url": "https://doi.org/10.1016/j.celrep.2025.116555"}, {"label": "Kramer et al. (2020) · Figures 3 and 5, evoked dopamine and calcium measurements", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7462615/"}, {"label": "Liu et al. (2022) · Action potentials beginning in distal dopamine axons", "url": "https://pubmed.ncbi.nlm.nih.gov/35324301/"}], "descartes": {"systemGoal": "Integrate excitatory nicotinic input and inhibitory influence on the axon before release.", "failureModes": "Opening a GABA-A channel increases conductance. A current that previously changed the voltage substantially may now have a smaller effect. Partial sodium-channel inactivation can also reduce spike size.", "detection": "Separate the acetylcholine signal, axonal voltage, calcium entry and released dopamine. A change at one stage may be hidden in another readout.", "compensatoryMechanisms": "If inhibition suppresses unwanted activity more than useful events, performance might be preserved. That selective advantage would need independent evidence.", "secondaryCosts": "Reduced calcium entry might lower part of the pumping workload. Failed propagation could also reduce useful output, so the direction of the overall trade-off is unknown.", "sustainedDemand": "Compare the timing and success of repeated signals, recovery and energy expenditure under equal demand. A single peak cannot demonstrate an endurance benefit.", "competingExplanations": "Loss of time-locked output would count against the efficiency explanation. Another pitfall is that picrotoxin can inhibit nicotinic receptors in this preparation, confounding a comparison intended to isolate GABA-A."}}];
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'style' && typeof v === 'string') node.setAttribute('style', v);
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'hidden' || k === 'open') node[k] = Boolean(v);
+    else node.setAttribute(k, String(v));
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+  return node;
+}
+
+/* Perspective schematics. Landmarks are editorial anchors, never measured positions. */
+const areas=[
+ {
+  "id": "frontal",
+  "name": "Frontal lobe",
+  "tag": "Planning & starting",
+  "summary": "Keeps a goal available, chooses between responses and helps prepare voluntary movement.",
+  "how": "Premotor areas use cues to prepare actions. The supplementary motor area also contributes to internally organised sequences. Both work with parietal cortex and deeper motor circuits.",
+  "limit": "Knowing the next step, starting it and sustaining it can differ. A delayed start alone cannot locate the cause.",
+  "m": "10",
+  "next": [
+   6,
+   2,
+   17
+  ],
+  "label": "Executive-function meta-analysis",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3660731/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "parietal",
+  "name": "Parietal lobe",
+  "tag": "Space & body position",
+  "summary": "Combines touch, vision and signals about limb position to guide attention and reaching.",
+  "how": "A mug has a location relative to your eyes and another relative to your hand. Reaching for it requires converting between these frames of reference as you move.",
+  "limit": "Judging distance well can coexist with difficulty placing a limb. Peripheral sensation and vision also shape the movement.",
+  "m": "02",
+  "next": [
+   1,
+   4,
+   21
+  ],
+  "label": "Human spatial networks",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5814720/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "temporal",
+  "name": "Temporal lobe",
+  "tag": "Sound & language",
+  "summary": "Auditory regions in the upper temporal lobe help turn changes in sound into recognisable speech.",
+  "how": "Neurons in the superior temporal gyrus respond to combinations of acoustic features that distinguish speech sounds. Following a sentence also involves attention, vocabulary and memory.",
+  "limit": "Keeping a beat, picking out a voice and recalling its last words ask different things of the listener. Difficulty with one leaves several possible explanations.",
+  "m": "09",
+  "next": [
+   11,
+   1,
+   14
+  ],
+  "label": "Speech and voice processing",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6858272/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/31220442/"
+ },
+ {
+  "id": "occipital",
+  "name": "Occipital lobe",
+  "tag": "Visual features",
+  "summary": "Early visual areas analyse edges, orientation and contrast. Other visual areas combine those signals into information about movement and objects.",
+  "how": "Motion and spatial information can guide a reach through parietal networks. Other routes into temporal cortex contribute to recognising what an object is.",
+  "limit": "Spotting movement, identifying an object and picturing it later can come apart. Sensitivity to bright light gives no direct measure of cortical energy use.",
+  "m": "08",
+  "next": [
+   2,
+   3,
+   11
+  ],
+  "label": "Light sensitivity review",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3485070/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "insula",
+  "name": "Insular cortex",
+  "tag": "Internal sensations",
+  "summary": "Helps integrate signals from inside the body with attention, emotion and the situation around you.",
+  "how": "The insula lies beneath the banks of the lateral fissure. It works with brainstem, thalamic and cingulate circuits when bodily sensations become relevant for action.",
+  "limit": "Sensing thirst, identifying it and getting a drink are separate steps. Missing a cue does not pinpoint the insula.",
+  "m": "10",
+  "next": [
+   12,
+   17,
+   11
+  ],
+  "label": "Interoception",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8054704/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/41160791/"
+ },
+ {
+  "id": "callosum",
+  "name": "Corpus callosum",
+  "tag": "Between hemispheres",
+  "summary": "A broad bundle of nerve fibres allows the two cerebral hemispheres to exchange information.",
+  "how": "Different fibre groups connect different areas of cortex. Their roles include coordinating information from both sides during some two-handed movements.",
+  "limit": "Thickness on an image alone cannot tell you how rapidly a particular message passes between the hemispheres.",
+  "m": "13",
+  "next": [
+   1,
+   2,
+   15
+  ],
+  "label": "Callosal anatomy",
+  "href": "https://www.ncbi.nlm.nih.gov/books/NBK448209/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "striatum",
+  "name": "Striatum",
+  "tag": "Actions & outcomes",
+  "summary": "Integrates signals about context, movement and expected outcomes. The caudate and putamen form its dorsal part.",
+  "how": "The putamen participates in familiar action sequences. Ventral striatal circuits help assign value to possible outcomes. Local acetylcholine can influence dopamine release in experimental preparations.",
+  "limit": "Working for a reward, learning from it and enjoying it are distinguishable. A finding in mouse tissue cannot establish a cause of ADHD in a person.",
+  "m": "17",
+  "next": [
+   10,
+   8,
+   1
+  ],
+  "label": "Basal ganglia circuits",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492412/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/17558276/"
+ },
+ {
+  "id": "pallidum",
+  "name": "Globus pallidus",
+  "tag": "Motor output",
+  "summary": "Helps regulate which actions can proceed by changing inhibitory signals to other structures.",
+  "how": "The external segment interacts with the striatum and subthalamic nucleus. The internal segment sends sustained inhibitory signals to thalamic and brainstem targets.",
+  "limit": "A joint that repeatedly adopts one position can reflect many interacting factors. Its angle alone cannot identify the source of altered muscle activity.",
+  "m": "18",
+  "next": [
+   7,
+   9,
+   11
+  ],
+  "label": "Circuit organisation",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6354324/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK27905/"
+ },
+ {
+  "id": "stn",
+  "name": "Subthalamic nucleus",
+  "tag": "Pausing an action",
+  "summary": "Receives rapid signals from cortex and excites output structures in the basal ganglia.",
+  "how": "One model proposes that the hyperdirect pathway briefly raises the threshold for choosing an action when competing responses are active.",
+  "limit": "Halting a step, shifting weight and correcting the ankle involve different processes. This model accounts for only part of that sequence.",
+  "m": "10",
+  "next": [
+   1,
+   8,
+   17
+  ],
+  "label": "Frontosubthalamic circuits",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5125216/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/27911752/"
+ },
+ {
+  "id": "nigra",
+  "name": "Substantia nigra",
+  "tag": "Dopamine & movement",
+  "summary": "Two nearby groups of cells make different contributions to learning and movement.",
+  "how": "The pars compacta supplies dopamine to much of the dorsal striatum. The pars reticulata sends inhibitory output to structures including thalamus and superior colliculus.",
+  "limit": "A difficult first step and repeated corrections while walking describe different problems. Neither observation establishes dopamine loss.",
+  "m": "14",
+  "next": [
+   7,
+   8,
+   18
+  ],
+  "label": "Basal ganglia physiology",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6354324/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK27905/"
+ },
+ {
+  "id": "thalamus",
+  "name": "Thalamus",
+  "tag": "Routing information",
+  "summary": "Different nuclei participate in sensory processing, attention and motor control through two-way communication with cortex.",
+  "how": "The pulvinar helps select visual information. Other nuclei exchange signals with prefrontal cortex or receive motor information from the cerebellum and basal ganglia.",
+  "limit": "A helpful cue may change alertness, attention or preparation. Its effect cannot identify a particular relay.",
+  "m": "09",
+  "next": [
+   3,
+   8,
+   21
+  ],
+  "label": "Cortical–subcortical interactions",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576171/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/26304267/"
+ },
+ {
+  "id": "hypothalamus",
+  "name": "Hypothalamus",
+  "tag": "Internal balance",
+  "summary": "Helps regulate temperature, hunger, thirst, daily rhythms and hormone release.",
+  "how": "The suprachiasmatic nucleus uses light information to coordinate daily timing. Other nuclei respond to fluid balance and metabolic signals and influence autonomic and pituitary activity.",
+  "limit": "Sleep timing, sleep duration and alertness on waking can change independently. No single experience measures hormone release.",
+  "m": "02",
+  "next": [
+   5,
+   13,
+   19
+  ],
+  "label": "Glucose regulation",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9134642/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "epithalamus",
+  "name": "Epithalamus",
+  "tag": "Timing & feedback",
+  "summary": "Includes the pineal gland and habenula. These neighbours have distinct functions.",
+  "how": "The pineal gland releases melatonin under indirect control of the circadian system. Habenular circuits participate in learning about unfavourable outcomes.",
+  "limit": "The time a hormone rises and the time someone falls asleep need not coincide. Avoiding a bad outcome does not localise a fault to the habenula.",
+  "m": "16",
+  "next": [
+   12,
+   7,
+   10
+  ],
+  "label": "Melatonin physiology",
+  "href": "https://www.ncbi.nlm.nih.gov/books/NBK550972/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK20359/"
+ },
+ {
+  "id": "hippocampus",
+  "name": "Hippocampus",
+  "tag": "Episodes & location",
+  "summary": "Helps bind people, places and timing into a memory of an event.",
+  "how": "A familiar voice can cue the place where a conversation happened. The hippocampus works with distributed cortical networks to connect the elements of that episode.",
+  "limit": "Remembering the setting, recognising the speaker and recalling exact words are different tests of memory. One result cannot settle what was originally stored.",
+  "m": "08",
+  "next": [
+   15,
+   16,
+   3
+  ],
+  "label": "Space and memory",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10083890/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK11060/"
+ },
+ {
+  "id": "fornix",
+  "name": "Fornix & mammillary bodies",
+  "tag": "Memory pathways",
+  "summary": "The fornix carries major outputs of the hippocampus towards structures including the mammillary bodies.",
+  "how": "The mammillary bodies also communicate with the anterior thalamus through the mammillothalamic tract. Parallel pathways link these regions with cingulate cortex.",
+  "limit": "A helpful cue suggests that some information remains available. It cannot reveal exactly where retrieval was difficult.",
+  "m": "08",
+  "next": [
+   14,
+   11,
+   17
+  ],
+  "label": "Fornix anatomy",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231447/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK11060/"
+ },
+ {
+  "id": "amygdala",
+  "name": "Amygdala",
+  "tag": "Emotional learning",
+  "summary": "Helps learn which events matter and can influence what receives attention or gets remembered.",
+  "how": "Its connections with sensory, memory and regulatory systems allow a familiar cue to take on emotional significance after experience.",
+  "limit": "Recognising the meaning of an event, feeling a bodily response and naming the emotion are distinct. None alone measures amygdala activity.",
+  "m": "02",
+  "next": [
+   14,
+   5,
+   17
+  ],
+  "label": "Network models of emotion",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5534266/",
+  "general": "https://www.ncbi.nlm.nih.gov/books/NBK11060/"
+ },
+ {
+  "id": "cingulate",
+  "name": "Cingulate cortex",
+  "tag": "Effort & conflict",
+  "summary": "Different parts contribute to motivation, attention, pain and memory. Anterior regions are studied in decisions about effort.",
+  "how": "One model asks whether the benefit of applying more control justifies the effort. In a colour naming task the word “blue” printed in red can activate two competing responses.",
+  "limit": "This is a model of decision-making. Subjective effort does not measure cellular energy use.",
+  "m": "02",
+  "next": [
+   1,
+   5,
+   9
+  ],
+  "label": "Expected value of control",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3767969/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/23889930/"
+ },
+ {
+  "id": "midbrain",
+  "name": "Midbrain",
+  "tag": "Orienting & alertness",
+  "summary": "Helps turn the eyes and head towards important events and integrates auditory information.",
+  "how": "The superior colliculus contributes to orienting. The inferior colliculus processes sound. The tegmentum contains several systems, including the ventral tegmental area with projections to cortex and ventral striatum.",
+  "limit": "Turning towards a sound, separating it from background noise and understanding it depend on partly different networks.",
+  "m": "09",
+  "next": [
+   3,
+   10,
+   11
+  ],
+  "label": "Midbrain anatomy",
+  "href": "https://www.ncbi.nlm.nih.gov/books/NBK551509/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "pons",
+  "name": "Pons",
+  "tag": "Breathing & arousal",
+  "summary": "Links cortex with cerebellum and helps coordinate breathing, sleep and wakefulness.",
+  "how": "Pontine networks help adjust transitions between breathing phases. The locus coeruleus is a source of noradrenaline that influences alertness across much of the brain.",
+  "limit": "Breathing rhythm also depends on the medulla, chemical feedback, airways and respiratory muscles. A sleep score cannot separate these contributions.",
+  "m": "16",
+  "next": [
+   22,
+   20,
+   21
+  ],
+  "label": "Breathing networks",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5368202/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ },
+ {
+  "id": "bladder",
+  "name": "Pontine micturition centre",
+  "tag": "Bladder coordination",
+  "summary": "Helps coordinate contraction of the bladder with relaxation of the outlet.",
+  "how": "Information about filling reaches spinal and brain circuits. When circumstances allow, pathways involving the periaqueductal grey and a pontine centre coordinate signals to sacral circuits.",
+  "limit": "Sensing fullness, initiating a stream and emptying the bladder are separate outcomes. Everyday timing alone cannot identify the responsible pathway.",
+  "m": "10",
+  "next": [
+   18,
+   19,
+   5
+  ],
+  "label": "Neural control of urination",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2897743/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/20025036/"
+ },
+ {
+  "id": "cerebellum",
+  "name": "Cerebellum",
+  "tag": "Timing & correction",
+  "summary": "Helps coordinate movement, balance and posture. It also contributes to learning from errors.",
+  "how": "A leading model proposes that a copy of a motor command helps predict incoming sensory feedback. A mismatch can guide corrections and improve the next attempt.",
+  "limit": "Accurate movement can still require repeated correction. Pain, joint mechanics and sensory input may all change that cost.",
+  "m": "05",
+  "next": [
+   2,
+   19,
+   11
+  ],
+  "label": "Cerebellar prediction models",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082178/",
+  "general": "https://pubmed.ncbi.nlm.nih.gov/23664970/"
+ },
+ {
+  "id": "medulla",
+  "name": "Medulla oblongata",
+  "tag": "Rhythm & reflexes",
+  "summary": "Contains networks important for breathing, cardiovascular reflexes and swallowing.",
+  "how": "The pre-Bötzinger complex contributes to inspiratory rhythm. The nucleus of the solitary tract receives visceral signals that help adjust cardiovascular and respiratory responses.",
+  "limit": "Pulse, blood pressure and breathing rate describe different processes. They cannot by themselves establish tissue oxygen use.",
+  "m": "16",
+  "next": [
+   19,
+   12,
+   5
+  ],
+  "label": "Baroreflex physiology",
+  "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8761245/",
+  "general": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/anatomy-of-the-brain"
+ }
+];
+const views=['Surface','Inner view','Motor circuits','Brainstem'];
+const themes=[
+['Following speech',[3,11,1,14],'How can you follow the tune yet lose the words?'],
+['Starting a movement',[1,7,8,9,10,21],'Preparing, starting and correcting a movement involve different circuits.'],
+['Remembering an event',[14,15,17,16,6],'An event can be familiar even when the details are hard to recover.'],
+['Body signals',[5,12,19,22,20],'Sensing a change and acting on it can happen at different times.'],
+['Attention & effort',[17,1,2,7,13],'What makes a task worth continuing when it takes more effort?'],
+['Vision & posture',[4,2,18,21,11],'How do the eyes, head and body coordinate a response?']
+];
+const region=i=>areas[i-1], addr=i=>'/brain/'+region(i).id;
+const planes=[
+[1,2,3,4],[17,6,15,11,13,12,16,14],[5,7,8,9,10],[18,19,20,22,21]
+];
+const surf='M64 238 Q27 222 43 187 Q29 156 60 132 Q62 102 102 94 Q115 62 158 63 Q190 34 222 46 Q256 23 290 41 Q326 26 355 46 Q398 35 425 63 Q464 62 485 95 Q527 98 539 135 Q577 144 575 179 Q609 204 589 236 Q606 277 561 290 Q511 306 445 288 Q407 309 348 319 Q300 356 240 341 Q190 351 173 289 L143 266 Q105 282 82 263 Q65 262 64 238Z';
+const outlines={
+1:[166,153,'M32 284V12H345L319 52Q282 91 303 118T293 169Q264 186 269 211L209 223L145 268L143 322H33Z'],
+2:[401,123,'M345 12L319 52Q282 91 303 118T293 169Q264 186 269 211L382 184Q429 172 445 217L467 240Q507 223 498 174T532 94L517 12Z'],
+3:[304,267,'M145 268L209 223L269 211L382 184Q429 172 445 217L467 240L447 310L338 365H145Z'],
+4:[541,222,'M532 94Q489 125 498 174T467 240L447 310H620V87Z'],
+17:[288,89,'M130 215C90 100 237 45 366 79Q476 111 460 201L432 190C455 86 120 68 164 207Z'],
+6:[186,159,'M175 215C127 140 256 92 385 133C425 145 440 200 401 210L379 188C417 139 191 128 203 190L219 207Z'],
+15:[251,196,'M237 268C199 170 306 133 384 182L381 193C313 153 220 192 258 260Q266 278 238 277Z'],
+11:[326,212,'M275 213C274 166 379 165 385 208C397 257 283 255 275 213Z'],
+12:[277,261,'M252 230Q292 238 324 246L306 274L280 296L256 271Z'],
+13:[409,232,'M384 210Q405 212 429 234L408 249L384 236Z'],
+16:[201,304,'M172 301Q200 264 226 297L219 323Q187 342 172 301Z'],
+14:[358,298,'M228 313Q306 289 320 288Q390 276 414 251C424 297 282 344 228 330Z'],
+5:[133,210,'M80 183Q164 101 223 185L186 269Q119 285 80 183Z'],
+7:[266,136,'M205 155C199 63 382 53 462 118C340 84 345 178 275 188Q207 201 205 155Z'],
+8:[305,219,'M266 198L326 164L355 233L292 252Z'],
+9:[380,266,'M339 260Q387 228 415 254Q404 295 339 278Z'],
+10:[375,329,'M318 297Q357 314 438 301L422 340Q358 363 318 324Z'],
+18:[298,116,'M209 59L367 54L393 135L326 177L237 168Z'],
+19:[241,212,'M237 168L330 166Q386 178 354 242L281 277Q168 254 237 168Z'],
+20:[340,191,'M309 173Q354 145 375 194L346 217L318 209Z'],
+22:[303,315,'M253 264Q307 280 350 245L335 308L357 374H298Z'],
+21:[473,251,'M361 237Q377 177 422 179Q445 154 478 176Q529 165 544 207Q580 228 558 259Q557 301 509 302Q478 333 423 307Q379 310 361 277Z']
+};
+const grooves='M61 178Q89 190 106 149T155 115Q187 111 183 76 M108 246Q96 202 159 189T208 161Q237 148 248 160 M77 205Q111 209 128 162T191 137Q232 136 220 87Q207 59 253 60 M240 200Q276 177 266 144T277 73 M103 108Q141 82 164 89 M190 193Q153 207 149 234 M335 60Q322 83 347 116T321 182 M391 63Q361 80 373 98 M407 84Q451 61 463 118T478 166 M364 159Q391 133 414 156T467 139 M454 196Q467 221 477 196 M514 166Q531 117 552 171 M508 203Q550 179 569 202 M492 255Q521 269 559 249 M521 284L539 276 M178 265Q228 256 238 241T361 210Q395 190 412 221 M205 304Q211 281 265 286T351 259T428 236 M233 319Q339 321 387 276Q433 242 438 272 M339 235Q381 241 384 219';
+function drawAtlas(v,i){
+ const fill=['#317b79','#596899','#70557a','#995e46','#396e82','#6c5c83','#54756c','#84596e'];
+ const shapes=planes[v].map((n,k)=>'<path class="shape" data-n="'+n+'" fill="'+(n===i?'url(#shine)':fill[k])+'" d="'+outlines[n][2]+'"/>').join('');
+ const lines=(x,y)=>Array.from({length:9},(_,k)=>'<path d="M'+(x+Math.abs(k-4)*7)+' '+(y+k*12)+'q60 17 '+(147-Math.abs(k-4)*15)+' -7"/>').join('');
+ return '<svg viewBox="0 0 640 405" role="img" aria-label="'+views[v]+' schematic. Selected region is '+region(i).name+'. The numbered key opens each entry."><defs><linearGradient id="shine" x2="0.32" y2="1"><stop stop-color="#ffe1a2"/><stop offset="1" stop-color="#cf913c"/></linearGradient><clipPath id="outline"><path d="'+surf+'"/></clipPath></defs>'+
+ (v<2?'<path class="ghost" d="M302 273Q324 321 317 338L368 398H402L370 312L414 229Z M382 302Q437 215 532 284Q588 348 493 365Q408 390 382 302Z"/><g class="fold">'+lines(395,260)+'</g>':'')+
+ (v<3?'<path class="ghost" d="'+surf+'"/><path class="fold" d="'+grooves+'" opacity=".32"/>':'<path class="ghost" d="M130 105Q187 146 227 141L389 86L506 97Q530 47 440 29Q240 -25 130 105Z"/>')+
+ (v===0?'<g clip-path="url(#outline)">'+shapes+'<path class="fold" d="'+grooves+'"/></g><path fill="none" stroke="#c7eae1" stroke-width="2" d="'+surf+'"/>':shapes)+
+ (v===3?'<g class="fold">'+lines(379,197)+'</g>':v===2?'<path class="fold" d="M101 189L144 253M125 166L158 235M159 152L171 213M187 162L182 201"/>':'')+
+ '<g class="axis"><text x="18" y="388">← FRONT</text><text x="622" y="388" text-anchor="end">BACK →</text></g></svg>';
+}
+function renderAtlas(main,i){
+ const a=region(i),v=planes.findIndex(ids=>ids.includes(i)),ids=planes[v],m=MECHANISMS_LIST.find(x=>x.id==='MECH-'+a.m);
+ const pick=(n,t,c)=>{const a=linkTo(addr(n),t,c);if(i===n)a.setAttribute('aria-current','true');return a};
+ const top=el('section',{class:'ba-head'},el('div',{},el('h1',{},'Brain atlas'),grey('Choose a region or follow a function across the brain.')));
+ const menu=el('select',{id:'ba-jump','aria-label':'Go to any region'},...areas.map((x,k)=>el('option',{value:k+1},x.name)).sort((a,b)=>a.text.localeCompare(b.text)));
+ menu.value=i;menu.onchange=()=>navigate(addr(+menu.value),menu.selectedOptions[0].text);
+ top.append(el('label',{},'All 22 entries',menu));
+ const tabs=el('nav',{class:'ba-tabs','aria-label':'Anatomy views'},...views.map((t,k)=>pick(k===v?i:planes[k][0],t,'ba-tab')));
+ const drawing=el('div',{class:'ba-draw'});
+ drawing.innerHTML=drawAtlas(v,i);
+ for(const [k,n] of ids.entries()){
+   const [x,y]=outlines[n],p=pick(n,String(k+1),'ba-pin');
+   p.setAttribute('aria-label',region(n).name);p.title=region(n).name;
+   p.style.left=x/6.4+'%';p.style.top=y/4.05+'%';drawing.append(p)
+ }
+ drawing.addEventListener('click',e=>{if(e.target.matches('path.shape'))drawing.querySelectorAll('.ba-pin')[ids.indexOf(+e.target.dataset.n)].click()});
+ const key=el('div',{class:'ba-key'},...ids.map((n,k)=>pick(n,[el('b',{},k+1),region(n).name],'ba-name')));
+ const view=el('section',{class:'ba-map'},tabs,drawing,key,el('small',{},['Outer surface · side view','Inner structures shown together at different depths','Enlarged landmarks at different depths','Enlarged brainstem and cerebellum'][v]+'. Approximate positions, not to scale.'));
+ const source=(u,l)=>el('a',{href:u,rel:'noopener noreferrer',target:'_blank'},l+' ↗');
+ const side=el('article',{class:'ba-sheet','aria-label':'Selected region',tabindex:'-1'},el('div',{class:'ba-type'},a.tag),el('h2',{},a.name),el('p',{class:'ba-intro'},a.summary),
+ el('details',{open:true},el('summary',{},'How it works'),el('p',{},a.how)),
+ el('details',{},el('summary',{},'What can we infer?'),el('p',{},a.limit)),
+ el('details',{},el('summary',{},'Anatomy & research'),el('div',{class:'ba-refs'},source(a.general,'Background reading'),source(a.href,a.label))),
+ el('div',{class:'ba-type'},'Explore with'),el('div',{class:'ba-next'},...a.next.map(n=>pick(n,region(n).name,'ba-other'))),
+ el('div',{class:'ba-link'},el('small',{},'Related reading · '+m.id),linkTo('/mechanisms/'+m.slug,m.title+' →','')));
+ const lane=el('div',{class:'ba-path'});
+ const set=el('select',{'aria-label':'Select a function'},...themes.map(([t],k)=>el('option',{value:k},t)));
+ const chosen=themes.findIndex(t=>t[1].includes(i));
+ set.value=String(baTour!=null&&themes[baTour][1].includes(i)?baTour:Math.max(0,chosen));
+ function show(){const [t,list,h]=themes[+set.value];lane.replaceChildren(el('p',{},h),el('div',{class:'ba-next'},...list.map(n=>pick(n,region(n).name,'ba-other'))),el('small',{},'These are reading links across a network. Their order does not imply a sequence of neural events.'))}
+ set.onchange=()=>{baTour=+set.value;show()};show();
+ const foot=el('section',{class:'ba-foot'},el('div',{},el('h2',{},'Follow a function'),set),lane);
+ function jump(){requestAnimationFrame(()=>{if(matchMedia('(max-width:850px)').matches){const t=main.querySelector('.ba-sheet');if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'start'})}}})}
+ for(const box of [drawing,key,lane,side])box.addEventListener('click',e=>{if(e.target.closest('.ba-pin,.ba-name,.ba-other')&&!e.metaKey&&!e.ctrlKey)jump()});
+ const back=el('button',{class:'btn-sm ba-return',onClick:()=>{const u=main.querySelector('.ba-tabs');u.querySelector('[aria-current]').focus({preventScroll:true});u.scrollIntoView({block:'start'})}},'↑ Show map');
+ side.prepend(back);
+ main.replaceChildren(el('div',{class:'ba'},top,el('div',{class:'ba-grid'},view,side),foot,grey('Functions overlap. A difficulty with one task cannot identify a damaged region or establish a cause of ADHD.')));
+}
+let baTour=null;
+
+const scopeTypes=['Animal experiment','Human study','Biochemistry and animal study','Animal study and synthesis','Animal study and simulation','Animal experiment','Laboratory finding','Human study','Human study','Human study','Human trials','Human accounts and guidance','Human genetic association','Animal experiment','Illustrative simulation','Illustration and human study','Animal experiment','Animal experiment'];
+const scope=m=>scopeTypes[Number(m.id.slice(-2))-1];
+const inference=[
+'The feedback mechanism was demonstrated at a fruit fly nerve–muscle junction. A human ADHD explanation is untested.',
+'People can report different effort at similar performance. The proposed checklist has no clinical threshold.',
+'The shuttle transfers reducing equivalents. Its contribution to daily fatigue in ADHD remains unknown.',
+'A peak in one task does not predict an individual treatment optimum.',
+'Changing the window changes what the model counts. No universal brain clock is implied.',
+'Residual calcium can affect the next event. The study cannot quantify fatigue in everyday activity.',
+'Receptor behaviour in a preparation cannot predict the time course of a medicine response.',
+'Remembering a future intention has been studied in people. Reconstructing details as compensation remains a proposal.',
+'Listening conditions can alter intelligibility. The task does not isolate one biological mechanism.',
+'Differences between task settings can be measured. There is no unique cellular explanation for a delayed start.',
+'Group effects support average differences in outcomes. Response cannot diagnose a transmitter deficit.',
+'Barriers have been described in interviews. Estimating local impact requires actual pathway data.',
+'Associated regions provide research leads. A mapped gene is a candidate until a causal chain is demonstrated.',
+'The experimental preparation distinguishes release patterns. It cannot measure someone’s dopamine supply.',
+'This is a mathematical example. There is no measured patient signal or validated cut-off.',
+'The arithmetic is exact for the example. Studies of changes over time in people give mixed results.',
+'Local triggering was demonstrated in mouse striatum. Its role in ADHD symptoms remains unestablished.',
+'A change in axonal calcium was measured in mouse tissue. Calcium alone cannot specify the full downstream effect.'
+];
+function claim(m){return el('div',{},el('div',{class:'ba-proof'},scope(m)),el('p',{},inference[Number(m.id.slice(-2))-1]))}
+
+
+const main=document.querySelector('main'),grey=t=>el('p',{class:'muted'},t);
+const linkTo=(href,t,c)=>el('a',{href:'#'+href,class:c},t);
+function navigate(path){location.hash=path}
+function openEntry(){
+ const route=location.hash.slice(1)||location.pathname.replace(/\/$/,'');window.scrollTo(0,0);
+ const m=MECHANISMS_LIST.find(x=>route==='/mechanisms/'+x.slug);
+ if(m){
+ document.title=m.title+' · MJB ADHD';
+ const n=areas.findIndex(x=>x.m===m.id.slice(-2))+1;
+ const names=['Function','Possible failure','What could reveal it?','Compensation','Secondary costs','Sustained demand','Other explanations'];
+ main.replaceChildren(el('div',{class:'mini'},linkTo(n?addr(n):'/brain','← Brain atlas',''),el('h1',{},m.title),el('p',{},m.summary),claim(m),el('a',{href:'/research/#mechanisms'},'All 18 briefings →'),
+ ...['systemGoal','failureModes','detection','compensatoryMechanisms','secondaryCosts','sustainedDemand','competingExplanations'].map((k,i)=>el('details',{},el('summary',{},names[i]),el('p',{},m.descartes[k]))),
+ el('h2',{},'Sources'),...m.sources.map(s=>el('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.label+' ↗'))))
+ }else {
+ const index=areas.findIndex(a=>'/brain/'+a.id===route)+1||3;
+ renderAtlas(main,index);
+ document.title=areas[index-1].name+' · Brain atlas · MJB ADHD';
+ }
+ main.focus({preventScroll:true});
+}
+addEventListener('hashchange',openEntry);openEntry();
+</script></body></html>

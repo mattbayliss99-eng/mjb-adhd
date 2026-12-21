@@ -1,0 +1,7 @@
+[build]
+  command = "node scripts/check-mjb-release.mjs && npm run build:netlify"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_AUTH_ENABLED = "false"
