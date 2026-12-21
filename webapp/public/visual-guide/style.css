@@ -139,3 +139,14 @@ footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:1.35rem 0}
 #timing .refs{display:none}
 #timing footer::before{content:"The interactive guide includes 901 samples, the model code for these curves and a table of counts.";color:var(--soft);font-size:9pt}
 }
+
+@media screen {
+  header {min-height:0;padding-block:.5rem}
+  header nav {flex-wrap:wrap}
+  .intro>*,.double>*,.walktop>*,.refs,.refs a,.plot,.charts,.rowline>*,.choices,.choices button,figure,figcaption,article,footer>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .intro,.double {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .charts .choices,.refs {flex-wrap:wrap}
+  figure img,.charts img {max-width:100%;height:auto}
+  @media(max-width:840px){.intro,.double{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:370px){.js .charts .choices{display:grid;grid-template-columns:minmax(0,1fr)}}
+}
