@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/check-mjb-release.mjs && npm run build:netlify"
+  command = "node scripts/check-hosted.mjs https://6b28a59f41acc68419e95276--mjb-adhd.netlify.app && node scripts/check-mjb-release.mjs && npm run build:netlify"
   publish = "dist"
 
 [build.environment]
