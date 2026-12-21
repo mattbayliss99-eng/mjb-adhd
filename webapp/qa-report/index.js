@@ -1,0 +1,2 @@
+const fs=require('node:fs');const path=require('node:path');
+module.exports={onPostBuild:({utils})=>{const file=[path.resolve('qa-summary.txt'),path.resolve('webapp/qa-summary.txt'),path.resolve(__dirname,'../qa-summary.txt')].find(x=>fs.existsSync(x));utils.status.show({title:'Reader QA',summary:file?fs.readFileSync(file,'utf8'):'No report found'});}};

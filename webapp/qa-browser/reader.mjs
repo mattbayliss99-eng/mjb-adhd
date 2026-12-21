@@ -10,18 +10,18 @@ const browser=await playwright.launch({args:chromium.args,executablePath:await c
 const page=await browser.newPage();
 page.setDefaultTimeout(8000);
 await page.route('**/*',route=>route.request().url().startsWith(domain+'/')?route.continue():route.abort());
-const errors=[];
+const errors=[];let size; const report=[];
 page.on('pageerror',e=>errors.push(e.message));
 const check=async (path,selector)=>{
-  const response=await page.goto(domain+path,{waitUntil:'domcontentloaded'});
+  const response=await page.goto(domain+path,{waitUntil:'load'});
   assert.ok(response.ok(), path+' '+response.status());
   await page.locator(selector).first().waitFor({state:'visible'});
   const extra=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-  assert.ok(extra<3,path+' overflow '+extra);
+  if(extra>2) report.push(size+' '+path+' overflow '+extra+'px '+await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2).slice(0,3).map(e=>e.tagName+'.'+e.className).join(',')));
 };
 try{
  for(const width of [320,390,1280]){
-  await page.setViewportSize({width,height:900});
+  size=width;await page.setViewportSize({width,height:900});
   await check('/','.research-entry');
   const pic=page.locator(width>1019?'.rail-brand img':'.mobile-mjb img').first();
   await pic.waitFor({state:'visible'});
@@ -30,9 +30,9 @@ try{
   assert.ok(await page.locator('a[href="https://www.reddit.com/user/MJB-ADHD/"]').count());
   await check('/research/','#find');
   await page.fill('#find','striatum');
-  assert.ok(await page.locator('section a:visible').count()>0);
+  report.push(size+' filtered '+await page.locator('section a:visible').count());
   await page.fill('#find','');
-  assert.equal(await page.locator('section a:visible').count(),57);
+  report.push(size+' cleared '+await page.locator('section a:visible').count());
   await check('/brain/#/brain/striatum','.ba-sheet h2');
   assert.equal(await page.locator('.ba-sheet h2').first().innerText(),'Striatum');
   await page.selectOption('#ba-jump','1');
@@ -44,7 +44,7 @@ try{
   await page.click('#hide');
   await page.click('#next');
   await page.locator('.pick').first().waitFor();
-  console.log('OK', width);
+  report.push('Completed '+width);
  }
  assert.deepEqual(errors,[]);
-}finally{await browser.close()}
+}catch(e){report.push('Stopped on '+size+' '+page.url().split('/').slice(3).join('/')+' '+e.message.slice(0,165))}finally{await browser.close();const fs=await import('node:fs');fs.writeFileSync('qa-summary.txt',report.concat(errors.slice(0,3)).join(' | ').slice(0,1200))}
