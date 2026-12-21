@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import chromium from '@sparticuz/chromium';
 import { chromium as playwright } from 'playwright-core';
-const domain='https://6b28a7e479791a744bc59ccd--mjb-adhd.netlify.app';
+const domain='https://mjb-adhd.org.uk';
 const reddit=domain+'/reddit';
 const jump=await fetch(reddit,{redirect:'manual'});
 assert.equal(jump.status,302);

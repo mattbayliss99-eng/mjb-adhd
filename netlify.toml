@@ -2,7 +2,7 @@
 [build]
   base = "webapp"
   publish = "dist"
-  command = "node scripts/check-hosted.mjs https://6b28a7e479791a744bc59ccd--mjb-adhd.netlify.app && npm install --no-audit --no-fund --ignore-scripts --no-save --prefix ./qa-browser playwright-core@1.49.1 @sparticuz/chromium@131.0.1 && node qa-browser/reader.mjs && npm run build:netlify"
+  command = "node scripts/check-hosted.mjs https://mjb-adhd.org.uk && npm install --no-audit --no-fund --ignore-scripts --no-save --prefix ./qa-browser playwright-core@1.49.1 @sparticuz/chromium@131.0.1 && node qa-browser/reader.mjs && npm run build:netlify"
 
 [build.environment]
   NODE_VERSION = "22"
