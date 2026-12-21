@@ -1,6 +1,7 @@
 ---
 title: "Did I lose the word, the next step or the reason I started?"
 date: 2026-12-20
+updated: 2026-12-21
 status: draft-for-review
 publication: not-authorised
 privacy: general-science-only
@@ -30,6 +31,42 @@ These are fictional examples. The clues overlap, and none of them is a diagnosti
 Sometimes all three come back at once. Try a smaller question then. **Did finding the word bring the plan back, or did the plan only return when you saw what the email was for?**
 
 Research on tip-of-the-tongue experiences shows that some information about a word can remain accessible while the full word is hard to produce. In experiments on interrupted tasks, cues from the original task helped participants return to it. Those experiments answer different questions. Neither establishes a particular cause of day-to-day problems in ADHD. [Word retrieval research](https://pubmed.ncbi.nlm.nih.gov/9426505/) · [Interruptions and contextual cues](https://pubmed.ncbi.nlm.nih.gov/16938050/)
+
+## A correct answer can hide the work it took
+
+Suppose you would recognise *thermostat* the instant someone said it. On your own, you can describe the dial on the wall but the name escapes you. You picture a thermometer, get as far as “thermo…” and find it. By then you have to reread your own email to work out why the part mattered.
+
+Two clues may have helped. One is the connection with temperature. The other is the sound at the start of both words. In a [word-finding experiment by White and Abrams](https://pubmed.ncbi.nlm.nih.gov/12061408/), reading words that shared the first syllable with a missing word helped younger adults and some older adults find it. The oldest group showed no such benefit. The example above is fictional, and a successful cue on its own cannot tell us which route worked.
+
+Finding the word took long enough for something else to go missing. That gives us a useful question. **If the word had come sooner, would the rest of the sentence still have been there?**
+
+In a [laboratory study of interruptions](https://pubmed.ncbi.nlm.nih.gov/23294345/), a break averaging 2.8 seconds doubled the rate of errors in keeping one’s place in a sequence. Errors in carrying out the individual operations showed no such increase. Those timings belong to that experiment. They give us no personal time limit for memory.
+
+### How long can I hold a thought without checking?
+
+Imagine you keep the repair request in mind for three minutes by returning to the subject line six times. Tomorrow you manage the same three minutes without looking back. A stopwatch gives both attempts the same score. On the second day you have more chances to think about the reply you want.
+
+A train can arrive on time with a brake dragging all the way. The timetable will never tell you how much extra fuel it used. To find out what keeping up costs, look at what else the person can do at the same time.
+
+**Human evidence.** [Taitelbaum-Swead and colleagues](https://pubmed.ncbi.nlm.nih.gov/31747524/) studied 39 young adults with normal hearing, 19 with ADHD. They found no clear group difference in speech perception. Adding listening to a visual and movement task took a greater toll on that other task in the ADHD group. This is an indirect measure of listening effort. How participants shared their attention between tasks could also affect the result.
+
+**A question to test.** Give people comparable messages to write, sometimes with the missing word supplied, sometimes with a reminder of the purpose, sometimes with both and sometimes with neither. Vary the order. Record how quickly the word returns, whether the original request survives, how often people look back and how much effort they report. If supplying the word also saves the request, compare it with an equally long pause that involves no search. That helps separate time passing from the work of finding the word.
+
+## What if movement is part of how someone keeps listening?
+
+In a meeting, one person shifts position to relieve pain. Another taps a foot to keep track of the discussion. A third sits perfectly still because they are concentrating on staying still, and misses the last question. The same person might recognise all three situations.
+
+[Son and colleagues](https://doi.org/10.3389/fpsyt.2024.1394096) measured movement while adults with ADHD picked out the direction of a central arrow among distracting arrows. Table 4 shows that the average number of fidgets per trial rose from 2.3 in the first 30 trials to 3.5 in the last 30. Average correct answers were 28.7 and 28.3 out of 30, a difference that was not statistically significant.
+
+Movement may have helped some participants maintain accuracy. They could also have grown restless as time passed. The study leaves open what would have happened if those same people had been required to keep still.
+
+Try asking the person who was in the meeting. **When you tried to stay still, how comfortable were you? How much of the conversation could you follow?**
+
+### What a brain map can add
+
+[Pan and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC12936971/) grouped children with ADHD using patterns in how the structure of different brain regions resembled one another. They then compared symptoms across groups. Familiar terms such as *inattentive* and *hyperactive* described group tendencies. They leave open why one person moves or how much work goes into sitting still.
+
+The researchers also compared the shapes of those patterns across the brain with receptor maps from separate imaging studies. Those comparisons give researchers places to look. They cannot tell us how much dopamine an individual released during a conversation. Likewise, feeling continually on alert is worth describing in its own right. In a [study of adolescents and young adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC6525183/), differences in skin conductance between ADHD and comparison groups varied with the task. Skin conductance measures changes in sweating and cannot establish a person's adrenaline level.
 
 ## A practical way to keep your place
 
@@ -75,4 +112,4 @@ An example like “I still lose my place, but I can now resume from one sentence
 
 ---
 
-**For editorial review.** Extend the existing memory page. Place the three examples near the layer 2 table and the repair-date prompt in layer 3. Keep the study interpretation and cellular comparison optional in layer 5. Link to the existing genetics and release material. Mark the patient scenarios as fictional and separate clinical findings from model-system research. Preserve the existing page address and reading controls. No individual genetic interpretation, treatment recommendation or publication approval.
+**For editorial review.** Extend the existing memory page. Place the three examples near the layer 2 table and the repair-date prompt in layer 3. Keep the study interpretation and cellular comparison optional in layer 5. Link to the existing genetics and release material. Cross-link the optional brain map section from “No single dopamine story” (35-heterogeneity.md). Keep the word-finding and meeting examples beside their questions and the study details expandable. Mark the patient scenarios as fictional and separate clinical findings from model-system research. Preserve the existing page address and reading controls. No individual genetic interpretation, treatment recommendation or publication approval.
