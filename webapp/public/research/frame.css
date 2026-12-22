@@ -53,6 +53,8 @@ button[data-mjb-menu],button[data-mjb-dock] {display:none!important}
     html[data-mjb-page="medihacker"][data-mjb-bars="hidden"] .next-bar {padding-right:118px}
   }
   @media(max-width:768px) {
+    /* Keep both rows of model controls usable in Clean Stage. */
+    html[data-mjb-page="console"] body.zen-mode #zen-exit {top:98px;right:10px;min-height:44px}
     html[data-mjb-page="console"][data-mjb-dock-state="open"] #walk {visibility:hidden}
     html[data-mjb-page="console"] #phone-bar {grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; padding-inline:0}
     html[data-mjb-page="console"] #phone-bar [data-mjb-dock] {display:flex!important;color:var(--gold)}

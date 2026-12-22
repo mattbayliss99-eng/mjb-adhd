@@ -4,6 +4,20 @@ import { Script } from 'node:vm';
 import { renderWebManifest } from './grok-pwa-shared.mjs';
 const html = path => read('public/'+path+'/index.html','utf8');
 const home = html('research');
+// Verify guide entry points and the six rendered menu assets before building.
+for (const dir of ['research','research/functions','brain','trace','visual-guide','visual-memory','medihacker','console']) {
+  assert.equal(html(dir).split('src="/mjb-ui/nav.js"').length - 1, 1, dir);
+  assert.ok(html(dir).includes('href="/research/frame.css"'), dir);
+}
+for (const path of ['research/frame.css','guide-previews/helix.svg','companion/cat.js']) {
+  assert.ok(exists('public/'+path),path);
+}
+for(let n=1;n<=6;n++){
+  const path='/guide-previews/0'+n+'.webp';
+  const img=read('public'+path);
+  assert.ok(home.includes('src="'+path+'"'), path);
+  assert.equal(img.toString('ascii',8,12),'WEBP',path);
+}
 const reddit = 'https://www.reddit.com/user/MJB-ADHD/';
 assert.ok(read('src/config/links.ts','utf8').includes(reddit));
 const manifest = JSON.parse(renderWebManifest('mjb-adhd.org.uk'));

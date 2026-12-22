@@ -420,7 +420,7 @@ html[data-motion="reduce"] * {
   max-width: 100%;
 }
 
- .nav-link[aria-current="page"],
+.nav-link[aria-current="page"],
 .nav-link:hover {
   background: color-mix(in srgb, var(--color-gold) 12%, transparent);
 }

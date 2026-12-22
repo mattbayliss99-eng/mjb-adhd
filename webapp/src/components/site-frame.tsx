@@ -352,7 +352,7 @@ export function SiteFrame({
           <Link
             href="/"
             className="rail-brand mb-2 flex items-center gap-2 px-3 py-2 text-inherit no-underline"
-            aria-label="MJB, home"
+            aria-label="MJB ADHD home"
             onClick={clearHomeReturn}
           >
             <img
