@@ -44,7 +44,17 @@ At [Beckton in March 2021](https://www.cqc.org.uk/location/1-130471820/reports),
 
 The concern extends beyond the disputed inspections. At [Yew Trees in 2020](https://www.cqc.org.uk/location/1-519903751/reports), CQC documented physical and emotional abuse. In 20 additional CCTV episodes, eight showed inappropriate behaviour. Of the related incident reports, 45% did not match the footage. The sample was selected for investigation. It cannot tell us how often this occurred elsewhere.
 
-At [Joyce Parker Hospital in Coventry](https://www.cqc.org.uk/location/1-2984426383/reports), a July 2024 inspection raised concerns about abuse during restraint of children and failures by witnesses to report it. The site switched to adult care. In 2025 CQC found better restraint practice and safeguarding while identifying repeated safety and governance breaches at the location. The new patients cannot tell us what redress the children received.
+## Coventry asked the same question before the children left
+
+At Joyce Parker Hospital, [CQC described three incidents of physical abuse during restraint](https://www.cqc.org.uk/location/1-2984426383/reports/LAP-01294/child-and-adolescent-mental-health-wards/caring). Inspectors saw staff dragging children and young people on CCTV. [Twelve staff who witnessed abuse failed to report it](https://www.cqc.org.uk/location/1-2984426383/reports/LAP-01294/child-and-adolescent-mental-health-wards/well-led). All the monthly CCTV audits inspectors reviewed for the period scored 100%. The audits used samples. We do not know whether those samples included the three incidents. CQC questioned whether the checks were reliable.
+
+[Cygnet disputed the allegations](https://www.hellorayo.co.uk/hits-radio/coventry/news/staff-dragged-patients-coventry-childrens-hospital-watchdog-report) and said police and safeguarding authorities had closed investigations into a small number of reported incidents without further action. The statement does not link each investigation to a specific incident in the inspection report.
+
+On [18 September 2024](https://www.happyhealthylives.uk/download/clientfiles/files/Full%20set%20of%20papers%20for%2020%20Nov%202024%20CWICB%20meeting.pdf#page=26), the Coventry and Warwickshire Integrated Care Board recorded concern that safeguarding issues might go unresolved when the hospital switched to adult services. [Action 110](https://www.happyhealthylives.uk/download/clientfiles/files/Full%20set%20of%20papers%20for%2020%20Nov%202024%20CWICB%20meeting.pdf#page=28), marked complete with an update dated 5 November, was to keep the board informed. What happened to each child is a separate question.
+
+The [January 2025 board papers, section 1.15](https://www.happyhealthylives.uk/download/clientfiles/files/Papers%20for%2015%20January%202025_NHS%20Coventry%20and%20Warwickshire%20Integrated%20Care%20Board%20meeting_Complete%20pack.pdf#page=147) say the children’s contract ended on 11 October, the provider collaborative oversaw transfers and safeguarding oversight continued. [CQC’s adult service inspection](https://www.cqc.org.uk/location/1-2984426383/inspection-summary) found better restraint practice alongside repeat breaches in safe care and governance. These records cannot establish why the service changed or whether the same staff moved.
+
+**What evidence would settle it?** Ask the board for anonymised figures showing how many affected children were offered independent advocacy, how many families received an explanation where appropriate, and how many actions were independently checked after transfer. Ask what the provider changed in the way it selected and reviewed CCTV, and who checked the new system.
 
 ## What should NHS buyers ask for?
 
