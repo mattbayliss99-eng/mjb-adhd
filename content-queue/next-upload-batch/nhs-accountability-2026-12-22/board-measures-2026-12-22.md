@@ -6,7 +6,7 @@ privacy: public-sources-only
 publication: not-authorised
 integration_targets:
   - content-queue/next-upload-batch/nhs-accountability-2026-12-22/extension.html
-placement: "Revision 3 of Who checks that the fix worked, page 15. Use the first section to amend leadership-score, the next two inside board-data, and the last as an example in grading-check. Keep existing copy buttons and sources. No new page."
+placement: "Revision 3 of Who checks that the fix worked, page 15. Use the first section to amend leadership-score, the next three inside board-data, and the last as an example in grading-check. Keep existing copy buttons and sources. No new page."
 ---
 
 ### What does the leadership rating cover?
@@ -41,6 +41,18 @@ NHS England’s 2025/26 national measure OF0016 counts qualifying new urgent ref
 **Ask for the second calculation.** Start with every referral initially marked urgent and allow the full 24 hours to pass before judging timeliness. Report how many were seen on time, seen late, still without a qualifying contact or impossible to classify because of missing information. Separately flag changes of priority, redirection, alternative support, declined appointments and closures. Who checked each unresolved risk?
 
 [NHS England technical specification, OF0016, CCR120 and CCR73](https://www.england.nhs.uk/long-read/nhs-oversight-framework-technical-metric-specification-document-2025-26/)
+
+### Who could make the next clinical decision?
+
+A patient might need help to stay safe tonight and a specialist decision about interrupted treatment. The first contact can be valuable even if the second need remains unresolved. OF0016 has no test of the clinician’s authority to change ADHD treatment.
+
+NICE recommends experienced professionals with appropriate training for crisis assessment. For an ADHD medication review it specifies training and expertise in managing ADHD. A job title alone cannot settle whether either requirement was met. CQC found non-medical prescribers on each of CWPT’s home treatment teams. Their presence does not establish who saw a particular person or the scope of their practice.
+
+CQC’s 2025 community mental health survey in England found **32%** of respondents who made crisis contact said they did not get the help they needed. That survey covers different people from the local audit. It cannot estimate the proportion waiting for ADHD treatment. In a separate sample of ten CWPT crisis and home treatment records, inspectors found nine risk assessments but only two clear crisis or safety plans. Other information was scattered through the notes.
+
+**Trace the handover.** For everyone needing more care, ask who accepted the next decision, what the patient was told while waiting, when the review happened and who acted if the wait became unsafe. Report unresolved cases separately. A change in triage priority, a change in an incident’s harm grade and a change to a specialist waiting list are three distinct decisions. Ask for the dated record and local procedure for each.
+
+[CQC national survey](https://www.cqc.org.uk/publications/surveys/community-mental-health-survey-2021) · [Local records and prescribers](https://www.cqc.org.uk/provider/RYG/reports/AP19843/mental-health-crisis-services-and-health-based-places-of-safety/safe) · [Crisis assessment, NICE CG136 1.5.3](https://www.nice.org.uk/guidance/cg136/chapter/Recommendations) · [Medication review, NICE NG87 1.10.1](https://www.nice.org.uk/guidance/ng87/chapter/Recommendations)
 
 ### Did the number of events and the harm grades move together?
 
