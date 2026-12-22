@@ -6,7 +6,7 @@ privacy: public-sources-only
 publication: not-authorised
 integration_targets:
   - content-queue/next-upload-batch/nhs-accountability-2026-12-22/extension.html
-placement: "Revision 3 of Who checks that the fix worked, page 15. Use the first section to amend leadership-score, the next three inside board-data, and the last as an example in grading-check. Keep existing copy buttons and sources. No new page."
+placement: "Revision 3 of Who checks that the fix worked, page 15. Use the first section to amend leadership-score, the next four inside board-data, and the last as an example in grading-check. Keep existing copy buttons and sources. No new page."
 ---
 
 ### What does the leadership rating cover?
@@ -53,6 +53,19 @@ CQC’s 2025 community mental health survey in England found **32%** of responde
 **Trace the handover.** For everyone needing more care, ask who accepted the next decision, what the patient was told while waiting, when the review happened and who acted if the wait became unsafe. Report unresolved cases separately. A change in triage priority, a change in an incident’s harm grade and a change to a specialist waiting list are three distinct decisions. Ask for the dated record and local procedure for each.
 
 [CQC national survey](https://www.cqc.org.uk/publications/surveys/community-mental-health-survey-2021) · [Local records and prescribers](https://www.cqc.org.uk/provider/RYG/reports/AP19843/mental-health-crisis-services-and-health-based-places-of-safety/safe) · [Crisis assessment, NICE CG136 1.5.3](https://www.nice.org.uk/guidance/cg136/chapter/Recommendations) · [Medication review, NICE NG87 1.10.1](https://www.nice.org.uk/guidance/ng87/chapter/Recommendations)
+
+### Did the threshold move?
+
+**A proposed check for preventive care.** A service could get quicker, change who it treats as urgent, or do both. A count that starts after triage cannot distinguish all three. A change in how staff record a decision can also shift the figures without changing a single patient’s care.
+
+1. Retrieve the dated versions of the crisis procedure and the instructions used by call handlers. If no revision is recorded, check whether practice changed anyway.
+2. Take a sample of initial requests either side of the date, including people directed elsewhere. Have independent clinicians apply both versions to the same anonymised information available at the time. Keep later outcomes hidden until they have recorded their judgements. Report disagreement.
+3. Compare outcomes for people who qualified under both versions, only one or neither. Did anyone check on people whose ability to walk, care for themselves or seek further help had deteriorated? Did they receive an alternative, return in crisis or require emergency help?
+4. Check staffing, clinical need, incomplete records and software changes before attributing a difference to policy. CWPT’s crisis inspection specifically records missing months for one measure during an electronic system transfer. A missing result cannot be counted as a success.
+
+The test is whether people got help before avoidable harm occurred. A decision against a particular prescription can be clinically justified and still leave a separate question about the safety of waiting for reassessment.
+
+[Local access findings and data gaps](https://www.cqc.org.uk/provider/RYG/reports/AP19843/mental-health-crisis-services-and-health-based-places-of-safety/responsive) · [Regulation 12 and timely care planning](https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-12)
 
 ### Did the number of events and the harm grades move together?
 
