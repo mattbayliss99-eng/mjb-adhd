@@ -22,6 +22,16 @@ import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 process.chdir(mkdtempSync(join(tmpdir(), "grok-pwa-test-")));
 
+// Fixtures that test extension integration must opt in. The public app defaults off.
+process.env.VITE_GROK_EXTENSIONS = "1";
+test("extensions are opt-in even if no deployment variable reaches SSR", () => {
+  delete process.env.VITE_GROK_EXTENSIONS;
+  try {
+    const out = injectGrokPwaHead("<html><head></head></html>");
+    assert.ok(!out.includes("grok-app-builder/extensions.js"));
+  } finally { process.env.VITE_GROK_EXTENSIONS = "1"; }
+});
+
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("injects before </head>", () => {
@@ -515,7 +525,7 @@ test("renders the manifest with the per-app name", () => {
   const manifest = JSON.parse(renderWebManifest("wild-race.grok.me"));
   assert.equal(manifest.name, "Wild Race");
   assert.equal(manifest.short_name, "Wild Race");
-  assert.equal(manifest.icons[0].src, "/__grok/icon-180.png");
+  assert.equal(manifest.icons[0].src, "/favicon-192x192.png");
 });
 
 // Tripwires: the deployed-app path only works if Nitro scans server/ — an
@@ -557,5 +567,18 @@ test("routeMeta: a route's og:title/description win over site.json", () => {
 test("MJB production install name and full icon set", () => {
   const manifest = JSON.parse(renderWebManifest("mjb-adhd.org.uk"));
   assert.equal(manifest.name, "MJB ADHD");
-  assert.deepEqual(manifest.icons.map(i => i.sizes), ["180x180","192x192","512x512"]);
+  assert.deepEqual(manifest.icons.map(i => i.sizes), ["192x192","512x512"]);
+});
+
+test("Canonical manifest matches install aliases and static head survives reinjection", () => {
+  const manifest = JSON.parse(readFileSync(join(TEMPLATE_ROOT,"public/site.webmanifest"),"utf8"));
+  assert.deepEqual(JSON.parse(renderWebManifest("mjb-adhd.org.uk")), manifest);
+  for (const path of ["public/console/index.html", "public/accountability/audit/index.html", "scripts/install-page.html"]) {
+    const page = readFileSync(join(TEMPLATE_ROOT,path),"utf8");
+    const head = injectGrokPwaHead(injectGrokPwaHead(page)).split("</head>")[0];
+    for (const [rel,count] of [["icon",4],["manifest",1],["apple-touch-icon",1]])
+      assert.equal(head.split('rel="'+rel+'"').length-1,count);
+    assert.equal(head.split('name="theme-color"').length-1,1);
+    assert.doesNotMatch(head,/__grok\/(manifest|icon-180)|favicon\.svg|assets\/apple-touch/);
+  }
 });

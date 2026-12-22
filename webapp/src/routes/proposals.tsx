@@ -10,9 +10,9 @@ function ProposalsPage() {
   const items = register.items;
   return (
     <div className="px-4 py-4">
-      <h1 className="mb-2 mt-0 font-serif text-3xl text-ink">Reviewed proposals</h1>
+      <h1 className="mb-2 mt-0 font-serif text-3xl text-ink">Working proposals</h1>
       <p>
-        These {PROPOSAL_POSTS.length} sequences are not approved and they are not on Home. One is merged into the rights guides and is not a finished standalone explanation. Quotations stay marked as quotations. New wording is marked as author-proposed.
+        I’m sharing these {PROPOSAL_POSTS.length} working drafts for discussion. They await approval as standalone articles. One already contributes to the rights guides. The register distinguishes quotations from proposed wording.
       </p>
       <p className="text-sm text-muted">
         The register has {register.counts.proposals} headings. {register.counts.withoutPassage} headings have no passage under them, so nothing was written to fill the gap.
@@ -22,7 +22,7 @@ function ProposalsPage() {
           <li key={post.id}>
             <Link to="/post/$id" params={{ id: post.id }} className="shelf-card">
               <span className="text-sm text-muted">
-                {post.id} · {post.editorialStatus === "merged-into-help" ? "merged into the rights guides" : "reviewed proposal"}
+                {post.id} · {post.editorialStatus === "merged-into-help" ? "merged into the rights guides" : "working proposal"}
               </span>
               <strong>{post.title}</strong>
               <span className="text-sm text-muted">{post.learningPoint}</span>

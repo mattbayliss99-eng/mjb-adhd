@@ -235,6 +235,7 @@ export function HomeFeed({ tab = "latest" }: { tab?: HomeTab }) {
           <Link to="/help" className="btn">
             Help with care
           </Link>
+          <a className="research-entry" href="/accountability/audit/#p8"><strong>Who owns the next care decision? →</strong><br />NHS complaints, referrals and handovers</a>
         </div>
       ) : null}
       {tab === "science" ? <a className="research-entry" href="/research/"><strong>Interactive science guides →</strong><br />Brain anatomy, dopamine signalling, genetics and memory</a> : null}
@@ -266,6 +267,7 @@ export function HomeFeed({ tab = "latest" }: { tab?: HomeTab }) {
                 ["/science/process-atlas/", "Process atlas", "Diagrams with their captions"],
                 ["/guide/", "Guide", "Evidence labels and how to read them"],
                 ["/accountability/", "Accountability", "The published record"],
+                ["/accountability/audit/", "NHS accountability audit", "Who acts on a safety warning? Follow the evidence and check what changed."],
                 ["/rights/overview/", "Rights and care", "Routes, not a personal case"],
                 ["/questionnaire-demo", "Sample questions", "A fictional, unscored demonstration"],
               ].map(([href, title, note]) => (

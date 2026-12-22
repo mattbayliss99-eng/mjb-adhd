@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#0E0D0B"/>
+<title>Medihacker · MJB ADHD</title>
+<style>
+.mh-route{margin:8px auto;max-width:70rem;display:flex;align-items:baseline;gap:6px 22px;flex-wrap:wrap;padding:0 16px;font-size:.91rem;line-height:1.6}
+.mh-route a,.mh-route summary{color:inherit;min-height:44px;cursor:pointer;padding:10px 0;display:inline-block;text-decoration:underline;text-underline-offset:.25em}
+.mh-route summary{display:list-item}.mh-route p{margin:0 0 .6rem;max-width:68ch}.mh-route details{min-width:0}
+</style>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header no-print">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">MJB Medihacker</span>
+      <span class="proto-tag" id="build-tag">r7 preview</span>
+    </div>
+    <div class="header-tools">
+      <span id="saved-badge" class="saved-badge" title="Saved on this device">Saved on this device</span>
+      <button type="button" id="btn-voice-settings" class="btn btn-ghost btn-icon" aria-haspopup="dialog" aria-controls="voice-settings" aria-label="Voice settings for reading aloud">
+        <span aria-hidden="true">⚙</span><span class="btn-text">Voice</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="step-nav no-print" aria-label="Sections">
+    <ol class="step-list" id="step-list"></ol>
+  </nav>
+
+  <div class="mh-route no-print"><a href="/research/">← Research guides</a><a href="/research/functions/#effort">Starting and sustaining effort</a><details><summary>Evidence key &amp; privacy</summary>
+<p><b>E</b> research · <b>G</b> guidance or product information · <b>F</b> law or records · <b>O</b> MJB observations or analogies · <b>P</b> personal experience. These letters identify the type of source. A study can have important limitations.</p>
+<p>This tool organises information for discussion. It cannot diagnose a condition or check whether a combination is safe. Opening a card leaves your build unchanged.</p>
+<p>Saved profiles stay in this browser. People sharing it may be able to see them. Backups and printouts may include personal details.</p></details></div>
+<div id="live" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <main id="main" class="main no-print" tabindex="-1">
+    <div id="stale-banner" class="resume-banner" role="alert" hidden>
+      <p><strong class="t-warn">⚠ This tab is out of date.</strong> <span id="stale-why"></span></p>
+      <p class="small">This tab will not save over it. Reload to see the current My build.</p>
+      <div class="row-actions"><button type="button" class="btn btn-secondary" id="btn-stale-reload">Reload this page</button></div>
+    </div>
+    <div id="protect-banner" class="resume-banner" role="alert" hidden>
+      <p><strong class="t-warn">⚠ We couldn't read your saved build.</strong> <span id="protect-why"></span></p>
+      <p class="small">Nothing has been changed or deleted. Saving is paused so your saved data is not overwritten.</p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="btn-protect-download">Download what's stored</button>
+        <button type="button" class="btn btn-ghost" id="btn-protect-fresh">Start fresh</button>
+      </div>
+    </div>
+    <div id="resume-banner" class="resume-banner" hidden>
+      <p><strong class="t-priority">Welcome back.</strong> <span id="resume-text">You're back where you left off.</span></p>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="btn-resume-go">Continue there</button>
+        <button type="button" class="btn btn-ghost" id="btn-resume-dismiss">Start from the top</button>
+      </div>
+    </div>
+
+    <!-- S0 START -->
+    <section id="screen-start" class="screen" aria-labelledby="h-start" data-section="start">
+      <h1 id="h-start" class="t-title">My build</h1>
+      <p class="t-body">A private, self-reported field guide. Name one thing that's hard, find one small first step, and carry it into a conversation.</p>
+      <p class="t-accent small">My build is what you tell us about your own experience. It is not an assessment or a diagnosis.</p>
+      <h2 class="t-title sub">Where do you want to begin?</h2>
+      <div class="grid-2" role="group" aria-label="Starting options">
+        <button type="button" class="tile" id="btn-blank" data-action="start-blank">
+          <span class="tile-icon" aria-hidden="true">▢</span>
+          <span class="tile-title">Start with a blank build</span>
+          <span class="tile-sub">Every area starts as "Not rated".</span>
+        </button>
+        <button type="button" class="tile" id="btn-starter-memory" data-action="start-memory">
+          <span class="tile-icon" aria-hidden="true">◈</span>
+          <span class="tile-title">Try the Memory starter</span>
+          <span class="tile-sub">Opens three memory areas to explore. No ratings are set for you.</span>
+        </button>
+      </div>
+      <p class="small t-body" id="privacy-line">My build stays on your device unless you choose to export it.</p>
+    </section>
+
+    <!-- S1 AREAS -->
+    <section id="screen-areas" class="screen" aria-labelledby="h-areas" data-section="areas" hidden>
+      <h1 id="h-areas" class="t-title" tabindex="-1">Memory areas</h1>
+      <p class="t-body">Rate any area, or leave it. <span class="t-accent">"Not rated"</span> means you haven't answered. <span class="t-accent">"I don't have this difficulty"</span> means you have answered.</p>
+      <div id="area-list" class="area-list"></div>
+      <p class="small t-body" id="areas-status"></p>
+    </section>
+
+    <!-- S2 TREE / LIST -->
+    <section id="screen-tree" class="screen" aria-labelledby="h-tree" data-section="tree" hidden>
+      <h1 id="h-tree" class="t-title" tabindex="-1">Supports</h1>
+      <div class="view-switch" role="group" aria-label="View">
+        <button type="button" class="btn btn-toggle" id="btn-view-tree" aria-pressed="true">Tree view</button>
+        <button type="button" class="btn btn-toggle" id="btn-view-list" aria-pressed="false">List view</button>
+      </div>
+      <p class="small t-body" id="tree-intro">29 entries in six groups. Glow and a ✓, ? or ‖ chip show what is in My build; "i" marks information-only entries. Open one to read it.</p>
+      <div id="tree-view" class="tree-view"></div>
+      <div id="list-view" class="list-view" hidden></div>
+    </section>
+
+    <!-- S4 FIRST STEP -->
+    <section id="screen-first-step" class="screen" aria-labelledby="h-first" data-section="first-step" hidden>
+      <h1 id="h-first" class="t-title" tabindex="-1">Your first step</h1>
+      <div id="first-step-body"></div>
+    </section>
+
+    <!-- S4b MY BUILD (profile / perk loadout) -->
+    <section id="screen-build" class="screen" aria-labelledby="h-build" data-section="build" hidden>
+      <h1 id="h-build" class="t-title" tabindex="-1">My build</h1>
+      <p class="t-accent small build-private"><span aria-hidden="true">🔒</span> Private. Self-reported. It stays on this device unless you save a backup.</p>
+      <div id="build-body"></div>
+      <p class="small placeholder-note">Icons on this screen are placeholder art for sign-off. Final art replaces them.</p>
+    </section>
+
+    <!-- S5 PASSPORT -->
+    <section id="screen-passport" class="screen" aria-labelledby="h-passport" data-section="passport" hidden>
+      <h1 id="h-passport" class="t-title" tabindex="-1">Passport (plain A4)</h1>
+      <p class="t-body">Choose who it's for and what to include. Ratings and medicines are never included.</p>
+      <div id="passport-controls"></div>
+      <div class="passport-preview-wrap">
+        <h2 class="t-title sub" id="h-preview">Preview</h2>
+        <p class="small t-accent" id="recipient-note">This preview shows exactly what the person you share it with will see.</p>
+        <div id="passport-preview" class="passport-page" role="document" aria-labelledby="h-preview"></div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-secondary" id="btn-print">Print passport (A4)</button>
+      </div>
+    </section>
+
+    <!-- S6 BACKUP -->
+    <section id="screen-backup" class="screen" aria-labelledby="h-backup" data-section="backup" hidden>
+      <h1 id="h-backup" class="t-title" tabindex="-1">Private backup</h1>
+      <p class="t-body">Save a private backup file to keep your build safe or move it to another device or the app. The backup holds everything in My build, so keep it private.</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h2 class="t-title sub">Save</h2>
+          <button type="button" class="btn btn-secondary" id="btn-export">Save a private backup</button>
+        </div>
+        <div class="panel">
+          <h2 class="t-title sub">Import</h2>
+          <label class="file-label" for="import-file">Choose a backup file (.json)</label>
+          <input type="file" id="import-file" accept="application/json,.json">
+        </div>
+      </div>
+      <div id="import-preview" class="panel import-preview" hidden></div>
+      <div class="panel danger-zone">
+        <h2 class="t-title sub">Clear</h2>
+        <button type="button" class="btn btn-ghost" id="btn-clear">Clear My build from this device</button>
+        <div id="clear-preview" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Card detail sheet (W3C disclosure pattern for inner blocks) -->
+  <div id="sheet-backdrop" class="sheet-backdrop no-print" hidden></div>
+  <div id="card-sheet" class="sheet no-print" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-head">
+      <h2 id="sheet-title" class="t-title" tabindex="-1"></h2>
+      <button type="button" class="btn btn-ghost" id="btn-sheet-close" aria-label="Close card">✕</button>
+    </div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+
+  <!-- Loadout slot dialog (r4) -->
+  <div id="slot-sheet" class="sheet no-print" role="dialog" aria-modal="true" aria-labelledby="slot-title" hidden>
+    <div class="sheet-head">
+      <h2 id="slot-title" class="t-title" tabindex="-1"></h2>
+      <button type="button" class="btn btn-ghost" id="btn-slot-close" aria-label="Close">✕</button>
+    </div>
+    <div id="slot-body" class="sheet-body"></div>
+  </div>
+
+  <!-- Voice settings dialog -->
+  <div id="voice-settings" class="sheet sheet-small no-print" role="dialog" aria-modal="true" aria-labelledby="voice-title" hidden>
+    <div class="sheet-head">
+      <h2 id="voice-title" class="t-title">Read aloud settings</h2>
+      <button type="button" class="btn btn-ghost" id="btn-voice-close" aria-label="Close read aloud settings">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="small t-body">Read aloud uses your device's voices. It reads guide text only, never your passport.</p>
+      <label for="voice-select">Voice</label>
+      <select id="voice-select"></select>
+      <label for="voice-rate">Speed</label>
+      <input type="range" id="voice-rate" min="0.6" max="1.6" step="0.1" value="1">
+      <p id="voice-status" class="small" role="status"></p>
+    </div>
+  </div>
+
+  <!-- Next action bar: always visible -->
+  <div id="next-bar" class="next-bar no-print" role="region" aria-label="Next action">
+    <div id="player" class="player" hidden role="region" aria-label="Read aloud player">
+      <span id="player-label" class="player-label"></span>
+      <div class="player-controls">
+        <button type="button" class="btn btn-ghost" id="btn-player-toggle">Pause</button>
+        <button type="button" class="btn btn-ghost" id="btn-player-stop">Stop</button>
+      </div>
+    </div>
+    <div id="undo-bar" class="undo-bar undo-slot" hidden></div>
+    <button type="button" class="btn btn-ghost" id="btn-back">Back</button>
+    <button type="button" class="btn btn-next" id="btn-next">Next</button>
+  </div>
+
+  <!-- Print-only passport -->
+  <div id="print-passport" class="print-only"></div>
+
+  <footer class="app-footer no-print">
+    <p class="small">General information for research and discussion. Not medical advice, and not a diagnosis.</p>
+    <details class="disclosure">
+      <summary class="disclosure-btn">Need urgent help?</summary>
+      <p class="small crisis" id="crisis-text"></p>
+    </details>
+  </footer>
+
+  <script src="js/build-id.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/art-assets.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/profile-model.js"></script>
+  <script src="js/profile-store.js"></script>
+  <script src="js/storage-adapter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

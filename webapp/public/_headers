@@ -1,0 +1,22 @@
+/site.webmanifest
+  Content-Type: application/manifest+json
+/__grok/manifest.webmanifest
+  Content-Type: application/manifest+json
+/console/audio/overview_console_intro.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_book_open.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_engine_hud.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_mode_shift.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_os_boot.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_plug_restore.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_pull_apart.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_region_select.mp3
+  Content-Type: audio/mpeg
+/console/audio/sfx_unplug_arc.mp3
+  Content-Type: audio/mpeg

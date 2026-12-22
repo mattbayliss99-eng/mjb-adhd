@@ -173,6 +173,10 @@ function renderMarkup(node: Markup, key: string, actions: Actions, claimLinks?: 
     const src = safeUrl(attrs.src);
     if (src) props.src = src;
     if (attrs.poster) props.poster = safeUrl(attrs.poster);
+    if (tag === "video" && src?.startsWith("/accountability/")) {
+      props.preload = "metadata";
+      props.playsInline = true;
+    }
   } else if (tag === "input" || tag === "textarea" || tag === "select" || tag === "option") {
     if (attrs.name) props.name = attrs.name;
     if (attrs.type) props.type = attrs.type;

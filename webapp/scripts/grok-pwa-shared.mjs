@@ -168,16 +168,11 @@ export function renderWebManifest(hostHeader) {
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#000000",
-      theme_color: "#000000",
+      background_color: "#0E0D0B",
+      theme_color: "#0E0D0B",
       icons: [
-        {
-          src: "/__grok/icon-180.png",
-          sizes: "180x180",
-          type: "image/png",
-        },
-        { src: "/assets/icon-192.jpg", sizes: "192x192", type: "image/jpeg" },
-        { src: "/assets/icon-512.jpg", sizes: "512x512", type: "image/jpeg" },
+        { src: "/favicon-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/favicon-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },
       ],
     },
     null,
@@ -189,8 +184,12 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
   return [
     // Standalone display comes from the manifest ("display": "standalone");
     // the legacy *-web-app-capable metas it replaces are deliberately absent.
-    ["manifest", '<link rel="manifest" href="/__grok/manifest.webmanifest">'],
-    ["apple-touch-icon", '<link rel="apple-touch-icon" href="/__grok/icon-180.png">'],
+    ["icon-0", '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>'],
+    ["icon-1", '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>'],
+    ["icon-2", '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>'],
+    ["icon-3", '<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"/>'],
+    ["apple-touch-icon", '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>'],
+    ["manifest", '<link rel="manifest" href="/site.webmanifest"/>'],
     [
       "apple-mobile-web-app-title",
       `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`,
@@ -199,7 +198,7 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
       "apple-mobile-web-app-status-bar-style",
       '<meta name="apple-mobile-web-app-status-bar-style" content="black">',
     ],
-    ["theme-color", '<meta name="theme-color" content="#000000">'],
+    ["theme-color", '<meta name="theme-color" content="#0E0D0B">'],
   ];
 }
 
@@ -212,7 +211,7 @@ export function readGrokProjectId() {
 
 export function readGrokExtensionsEnabled() {
   const fromProcess = typeof process !== "undefined" ? process.env?.VITE_GROK_EXTENSIONS : "";
-  return String(fromProcess ?? "").trim() !== "0";
+  return String(fromProcess ?? "").trim() === "1";
 }
 
 export function readXCreator() {
@@ -438,6 +437,23 @@ export function normalizeHeadContext(ctx = {}) {
   };
 }
 
+// The existing routeMeta test exercises these two page-specific share fields.
+// Keep platform defaults for routes which have not opted in.
+export function routeShareMeta(html, name) {
+  if (name !== "og:title" && name !== "og:description") return "";
+  const head = String(html).split(/<\/head\s*>|<body\b/i,1)[0]
+    .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,"");
+  for (const tag of head.match(/<meta\b[^>]*>/gi) ?? []) {
+    const fields = new Map();
+    for (const [,key,,value] of tag.matchAll(/\s(property|name|content)\s*=\s*(["'])(.*?)\2/gis)) {
+      fields.set(key.toLowerCase(),value);
+    }
+    if ((fields.get("property") || fields.get("name")) === name)
+      return unescapeHtml(fields.get("content") || "").trim();
+  }
+  return "";
+}
+
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -448,20 +464,29 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
+  const shareSite = site.routeMeta === true ? {
+    ...site,
+    title: routeShareMeta(html, "og:title") || site.title,
+    description: routeShareMeta(html, "og:description") || site.description,
+  } : site;
   let next = stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
+  // A head can arrive as a fragment. Inspect only complete tags before its closing boundary.
+  const head = next.split(/<\/head\s*>|<body\b/i, 1)[0];
+  const rels = new Set(Array.from(head.matchAll(/<link\b[^>]*?\srel\s*=\s*["']([^"']+)["'][^>]*>/gi),
+    m => m[1].toLowerCase()).flatMap(v => v.split(/\s+/)));
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
-      if (key === "manifest") return !next.includes('href="/__grok/manifest.webmanifest"');
-      if (key === "apple-touch-icon") return !next.includes('href="/__grok/icon-180.png"');
-      return !next.includes(`name="${key}"`);
+      if (key.startsWith("icon-")) return !rels.has("icon");
+      if (key === "manifest" || key === "apple-touch-icon") return !rels.has(key);
+      return !new RegExp(`<meta\\b[^>]*?\\sname\\s*=\\s*["']${key}["']`, "i").test(head);
     })
     .map(([, tag]) => tag);
 
   next = insertAfterHeadOpen(
     next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    grokOgHeadTags({ host, appName, site: shareSite, documentTitle, cwd }).join(""),
   );
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {

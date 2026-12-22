@@ -1,4 +1,11 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261221"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261221"><meta property="og:image" content="https://mjb-adhd.org.uk/assets/og-share.jpg?v=20261221"><meta property="og:site_name" content="MJB ADHD"><meta name="theme-color" content="#11110f"><link rel="stylesheet" href="/research/nav.css"><meta name="referrer" content="no-referrer"><title>MJB Signal trace</title><style>/* Keep the reading surface fluid at high zoom. */
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:image" content="https://mjb-adhd.org.uk/assets/og-share.jpg?v=20261221"><meta property="og:site_name" content="MJB ADHD"><link rel="stylesheet" href="/research/nav.css"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#0E0D0B"/>
+<title>MJB Signal trace</title><style>/* Keep the reading surface fluid at high zoom. */
 :root{--surface:#171715;--bg:#11110f;--card:#1b1b19;--border:#403f38;--muted:#c7c6b9;--gold-title:#f0d78d;--gold-trim:#e6bd5b;--teal:#8dddd0;--cream:#f5f1e8;--radius:14px;color-scheme:dark}
 
 *{box-sizing:border-box}body{margin:auto;max-width:1100px;background:var(--bg);color:var(--cream);font:17px/1.52 system-ui;padding:1rem}
@@ -955,6 +962,7 @@ function traceView(main,x){
  const crumb=el('div',{class:'chips'},...x.related.map(n=>trLink(n)));
  const more=el('aside',{class:'tr-more'},el('span',{class:'tile-accent'},'Trace a connection'),crumb);
  if(!traceSolo)more.append(el('div',{class:'chips'},linkTo('/mechanisms/'+x.slug,x.briefing+' · '+MECHANISMS_BY_SLUG.get(x.slug).shortTitle+' →',''),linkTo('/brain/striatum','Striatum in the atlas','')));
+ if(['trigger','brake','gating','cues','species','fusion'].includes(x.id))more.append(el('div',{class:'chips'},el('a',{href:'/research/functions/#timing'},'Compare two close inputs →'),el('a',{href:'/console/#striatum'},'Striatum in 3D →')));
  const article=el('article',{class:'card card-gold tr-reading'},el('small',{},x.title),el('h2',{},x.step),el('b',{},x.component),trClaim(x.claims[0]),el('details',{open:true},el('summary',{},'How it works'),el('p',{},x.mechanism)),...x.claims.slice(1).map(trClaim),
  el('details',{},el('summary',{},'How could we tell?'),grey('Proposed comparison'),el('p',{},x.discriminator)),more,legend);
  const examples=['trigger','brake','gating','species','cues'].includes(x.id)?[traceTiming(),tracePower(),traceDecay()]:['chain','shuttle','atp','voltage','load'].includes(x.id)?[tracePower(),traceDecay(),traceTiming()]:[traceDecay(),tracePower(),traceTiming()];

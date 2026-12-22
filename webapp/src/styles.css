@@ -1302,3 +1302,9 @@ html[data-scale="2"] .decks-chip {
 @media (max-width:1019px) { .mobile-mjb {display:flex} }
 .research-entry { display:block; margin:1rem; padding:1rem; border:1px solid var(--color-line); border-inline-start:3px solid var(--color-gold); border-radius:12px; text-decoration:none; color:var(--color-ink); }
 .research-entry:hover, .research-entry:focus-visible { border-color:var(--color-gold) }
+
+
+/* Keep phone links identifiable without colour and preserve anchor context. */
+:root body p a[href], :root body a[href^="tel:"] { text-decoration-line: underline; text-underline-offset: .17em; }
+#july-2026, #written-record, #why-clips { scroll-margin-top: 6rem; }
+.imported-body video[src^="/accountability/"] { display: block; width: min(100%, 26.25rem); aspect-ratio: 9/16; border-radius: .75rem; background: #000; }

@@ -10,6 +10,14 @@ const manifest = JSON.parse(renderWebManifest('mjb-adhd.org.uk'));
 assert.equal(manifest.name, 'MJB ADHD');
 for (const icon of manifest.icons) assert.ok(exists('public'+icon.src), icon.src);
 for (const path of ['media/mjb-emblem.jpg','assets/og-share.jpg','favicon.svg','assets/apple-touch-icon.png','research/nav.css','og.jpg']) assert.ok(exists('public/'+path), path);
+assert.deepEqual(manifest,JSON.parse(read('public/site.webmanifest','utf8')));
+for(const dir of ['research','research/functions','brain','trace','visual-memory','visual-guide','medihacker','console','accountability/audit','reader-shell']){
+  const head = html(dir).split(/<\/head>|<body|<style/)[0];
+  assert.equal(head.split('rel="manifest"').length-1,1,dir);
+  assert.equal(head.split('rel="apple-touch-icon"').length-1,1,dir);
+  assert.equal(head.split('rel="icon"').length-1,4,dir);
+  assert.ok(head.includes('href="/site.webmanifest"') && head.includes('href="/apple-touch-icon.png"'),dir);
+}
 const routes = ['research','brain','trace','visual-memory','visual-guide'];
 for (const route of routes) {
   const page = html(route);
@@ -33,4 +41,13 @@ for (const file of ['catalog','bodies/RT-science-genetics-gen-10','articles','se
   JSON.parse(source);
   assert.ok(source.includes('95% CI 73–86%') && !source.includes('81% figure is a pooled estimate'));
 }
+
+
+assert.ok(!exists('public/reader-shell/mjb-grok-reader-shell.zip'),'Prototype archive is public');
+const clips=read('content/imported/bodies/RT-accountability.json','utf8');
+for(const id of ['why-clips','july-2026','written-record']) assert.ok(clips.includes('"id": "'+id+'"'),id);
+assert.ok(!clips.includes('Cardiology clearance dated 19 June'));
+assert.equal(JSON.parse(clips).body.c.filter(node=>node.t==='video').length,3);
+
+assert.ok(!exists('public/medihacker/data/open-in-medihacker.json'),'Held social index is public');
 console.log('MJB public assets, links and data checks passed.');

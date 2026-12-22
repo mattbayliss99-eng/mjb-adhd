@@ -7,3 +7,4 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_AUTH_ENABLED = "false"
+  VITE_GROK_EXTENSIONS = "0"

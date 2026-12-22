@@ -307,7 +307,7 @@ function applyPrefs(prefs: Pick<Prefs, "theme" | "scale" | "spacing" | "motion" 
             ? "#071018"
             : prefs.theme === "plain"
               ? "#111111"
-              : "#050505";
+              : "#0E0D0B";
   const theme = document.querySelector('meta[name="theme-color"]');
   if (theme) theme.setAttribute("content", themeColor);
 }

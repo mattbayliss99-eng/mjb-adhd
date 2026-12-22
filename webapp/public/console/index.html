@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#0E0D0B"/>
+<title>Brain console, MJB ADHD (R2.5 · MAP + CLEAN WORKSPACE)</title>
+<meta name="description" content="Explore 19 regions on a 3D brain model made from anatomical templates and five simplified shapes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="stylesheet" href="styles.css">
+<style>
+.all-guides,.spoken-text summary{color:var(--teal);padding:12px 0;display:block;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.spoken-text summary{display:list-item}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to brain console</a>
+
+<!-- R2.1 UNIFIED TWO-STAGE INTRO: Neuro-OS Kernel Boot -> Game-Engine HUD Optical Lock-On -->
+<div id="boot-intro" class="intro-overlay hidden" data-stage="0" role="presentation" aria-hidden="true">
+  <div class="bi-os-backdrop"></div>
+  <div class="os-grid"></div>
+  <div class="os-panel">
+    <div class="os-head">
+      <span class="os-dot"></span>
+      <span class="os-title">MJB-NEURO/OS · KERNEL v3.2</span>
+      <span class="os-badge">LOCAL · ZERO CDN</span>
+    </div>
+    <div class="os-log">
+      <div class="os-line l1"><span class="os-ok">[ OK ]</span> MOUNTING 19 CORTICAL &amp; DEEP-NUCLEI MESHES (BSD-3 / MIT)</div>
+      <div class="os-line l2"><span class="os-ok">[ OK ]</span> CALIBRATING RADEON/FSR SHARPENING &amp; EXTERIOR CALLOUTS</div>
+      <div class="os-line l3"><span class="os-ok">[ OK ]</span> LINKING 22-STRUCTURE ATLAS &amp; PUBLISHED SOURCE INDEX</div>
+      <div class="os-line l4"><span class="os-ok">[ OK ]</span> ELEVENLABS AUDIO ENGINE &amp; AURORA FFT TELEMETRY ONLINE</div>
+    </div>
+    <div class="os-progress-wrap">
+      <div class="os-progress-bar"><i></i></div>
+      <div class="os-progress-meta"><span>NEURAL RUNTIME READY</span><span>100%</span></div>
+    </div>
+    <div class="os-aurora-line"></div>
+  </div>
+  <div class="hud-layer">
+    <div class="hud-vignette"></div>
+    <div class="hud-bracket tl"><span>HIGH DETAIL</span><small>OPTICAL ENGINE</small></div>
+    <div class="hud-bracket tr"><span>RIS SHARPEN 65%</span><small>BLOOM + SEAMS</small></div>
+    <div class="hud-bracket bl"><span>19 BRAIN REGIONS</span><small>TEMPLATES + 5 SIMPLIFIED</small></div>
+    <div class="hud-bracket br"><span>FOCUS LOCK: OPTIMAL</span><small>AURORA FFT READY</small></div>
+    <div class="hud-reticle">
+      <div class="hud-ring outer"></div>
+      <div class="hud-ring inner"></div>
+      <div class="hud-cross h"></div>
+      <div class="hud-cross v"></div>
+      <div class="hud-center">
+        <span class="hud-kicker">MJB NEURO ENGINE</span>
+        <strong>OPTICAL LOCK-ON</strong>
+      </div>
+    </div>
+  </div>
+  <span class="book-skip">Tap or press Esc to skip</span>
+</div>
+
+<div id="app">
+  <header id="top">
+    <button id="browse" aria-expanded="false" aria-controls="rail">Topics</button>
+    <a class="brand" href="/" target="_blank" rel="noopener">
+      <span class="brand-mark">MJB</span>
+      <span class="brand-name">MJB ADHD</span>
+    </a>
+    <span class="r1-pill">R2.5 · MAP + CLEAN WORKSPACE</span>
+    <div id="crumb" aria-live="polite">Brain and genetics / <strong>Brain console</strong></div>
+    <div class="seg" role="group" aria-label="View">
+      <button data-view="brain" aria-pressed="true">Brain</button>
+      <button data-view="map" aria-pressed="false">Map</button>
+      <button data-view="list" aria-pressed="false">List</button>
+    </div>
+    <div class="top-tools">
+      <button id="reset-view" type="button" title="Reset brain view and filters">↺ Reset</button>
+      <button id="zen-toggle" type="button" aria-pressed="false" title="Clean Stage / Zen Mode — collapse all panels (shortcut: Z)">⛶ Clean Stage</button>
+      <button id="replay-intro" title="Replay the Neuro-OS → HUD intro with sound">↻ Intro</button>
+      <button id="audio-toggle" aria-pressed="false" title="Turn ElevenLabs sound effects and audio overview on or off">Audio: Off</button>
+      <button id="quality" data-tier="ultra" title="Cycle 3D rendering quality (Ultra / Balanced / Lite)">HDR: Ultra</button>
+      <button id="motion">Motion on</button>
+    </div>
+  </header>
+
+  <aside id="rail" aria-label="Browse the site">
+    <h2>New here? Take this route</h2>
+    <ol id="route"></ol>
+    <h2>Parts you have inspected</h2>
+    <div id="seen"><span></span><div><i></i></div></div>
+    <a class="all-guides" href="/research/">← All research guides</a><h2>Every topic</h2>
+    <div id="tree"></div>
+    <div class="atlas-note">
+      <strong>Complementary views:</strong> This console explores 19 interactive regions. Visit the <a href="/brain/" target="_blank" rel="noopener">22-structure Brain Atlas</a> for the full anatomical reference.
+    </div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="gl" tabindex="0" aria-label="3D brain console. Drag to turn it, scroll or pinch to zoom, tap a region to open it. Use Left and Right arrow keys to step through regions. Use List view to explore by name."></canvas>
+    <div id="scan"></div>
+    <svg id="label-lines" aria-hidden="true"></svg>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="lock-flash" aria-hidden="true"><i></i><b></b><em></em></div>
+
+    <button id="toggle-rail" class="edge-toggle edge-left" type="button" aria-expanded="true" title="Collapse or expand Topics rail">‹ Nav</button>
+    <button id="toggle-panel" class="edge-toggle edge-right" type="button" aria-expanded="true" title="Collapse or expand Spec sheet">Info ›</button>
+
+    <!-- R2.5 Left-Hand Floating Visuals Edge Handle & Drawer (accessible in normal AND Clean Stage modes) -->
+    <button id="vis-drawer-tab" type="button" aria-expanded="false" aria-controls="vis-drawer" title="Visual clarity &amp; label controls (accessible in normal and Clean Stage)">⚙ Visuals ▸</button>
+    <aside id="vis-drawer" hidden role="region" aria-label="Visual clarity and label controls">
+      <div class="vd-head">
+        <span>⚙ Visuals</span>
+        <button id="vis-drawer-close" type="button" aria-label="Close Visuals" title="Close Visuals">×</button>
+      </div>
+      <div class="vd-body">
+        <label class="vis-ctrl">
+          <span class="vis-lbl">Pull apart <output id="val-ex">0%</output></span>
+          <input id="ex" type="range" min="0" max="100" value="0" aria-label="Pull brain parts apart">
+        </label>
+        <label class="vis-ctrl">
+          <span class="vis-lbl">Label spread <output id="val-spread">65%</output></span>
+          <input id="vis-spread" type="range" min="0" max="100" value="65" aria-label="Spread exterior callout labels">
+        </label>
+        <label class="vis-ctrl">
+          <span class="vis-lbl">RIS sharpen <output id="val-sharpen">65%</output></span>
+          <input id="vis-sharpen" type="range" min="0" max="100" value="65" aria-label="Radeon / FSR image sharpening strength">
+        </label>
+        <label class="vis-ctrl">
+          <span class="vis-lbl">Clarity <output id="val-clarity">72%</output></span>
+          <input id="vis-clarity" type="range" min="0" max="100" value="72" aria-label="Region opacity, saturation and boundary clarity">
+        </label>
+      </div>
+      <div class="vd-actions">
+        <button id="vis-reset-view" type="button" title="Reset brain view and filters">Reset view</button>
+        <button id="vis-reset" type="button" title="Reset visual sliders to defaults">Reset visuals</button>
+      </div>
+    </aside>
+
+    <!-- Map view subtle re-centre hint when an outer branch is selected -->
+    <div id="map-hint" hidden aria-live="polite">Click <strong>MJB ADHD</strong> in the centre to re-centre overview</div>
+
+    <div id="modes">
+      <div role="group" aria-label="Views" id="mode"></div>
+      <div role="group" aria-label="View options" id="sub"></div>
+    </div>
+
+    <button id="zen-exit" type="button" hidden>✕ Exit Clean Stage (Z)</button>
+    <button id="bottom-restore" type="button" hidden>Controls ▴</button>
+
+    <div id="stage-bottom">
+      <!-- Spoken ElevenLabs Audio Overview Bar (minimised by default) -->
+      <div id="audio-bar" role="region" aria-label="Spoken audio overview">
+        <button id="ov-play" type="button" aria-pressed="false"><span class="ov-ico">▶</span> <span class="ov-lbl">46s Audio Overview</span></button>
+        <input id="ov-seek" type="range" min="0" max="1000" value="0" aria-label="Seek audio overview">
+        <button id="ov-speed" type="button" aria-label="Playback speed 1.0 times, tap to change">1.0×</button>
+        <span id="ov-time">0:00 / 0:45</span>
+        <button id="ov-transcript-btn" type="button" aria-expanded="false" aria-controls="ov-transcript">Transcript</button>
+        <span class="ov-badge">ElevenLabs · UK</span>
+        <button id="ov-close" type="button" aria-label="Minimise audio overview" title="Minimise audio overview">▾</button>
+      </div>
+
+      <div id="ov-transcript" hidden role="region" aria-label="Audio overview transcript"></div>
+
+      <!-- R2.5 Compact Dismissible Stage Helper Tip -->
+      <div id="helper-wrap" role="status">
+        <div id="key"></div>
+        <button id="helper-close" type="button" aria-label="Hide stage help" title="Hide helper tip">×</button>
+      </div>
+
+      <div id="foot">
+        <button id="helper-restore" type="button" hidden aria-label="Show stage help" title="Show stage help">?</button>
+        <button id="ov-mini" type="button" aria-expanded="false" aria-controls="audio-bar">▶ Audio Overview</button>
+        <button id="back" disabled>Last part</button>
+        <button id="toggle-bottom" type="button" aria-expanded="true" aria-controls="stage-bottom">Controls ▾</button>
+      </div>
+    </div>
+
+    <!-- R2.5 Condensed Bottom Aurora EQ Dock (accessible in normal AND Clean Stage modes; dismissible via red × or double-tap; restore via + circle) -->
+    <div id="eq-dock">
+      <div id="eq-wrap" title="Double-click or tap × to hide Audio EQ">
+        <canvas id="eq-canvas"></canvas>
+        <div id="eq-meta">
+          <span class="eq-tag" id="eq-status">AMBIENT VISUAL · NOT A READING</span>
+          <span class="eq-right" id="eq-readout">Striatum · Components</span>
+        </div>
+        <button id="eq-close" type="button" aria-label="Hide Audio EQ" title="Hide Audio EQ (or double-click strip)">×</button>
+      </div>
+      <button id="eq-restore" type="button" hidden aria-label="Show Audio EQ" title="Show Audio EQ">+</button>
+    </div>
+
+    <div id="list" hidden></div>
+    <div id="boot">
+      <h1>Brain console</h1>
+      <div id="bar"><i></i></div>
+      <p id="tip">One estimate puts about 69 of the human brain’s 86 billion neurons in the cerebellum.</p>
+    </div>
+  </main>
+
+  <section id="panel" aria-label="Spec sheet">
+    <div id="sheet" tabindex="-1"></div>
+    <div id="walk">
+      <button id="prev">Previous</button>
+      <span></span>
+      <button id="next">Next part</button>
+    </div>
+  </section>
+</div>
+
+<!-- Mobile Phone Bar (<=768px) -->
+<nav id="phone-bar" aria-label="Mobile navigation">
+  <a href="/" target="_blank" rel="noopener"><span class="pb-ico" aria-hidden="true">⌂</span>Home</a>
+  <button id="pb-topics" aria-pressed="false" aria-controls="rail"><span class="pb-ico" aria-hidden="true">☰</span>Topics</button>
+  <button id="pb-brain" aria-pressed="true"><span class="pb-ico" aria-hidden="true">◎</span>Brain</button>
+  <button id="pb-saved" aria-pressed="false" aria-controls="pop-saved"><span class="pb-ico" aria-hidden="true">★</span>Saved</button>
+  <button id="pb-tools" aria-pressed="false" aria-controls="pop-tools"><span class="pb-ico" aria-hidden="true">⚙</span>Tools</button>
+</nav>
+
+<div id="pop-saved" class="sheet-pop" role="dialog" aria-label="Saved and inspected parts">
+  <h3><span>Saved &amp; inspected parts</span><button type="button" data-close-pop>Close</button></h3>
+  <div id="saved-body"></div>
+</div>
+
+<div id="pop-tools" class="sheet-pop" role="dialog" aria-label="Console tools">
+  <h3><span>Console tools</span><button type="button" data-close-pop>Close</button></h3>
+  <div class="pop-grid">
+    <button type="button" id="pt-audio">Audio: On</button>
+    <button type="button" id="pt-overview">▶ 46s Overview</button>
+    <button type="button" id="pt-visuals">Visual sliders</button>
+    <button type="button" id="pt-zen">⛶ Clean Stage</button>
+    <button type="button" id="pt-intro">Replay intro</button>
+    <button type="button" id="pt-quality">HDR: Ultra</button>
+    <button type="button" id="pt-motion">Motion on</button>
+    <button type="button" id="pt-reset">Reset brain</button>
+    <button type="button" data-view-pop="map">Site map</button>
+    <button type="button" data-view-pop="list">Plain list</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="mesh.js"></script>
+<script src="audio.js"></script>
+<script src="ui.js"></script>
+<script src="waveform.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

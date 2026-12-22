@@ -1,0 +1,11 @@
+/* Plain A4 passport print. Light background, high contrast, no app chrome. */
+@page { size: A4 portrait; margin: 16mm; }
+body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+.no-print { display: none !important; }
+.print-only { display: block !important; }
+#print-passport { font-family: Georgia, "Times New Roman", serif; color: #000; }
+#print-passport h1 { font-size: 20pt; border-bottom: 2px solid #000; padding-bottom: 4pt; color: #000; }
+#print-passport h2 { font-size: 13pt; margin-top: 12pt; color: #000; }
+#print-passport .pp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 16pt; }
+#print-passport ul { margin: 2pt 0 0 16pt; padding: 0; }
+#print-passport .pp-foot { margin-top: 18pt; border-top: 1px solid #000; padding-top: 4pt; font-size: 9pt; }
