@@ -6,3 +6,6 @@ artifacts
 attachments
 screenshots
 review-screenshots
+
+# Compiled locally from src/guide-entry.tsx
+/public/mjb-ui/

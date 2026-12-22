@@ -1,79 +1,109 @@
-/**
- * Drop-in replacement for src/components/alarm-watch.tsx.
- * - Uses absolute timestamps (alarm-engine.ts) so backgrounded tabs catch up.
- * - Re-checks on visibilitychange / focus / pageshow (BFCache restore).
- * - Shows a system Notification when the tab is hidden and permission exists.
- * - Speaks the roast if the alarm has `speak` on.
- * Requires the Alarm type in session.tsx to gain:
- *   enabled, nextAt, snoozeUntil (already), mood, custom, snoozes, speak, roast, late
- */
 import { useEffect } from "react";
-import { pickRoast, type Mood } from "@/data/roasts";
+import { pickRoast } from "@/data/roasts";
 import { playTone } from "@/lib/audio";
-import { evaluate } from "@/lib/alarm-engine";
-import { useHydrated, usePrivate } from "@/lib/session";
+import { stepReminder } from "@/lib/alarm-engine";
+import { refreshPrivate, todayKey, useHydrated, usePrivate, type Alarm } from "@/lib/session";
 
-type RoastFields = { label: string; mood: Mood; custom: string[]; snoozes: number; speak: boolean; tone: Parameters<typeof playTone>[0] };
-
-function announce(alarm: RoastFields & { id: string }, roast: string) {
-  playTone(alarm.tone);
+function announce(alarm: Alarm, roast: string) {
+  if (alarm.silent) return;
   try {
+    playTone(alarm.tone);
     navigator.vibrate?.([200, 100, 200]);
   } catch {
-    /* some browsers throw if vibration is blocked */
+    // A blocked audio or vibration API must not suppress the visible alert.
   }
-  if (alarm.speak && "speechSynthesis" in window) {
-    const u = new SpeechSynthesisUtterance(roast);
-    u.lang = "en-GB";
-    window.setTimeout(() => window.speechSynthesis.speak(u), 700);
+  try {
+    if (alarm.speak && "speechSynthesis" in window) {
+      const speech = new SpeechSynthesisUtterance(roast);
+      speech.lang = "en-GB";
+      window.speechSynthesis.speak(speech);
+    }
+  } catch {
+    // Speech may be unavailable.
   }
   try {
     if (document.hidden && "Notification" in window && Notification.permission === "granted") {
       new Notification(alarm.label, { body: roast, tag: alarm.id, icon: "/media/mjb-emblem.jpg" });
     }
   } catch {
-    /* some embedded/iOS contexts throw; the in-page banner still shows */
+    // Only use existing notification permission where supported.
   }
 }
 
 export function AlarmWatch() {
   const hydrated = useHydrated();
-
   useEffect(() => {
     if (!hydrated) return;
-    const groupsPaused = () => new Set(usePrivate.getState().groups.filter((g) => g.paused).map((g) => g.id));
+    let active = true;
+    let pending = false;
 
-    const tick = () => {
+    function evaluateLatest() {
+      if (!active) return;
+      refreshPrivate();
       const state = usePrivate.getState();
-      const paused = groupsPaused();
-      const live = state.alarms.map((a) => ({ ...a, enabled: a.enabled && !paused.has(a.groupId) && a.status !== "due" }));
-      const { fired, next } = evaluate(live, Date.now());
-      if (!fired.length && next.every((a, i) => a.nextAt === state.alarms[i].nextAt)) return;
-      const firedIds = new Map(fired.map((f) => [f.id, f]));
-      const alarms = next.map((a, i) => {
-        const original = state.alarms[i];
-        const hit = firedIds.get(a.id);
-        if (!hit) return { ...original, nextAt: a.nextAt };
-        const roast = pickRoast({ mood: original.mood, snoozes: original.snoozes, custom: original.custom });
-        announce(original, roast);
-        return { ...original, nextAt: a.nextAt, snoozeUntil: null, status: "due" as const, roast, late: hit.late };
+      const alerts: [Alarm, string][] = [];
+      const now = Date.now();
+      const alarms = state.alarms.map((original) => {
+        if (state.groups.some((g) => g.id === original.groupId && g.paused)) return original;
+        const { alarm, fired } = stepReminder(original, now);
+        if (!fired) return alarm;
+        const roast = pickRoast(original);
+        alerts.push([original, roast]);
+        return { ...alarm, roast, late: fired.late, lastFiredDate: todayKey() };
       });
-      usePrivate.setState({ alarms });
-    };
+      if (alarms.some((alarm, i) => alarm !== state.alarms[i])) usePrivate.setState({ alarms });
+      for (const [alarm, roast] of alerts) announce(alarm, roast);
+    }
 
-    tick();
+    // Only contend for a lock when there is something to commit. The winner
+    // persists the next timestamp before sounding, so subsequent tabs see it.
+    function tick() {
+      if (!active || pending) return;
+      const { alarms, groups } = usePrivate.getState();
+      const now = Date.now();
+      const needsWork = alarms.some((a) => {
+        if (!a.enabled || groups.some((g) => g.id === a.groupId && g.paused)) return false;
+        if (a.status === "due") return a.retryAt != null && a.retryAt <= now && !!a.retryMinutes;
+        return (a.snoozeUntil ?? a.nextAt ?? 0) <= now;
+      });
+      if (!needsWork) return;
+      function foregroundOnly() {
+        if (!document.hidden && document.hasFocus()) evaluateLatest();
+      }
+      try {
+        if (!navigator.locks?.request) return foregroundOnly();
+        pending = true;
+        void navigator.locks
+          .request("mjb-reminder-clock", { ifAvailable: true }, (lock) => {
+            if (lock) evaluateLatest();
+          })
+          .catch(foregroundOnly)
+          .finally(() => {
+            pending = false;
+          });
+      } catch {
+        // Access to the lock manager can itself be blocked by browser policy.
+        pending = false;
+        foregroundOnly();
+      }
+    }
+
+    function wake() {
+      refreshPrivate();
+      tick();
+    }
+    wake();
     const id = window.setInterval(tick, 1000);
-    const wake = () => tick();
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("focus", wake);
     window.addEventListener("pageshow", wake);
     return () => {
+      active = false;
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", wake);
       window.removeEventListener("focus", wake);
       window.removeEventListener("pageshow", wake);
     };
   }, [hydrated]);
-
   return null;
 }

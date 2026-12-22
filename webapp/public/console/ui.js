@@ -6,13 +6,17 @@ const store = {
   set(k, v) { try { localStorage.setItem('mjb.console.' + k, JSON.stringify(v)); } catch {} }
 };
 
+function reduceSiteMotion() {
+  try { return JSON.parse(localStorage.getItem('mjb-preview-prefs'))?.state?.motion === 'reduce'; }
+  catch { return false; }
+}
 const TIERS = ['ultra', 'balanced', 'lite'];
 const TIER_LABEL = { ultra: 'HDR: Ultra', balanced: 'HDR: Balanced', lite: 'HDR: Lite' };
 const defaultTier = () => (window.innerWidth <= 768 ? 'balanced' : 'ultra');
 
 const S = {
   view: 'brain', part: 'striatum', mode: 'parts', fam: null, chem: 'all', iron: false, pull: 0, cat: 2,
-  still: matchMedia('(prefers-reduced-motion:reduce)').matches,
+  still: reduceSiteMotion() || matchMedia('(prefers-reduced-motion:reduce)').matches,
   tier: store.get('tier', null) || defaultTier(),
   off: new Set(),
   seen: new Set(store.get('seen', [])),
@@ -292,7 +296,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('[data-close-pop]')) { closePops(); return; }
-  if (!e.target.closest('#rail,#browse,#phone-bar,.sheet-pop')) {
+  if (e.target.closest('[data-mjb-dock]') || !e.target.closest('#rail,#browse,#phone-bar,.sheet-pop')) {
     drawer(false); closePops();
   }
 });
@@ -432,6 +436,11 @@ function motion() {
   change('still');
 }
 $('#motion').onclick = () => { S.still = !S.still; motion(); };
+document.addEventListener('mjb-motion', () => {
+  S.still = document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (S.still) skipBookIntro();
+  motion();
+});
 $('#pt-motion').onclick = () => { S.still = !S.still; motion(); };
 
 /* ---------- R2.1: Unified Two-Stage Intro (Neuro-OS Boot -> Game-Engine HUD Lock-On) + Audio Controls ---------- */

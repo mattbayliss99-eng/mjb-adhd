@@ -11,7 +11,7 @@ const COLOURS = ["gold", "cream", "sand", "ink", "paper"] as const;
 const EARLIEST_MS = 0;
 const LATEST_MS = Date.UTC(2200, 0, 1);
 
-export type BackupAlarm = {
+export type BackupAlarm = import("./alarm-engine").ReminderOptions & {
   id: string;
   label: string;
   groupId: string;
@@ -158,13 +158,18 @@ function cleanAlarm(value: unknown): BackupAlarm | "date" | null {
   const days = value.days;
   if (
     days !== undefined &&
-    (!Array.isArray(days) || days.some((day) => typeof day !== "number" || !Number.isInteger(day) || day < 0 || day > 6))
+    (!Array.isArray(days) || days.some((day) => typeof day !== "number" || !Number.isInteger(day) || day < 0 || day > 7))
   ) {
     return null;
   }
   const snoozeUntil = optionalTime(value.snoozeUntil);
   const nextAt = optionalTime(value.nextAt);
-  if (snoozeUntil === "bad" || nextAt === "bad") return "date";
+  const retryAt = optionalTime(value.retryAt);
+  if (snoozeUntil === "bad" || nextAt === "bad" || retryAt === "bad") return "date";
+  if (value.once !== undefined && typeof value.once !== "boolean") return null;
+  if (value.silent !== undefined && typeof value.silent !== "boolean") return null;
+  if (value.retryMinutes !== undefined &&
+      (typeof value.retryMinutes !== "number" || ![1, 5, 10, 15, 30].includes(value.retryMinutes))) return null;
   return {
     id: value.id,
     label: value.label.trim(),
@@ -179,7 +184,12 @@ function cleanAlarm(value: unknown): BackupAlarm | "date" | null {
     lastActionDate: typeof value.lastActionDate === "string" ? value.lastActionDate : null,
     enabled: value.enabled,
     nextAt,
-    days: days as number[] | undefined,
+    // Older backups may encode Sunday as 0. The scheduler uses ISO 1–7.
+    days: (days as number[] | undefined)?.map((day) => day || 7),
+    once: value.once,
+    silent: value.silent,
+    retryMinutes: value.retryMinutes as BackupAlarm["retryMinutes"],
+    retryAt,
     mood: value.mood,
     custom: value.custom as string[],
     snoozes: value.snoozes,
