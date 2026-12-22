@@ -1,5 +1,5 @@
 import {
-  Cat,
+  PawPrint,
   ChevronDown,
   ChevronUp,
   Menu,
@@ -130,7 +130,7 @@ export function SiteFrame({
   const setRail = usePrefs((state) => state.setRail);
   const [panel, setPanel] = useState<Panel>(null);
   const [field, setField] = useState(false);
-  const [catError, setCatError] = useState(false);
+  const [petError, setPetError] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const end = useRef<HTMLButtonElement>(null);
@@ -297,15 +297,15 @@ export function SiteFrame({
       {NAV_GROUPS.menu.map((item) => navigation(item))}
       <button
         className="nav-link"
-        aria-label="MJB cat"
+        aria-label="MJB pets"
         onClick={() => {
           setPanel(null);
-          setCatError(false);
-          requestAnimationFrame(() => void companion(true).catch(() => setCatError(true)));
+          setPetError(false);
+          requestAnimationFrame(() => void companion(true).catch(() => setPetError(true)));
         }}
       >
-        <Cat aria-hidden size={22} />
-        <span>MJB cat</span>
+        <PawPrint aria-hidden size={22} />
+        <span>MJB pets</span>
       </button>
       <div className="menu-break" />
       {NAV_GROUPS.resources.map((item) => navigation(item))}
@@ -436,7 +436,7 @@ export function SiteFrame({
           </header>
         )}
         <DueBanner />
-        {catError && <p role="status">The cat couldn’t load. Try again when online.</p>}
+        {petError && <p role="status">Your pet couldn’t load. Try again when online.</p>}
         {children}
       </div>
       {side}

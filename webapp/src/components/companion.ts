@@ -18,12 +18,12 @@ export async function companion(show = false) {
   if (!window.mjbCat) {
     scriptReady ??= new Promise<void>((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "/companion/cat.js";
+      script.src = "/companion/cat.js?v=2";
       script.onload = () => resolve();
       script.onerror = () => {
         scriptReady = undefined;
         script.remove();
-        reject(new Error("The cat could not load. Try again when online."));
+        reject(new Error("Your pet could not load. Try again when online."));
       };
       document.head.append(script);
     });
