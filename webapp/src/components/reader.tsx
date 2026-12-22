@@ -233,9 +233,10 @@ export function HomeFeed({ tab = "latest" }: { tab?: HomeTab }) {
         <div className="px-4 py-4">
           <h1 className="mb-2 px-4 font-serif text-3xl text-ink">Help</h1>
           <p>Find guides to accessing care, preparing questions and keeping useful records.</p>
-          <Link to="/help" className="btn">
-            Help with care
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/help" className="btn">Help with care</Link>
+            <Link to="/help" hash="independent-support" className="btn">Independent organisations</Link>
+          </div>
           <a className="research-entry" href="/accountability/audit/#p8"><strong>Who owns the next care decision? →</strong><br />NHS complaints, referrals and handovers</a>
         </div>
       ) : null}

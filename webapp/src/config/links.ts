@@ -4,7 +4,7 @@
  * Do not invent an address, and do not point these at private folders.
  */
 export type LinkStatus = "recorded" | "pending";
-export type LinkPlace = "main" | "about" | "evidence" | "later";
+export type LinkPlace = "main" | "about" | "evidence" | "later" | "support";
 
 export type SiteLink = {
   id: string;
@@ -17,6 +17,51 @@ export type SiteLink = {
 };
 
 export const LINKS: readonly SiteLink[] = [
+  {
+    id: "adhd-uk",
+    label: "ADHD UK",
+    handle: "Online support groups",
+    href: "https://adhduk.co.uk/support/",
+    status: "recorded",
+    place: "support",
+    note: "Meet others with ADHD in a video group or join a question and answer session with a guest speaker.",
+  },
+  {
+    id: "addiss",
+    label: "ADDISS",
+    handle: "ADHD information for families",
+    href: "https://www.addiss.co.uk/",
+    status: "recorded",
+    place: "support",
+    note: "Find resources for parents and professionals, or contact the team by phone or email with a question about ADHD.",
+  },
+  {
+    id: "parkinsons-uk",
+    label: "Parkinson’s UK",
+    handle: "Local and online groups",
+    href: "https://www.parkinsons.org.uk/community/groups",
+    status: "recorded",
+    place: "support",
+    note: "Find a group near you or online for people living with Parkinson’s, their families and carers.",
+  },
+  {
+    id: "autistic-doctors-international",
+    label: "Autistic Doctors International",
+    handle: "Peer support and healthcare research",
+    href: "https://autisticdoctorsinternational.com/about-us",
+    status: "recorded",
+    place: "support",
+    note: "Read about barriers to healthcare for autistic adults and the peer support available to autistic doctors and medical students.",
+  },
+  {
+    id: "wales-autism-research-centre",
+    label: "Wales Autism Research Centre",
+    handle: "Take part in autism research",
+    href: "https://www.cardiff.ac.uk/wales-autism-research-centre",
+    status: "recorded",
+    place: "support",
+    note: "Explore Cardiff University’s free resources or find out how autistic people and their families can get involved in research.",
+  },
   {
     id: "website",
     label: "Website",
