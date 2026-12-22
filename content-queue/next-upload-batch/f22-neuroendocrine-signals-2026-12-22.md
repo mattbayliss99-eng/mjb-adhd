@@ -52,12 +52,32 @@ These experiments used different stimuli, preparations and timescales. In this e
 2. **Separate fast and slow release.** In mice lacking the calcium sensor synaptotagmin-1 in dopamine neurons, fast synchronised release disappeared in striatal slices. Slower release during repeated stimulation persisted. Substantial extracellular dopamine remained measurable in living animals. [Mouse experiment](https://elifesciences.org/articles/58359)
 3. **Measure whether the signal works.** In two children with rare POMC variants, a laboratory assay detected high ACTH despite low cortisol. The altered ACTH failed to activate its receptor in cell tests. This rare human example separates the amount recognised by an assay from biological activity. It offers no estimate of how often such a mechanism occurs in ADHD. [Clinical cases and functional testing](https://doi.org/10.1210/jc.2012-3199)
 
+### Can a signal change the next response without delivering its cargo?
+
+**Yes, in mouse brain slices.** In a [2025 study, figure 1](https://doi.org/10.1038/s41593-025-01906-5), researchers weakly stimulated cells that release acetylcholine. They detected no immediate dopamine signal. They then applied an electrical pulse that normally evoked dopamine release. The dopamine peak fell as low as 20% of the peak that pulse produced alone in the dorsolateral striatum, and 60% in the nucleus accumbens. These are the lowest relative responses reported in those conditions.
+
+The acetylcholine signal briefly made dopamine axons harder to activate again. This effect lasted up to about 100 milliseconds. Depleting dopamine stores could not explain the result. A measurement of dopamine alone would have missed the first change.
+
+**Can the effect go the other way?** In a [separate mouse study, figure 1](https://doi.org/10.1038/s41467-019-12264-9), researchers blocked nicotinic acetylcholine receptors and gave two electrical pulses. The table compares the estimated contribution of the second pulse with the first.
+
+| Gap between pulses | Dorsolateral striatum | Nucleus accumbens core |
+|---|---|---|
+| 10 milliseconds | Larger | Larger |
+| 25 milliseconds | Smaller | Larger |
+| 100 milliseconds | Smaller | Smaller |
+
+These results describe this preparation. The two studies used different inputs and receptor conditions. The interval alone cannot predict the next response.
+
+**What does the timing tell us?** The firing pattern describes when impulses arrive. Synchrony describes how closely release follows each impulse. Facilitation describes a boost to subsequent release. A [study of synaptotagmin-7](https://doi.org/10.1523/ENEURO.0501-23.2024) found that this protein helped maintain dopamine release during bursts. The boost could partially offset other processes that reduced the second response. A smaller second peak can therefore hide an active boost.
+
 ### What have researchers actually found in ADHD?
 
 **Human evidence is mixed.** A [2025 systematic review](https://pubmed.ncbi.nlm.nih.gov/40974807/) included 34 studies and 4,635 children overall. The pooled ADHD groups had lower cortisol on waking and 30 minutes later. The review found no significant group difference in ACTH or the rise in cortisol after waking. Two groups can start at different levels and still rise by a similar amount.
 
 A [2026 cross-sectional study](https://doi.org/10.3389/fpsyt.2026.1774449) of 80 medication-naïve children and adolescents with ADHD and 81 controls found higher ACTH and cortisol. In adults, [one study](https://pubmed.ncbi.nlm.nih.gov/22105622/) reported a later cortisol rhythm, while [another](https://pmc.ncbi.nlm.nih.gov/articles/PMC4576517/) found no significant overall difference from controls in cortisol responses to a social stress task. A clock-time sample, an awakening response and a response to a stressor ask different questions.
 
-**Open question.** Does a subgroup show a reproducible difference in response timing or recovery across more than one signalling system? A useful study would compare responses over time, record sleep and medication exposure, and measure the input and output of each pathway independently. A difference between groups that disappears when samples are aligned to waking would favour a timing explanation. A consistent difference after that adjustment would justify further investigation. Neither result would establish synaptic dopamine release from a blood cortisol measurement.
+**Does a higher level mean the body is preparing for demand?** A [human sleep experiment](https://doi.org/10.1038/16166) found that expecting an early wake-up increased ACTH in the preceding hour. The ADHD study sampled each participant once between 08:30 and 09:30. It could establish neither an anticipatory rise nor a performance benefit. [ACTH and cortisol responses to stress](https://pmc.ncbi.nlm.nih.gov/articles/PMC2729803/) unfold over minutes, far too slowly to replace a missed millisecond dopamine burst.
+
+**A testable prediction.** Compare the same people on days with and without advance warning of an equally demanding task. Match sleep and time since waking, measure hormones repeatedly and count attention lapses. An earlier rise would support anticipation. Fewer lapses associated with that rise would support a possible protective role. A difference that disappears after aligning samples to waking would favour a timing explanation. Whether a subgroup shows consistent changes in both hormonal and neural recovery remains open. Establishing that would require independent measurements of both systems.
 
 **Explore the connected steps** — [Vesicle filling](/science/process-atlas/f04/) · [Release](/science/process-atlas/f05/) · [Clearance](/science/process-atlas/f06/) · [Receptor response](/science/process-atlas/f07/)
