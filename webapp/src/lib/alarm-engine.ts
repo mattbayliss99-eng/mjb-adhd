@@ -27,7 +27,9 @@ export function nextFireAt(alarm: Pick<Schedulable, "time" | "days">, after: num
   for (let i = 0; i < 8; i += 1) {
     const c = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i, h, m, 0, 0);
     const iso = ((c.getDay() + 6) % 7) + 1;
-    if (c.getTime() > after && (!alarm.days?.length || alarm.days.includes(iso))) return c.getTime();
+    // Some existing browser stores imported Sunday as 0 before backup validation was corrected.
+    const allowed = !alarm.days?.length || alarm.days.includes(iso) || (iso === 7 && alarm.days.includes(0));
+    if (c.getTime() > after && allowed) return c.getTime();
   }
   throw new Error(`No valid day for alarm at ${alarm.time}`);
 }
@@ -51,7 +53,7 @@ export function evaluate<T extends Schedulable>(alarms: readonly T[], now: numbe
 }
 
 export function snooze<T extends Schedulable>(alarm: T, now: number, minutes = 5): T {
-  return { ...alarm, snoozeUntil: now + minutes * 60_000 };
+  return { ...alarm, snoozeUntil: now + minutes * 60_000, ...("retryAt" in alarm ? { retryAt: null } : {}) };
 }
 
 export function describeIn(ms: number): string {
@@ -60,4 +62,51 @@ export function describeIn(ms: number): string {
   if (m < 60) return `in ${m} min`;
   const h = Math.floor(m / 60);
   return m % 60 ? `in ${h}h ${m % 60}m` : `in ${h}h`;
+}
+
+export const RETRY_MINUTES = [1, 5, 10, 15, 30] as const;
+export type RetryMinutes = (typeof RETRY_MINUTES)[number];
+
+export type ReminderOptions = {
+  /** Missing on older reminders, which recur and play a tone as before. */
+  once?: boolean;
+  silent?: boolean;
+  retryMinutes?: RetryMinutes;
+  retryAt?: number | null;
+};
+
+type Reminder = Schedulable & ReminderOptions & { status: string };
+
+/** One automatic retry per alert. A manual snooze starts a fresh alert. */
+export function stepReminder<T extends Reminder>(alarm: T, now: number) {
+  if (!alarm.enabled) return { alarm };
+  if (alarm.status === "due") {
+    const at = alarm.retryAt;
+    if (at == null || !alarm.retryMinutes || at > now) return { alarm };
+    return { alarm: { ...alarm, retryAt: null }, fired: { dueAt: at, late: now - at > LATE_MS } };
+  }
+  const { next, fired } = evaluate([alarm], now);
+  if (!fired.length) return { alarm: next[0] };
+  return {
+    alarm: {
+      ...next[0],
+      status: "due" as const,
+      nextAt: alarm.once ? null : next[0].nextAt,
+      retryAt: alarm.retryMinutes ? now + alarm.retryMinutes * 60_000 : null,
+    },
+    fired: fired[0],
+  };
+}
+
+export function finishReminder(alarm: Reminder, status: "dismissed" | "completed", now: number) {
+  return {
+    enabled: !alarm.once && alarm.enabled,
+    nextAt: alarm.once ? null : nextFireAt(alarm, now),
+    status,
+    retryAt: null,
+    snoozeUntil: null,
+    snoozes: 0,
+    roast: undefined,
+    late: false,
+  };
 }

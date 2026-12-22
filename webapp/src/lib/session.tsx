@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Mood } from "@/data/roasts";
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 export type Direction = "feed" | "cards" | "hybrid";
 export type ThemeName = "gold" | "purple" | "ink" | "contrast" | "plain" | "pink" | "blue";
@@ -114,7 +114,7 @@ export type ColourId = "gold" | "cream" | "sand" | "ink" | "paper";
 
 export type Group = { id: string; name: string; paused: boolean };
 
-export type Alarm = {
+export type Alarm = import("./alarm-engine").ReminderOptions & {
   id: string;
   label: string;
   groupId: string;
@@ -186,68 +186,122 @@ export const COLOURS: { id: ColourId; label: string; swatch: string }[] = [
   { id: "paper", label: "Paper", swatch: "swatch-paper" },
 ];
 
+const PRIVATE_KEY = "mjb-preview-private";
+let privateSnapshot: string | null = null;
+let memoryOnly = false;
+
+// Track the last bytes actually read or written. A queued storage event can be
+// stale by the time it arrives. Refresh from the current key, never event.newValue.
+const privateStorage = {
+  getItem(name: string) {
+    if (!memoryOnly) {
+      try { privateSnapshot = localStorage.getItem(name); }
+      catch { memoryOnly = true; }
+    }
+    return privateSnapshot;
+  },
+  setItem(name: string, text: string) {
+    if (privateSnapshot === text) return;
+    if (!memoryOnly) {
+      try { localStorage.setItem(name, text); }
+      catch { memoryOnly = true; }
+    }
+    privateSnapshot = text;
+  },
+  removeItem(name: string) {
+    if (!memoryOnly) {
+      try { localStorage.removeItem(name); }
+      catch { memoryOnly = true; }
+    }
+    privateSnapshot = null;
+  },
+};
+
+// Synchronous JSON storage lets an action use the latest snapshot even before
+// another tab's storage event has been delivered. Rehydrating does not echo a write.
+export function refreshPrivate(): void {
+  if (memoryOnly || typeof window === "undefined") return;
+  try {
+    if (localStorage.getItem(PRIVATE_KEY) !== privateSnapshot) void usePrivate.persist.rehydrate();
+  } catch {
+    memoryOnly = true;
+  }
+}
+
+const initialPrivate = {
+  alarms: [] as Alarm[],
+  groups: DEFAULT_GROUPS,
+  notes: [] as Note[],
+  bookmarks: [] as string[],
+  seenDecks: [] as string[],
+  lastPostId: null,
+  scrollById: {},
+  journalTitle: "",
+};
+
 export const usePrivate = create<PrivateState>()(
   persist(
-    (set) => ({
-      alarms: [],
-      groups: DEFAULT_GROUPS,
-      notes: [],
-      bookmarks: [],
-      seenDecks: [],
-      lastPostId: null,
-      scrollById: {},
-      journalTitle: "",
-      upsertAlarm: (alarm) =>
-        set((state) => ({
-          alarms: state.alarms.some((item) => item.id === alarm.id)
-            ? state.alarms.map((item) => (item.id === alarm.id ? alarm : item))
-            : [...state.alarms, alarm],
-        })),
-      patchAlarm: (id, patch) =>
-        set((state) => ({
-          alarms: state.alarms.map((item) => (item.id === id ? { ...item, ...patch } : item)),
-        })),
-      removeAlarm: (id) => set((state) => ({ alarms: state.alarms.filter((item) => item.id !== id) })),
-      renameGroup: (id, name) =>
-        set((state) => ({
-          groups: state.groups.map((group) => (group.id === id ? { ...group, name } : group)),
-        })),
-      toggleGroup: (id) =>
-        set((state) => ({
-          groups: state.groups.map((group) =>
-            group.id === id ? { ...group, paused: !group.paused } : group,
-          ),
-        })),
-      toggleBookmark: (id) =>
-        set((state) => ({
-          bookmarks: state.bookmarks.includes(id)
-            ? state.bookmarks.filter((item) => item !== id)
-            : [...state.bookmarks, id],
-        })),
-      markDeckSeen: (id) =>
-        set((state) => {
-          if (state.seenDecks.includes(id)) return state;
-          return { seenDecks: [...state.seenDecks, id] };
-        }),
-      touchPlace: (postId, scrollY) =>
-        set((state) => ({
-          lastPostId: postId,
-          scrollById:
-            typeof scrollY === "number"
-              ? { ...state.scrollById, [postId]: scrollY }
-              : state.scrollById,
-        })),
-      saveNote: (note) =>
-        set((state) => ({
-          notes: state.notes.some((item) => item.id === note.id)
-            ? state.notes.map((item) => (item.id === note.id ? note : item))
-            : [note, ...state.notes],
-        })),
-      removeNote: (id) => set((state) => ({ notes: state.notes.filter((item) => item.id !== id) })),
-      setJournalTitle: (journalTitle: string) => set({ journalTitle }),
-    }),
+    (write) => {
+      const set = (update: Partial<PrivateState> | ((s: PrivateState) => Partial<PrivateState>)) => {
+        refreshPrivate();
+        write(update);
+      };
+      return {
+        ...initialPrivate,
+        upsertAlarm: (alarm) =>
+          set((state) => ({
+            alarms: state.alarms.some((item) => item.id === alarm.id)
+              ? state.alarms.map((item) => (item.id === alarm.id ? alarm : item))
+              : [...state.alarms, alarm],
+          })),
+        patchAlarm: (id, patch) =>
+          set((state) => ({
+            alarms: state.alarms.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+          })),
+        removeAlarm: (id) => set((state) => ({ alarms: state.alarms.filter((item) => item.id !== id) })),
+        renameGroup: (id, name) =>
+          set((state) => ({
+            groups: state.groups.map((group) => (group.id === id ? { ...group, name } : group)),
+          })),
+        toggleGroup: (id) =>
+          set((state) => ({
+            groups: state.groups.map((group) =>
+              group.id === id ? { ...group, paused: !group.paused } : group,
+            ),
+          })),
+        toggleBookmark: (id) =>
+          set((state) => ({
+            bookmarks: state.bookmarks.includes(id)
+              ? state.bookmarks.filter((item) => item !== id)
+              : [...state.bookmarks, id],
+          })),
+        markDeckSeen: (id) =>
+          set((state) => {
+            if (state.seenDecks.includes(id)) return state;
+            return { seenDecks: [...state.seenDecks, id] };
+          }),
+        touchPlace: (postId, scrollY) =>
+          set((state) => ({
+            lastPostId: postId,
+            scrollById:
+              typeof scrollY === "number"
+                ? { ...state.scrollById, [postId]: scrollY }
+                : state.scrollById,
+          })),
+        saveNote: (note) =>
+          set((state) => ({
+            notes: state.notes.some((item) => item.id === note.id)
+              ? state.notes.map((item) => (item.id === note.id ? note : item))
+              : [note, ...state.notes],
+          })),
+        removeNote: (id) => set((state) => ({ notes: state.notes.filter((item) => item.id !== id) })),
+        setJournalTitle: (journalTitle: string) => set({ journalTitle }),
+      };
+    },
     {
-      name: "mjb-preview-private",
+      name: PRIVATE_KEY,
+      storage: createJSONStorage(() => privateStorage),
+      merge: (stored, current) => ({ ...current, ...initialPrivate, ...(stored as Partial<PrivateState>) }),
       skipHydration: true,
       version: 2,
       migrate: (persisted, version) => {
@@ -290,7 +344,7 @@ function applyPrefs(prefs: Pick<Prefs, "theme" | "scale" | "spacing" | "motion" 
   const root = document.documentElement;
   root.dataset.theme = prefs.theme;
   root.dataset.spacing = prefs.spacing;
-  root.dataset.motion = prefs.motion === "reduce" ? "reduce" : "system";
+  if (root.dataset.motion !== prefs.motion) root.dataset.motion = prefs.motion === "reduce" ? "reduce" : "system";
   root.dataset.scale = String(prefs.scale);
   root.dataset.font = prefs.font;
   root.dataset.measure = prefs.measure;
@@ -353,7 +407,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let live = true;
     void Promise.all([
-      Promise.resolve(usePrefs.persist.rehydrate()),
+      Promise.resolve(usePrefs.persist?.rehydrate()),
       Promise.resolve(usePrivate.persist.rehydrate()),
     ]).finally(() => {
       if (!live) return;
@@ -367,6 +421,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       live = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    function changed(event: StorageEvent) {
+      if (event.key === PRIVATE_KEY || event.key === null) refreshPrivate();
+    }
+    refreshPrivate();
+    window.addEventListener("storage", changed);
+    window.addEventListener("pageshow", refreshPrivate);
+    window.addEventListener("focus", refreshPrivate);
+    document.addEventListener("visibilitychange", refreshPrivate);
+    return () => {
+      window.removeEventListener("storage", changed);
+      window.removeEventListener("pageshow", refreshPrivate);
+      window.removeEventListener("focus", refreshPrivate);
+      document.removeEventListener("visibilitychange", refreshPrivate);
+    };
+  }, [ready]);
 
   const theme = usePrefs((state) => state.theme);
   const scale = usePrefs((state) => state.scale);

@@ -17,7 +17,7 @@ export function useChromeHidden(paused: boolean, always: boolean): { hidden: boo
       const y = window.scrollY;
       const dy = y - last;
       last = y;
-      if (Math.abs(dy) < 3) return;
+      if (!dy) return;
       if (y <= 8) {
         down = 0;
         up = 0;
@@ -28,8 +28,8 @@ export function useChromeHidden(paused: boolean, always: boolean): { hidden: boo
         up = 0;
         down += dy;
         if (down < 48) return;
-        const active = document.activeElement;
-        if (active instanceof Element && active.closest(".topbar, .bottom, .rail")) return;
+        const active = document.activeElement?.shadowRoot?.activeElement ?? document.activeElement;
+        if (active instanceof Element && active.matches(":focus-visible") && active.closest(".topbar, .bottom, .rail")) return;
         if (active instanceof HTMLElement && active.matches("input, textarea, select")) return;
         setHidden(true);
         down = 0;
@@ -37,13 +37,13 @@ export function useChromeHidden(paused: boolean, always: boolean): { hidden: boo
       }
       down = 0;
       up += -dy;
-      if (up >= 16) {
+      if (up >= 9) {
         setHidden(false);
         up = 0;
       }
     };
     const onFocus = (event: FocusEvent) => {
-      const target = event.target;
+      const target = event.composedPath()[0];
       if (target instanceof Element && target.closest(".topbar, .bottom")) setHidden(false);
     };
     window.addEventListener("scroll", onScroll, { passive: true });

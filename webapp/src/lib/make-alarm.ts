@@ -1,6 +1,11 @@
 import type { Mood } from "@/data/roasts";
 import type { Alarm, ColourId, ToneName } from "@/lib/session";
 
+// A reminder needs a stable local identifier, including on a LAN preview without HTTPS.
+export function reminderId() {
+  return crypto.randomUUID?.() ?? "reminder-" + crypto.getRandomValues(new Uint32Array(4)).join("-");
+}
+
 export function makeAlarm(partial: {
   label: string;
   time: string;
@@ -14,7 +19,7 @@ export function makeAlarm(partial: {
   days?: number[];
 }): Alarm {
   return {
-    id: crypto.randomUUID(),
+    id: reminderId(),
     label: partial.label,
     time: partial.time,
     groupId: partial.groupId ?? "everyday",
@@ -38,5 +43,5 @@ export function makeAlarm(partial: {
 /** Ask the browser to keep on-device alarms and notes. It may still say no. */
 export function askToKeepData(): void {
   const storage = navigator.storage as StorageManager & { persist?: () => Promise<boolean> };
-  void storage.persist?.().catch(() => undefined);
+  void storage?.persist?.().catch(() => undefined);
 }

@@ -1,3 +1,4 @@
+import { GuideSpotlight } from "@/components/guide-spotlight";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Bookmark, Share2, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -238,17 +239,13 @@ export function HomeFeed({ tab = "latest" }: { tab?: HomeTab }) {
           <a className="research-entry" href="/accountability/audit/#p8"><strong>Who owns the next care decision? →</strong><br />NHS complaints, referrals and handovers</a>
         </div>
       ) : null}
-      {tab === "science" ? <a className="research-entry" href="/research/"><strong>Interactive science guides →</strong><br />Brain anatomy, dopamine signalling, genetics and memory</a> : null}
+      {tab === "science" ? <GuideSpotlight /> : null}
       {tab === "latest" ? (
         <>
-          <h1 className="mb-2 px-4 font-serif text-4xl text-ink">Start here</h1>
-          <p className="px-4 text-sm text-muted">
-            Explore ADHD through short explanations, diagrams and linked sources. Open a topic, read at your own pace, or browse the full library.
-          </p>
-          <a href="/research/" className="research-entry">
-            <strong className="font-serif text-xl">Explore the brain and nervous system →</strong>
-            <span className="mt-1 block text-sm text-muted">Choose a brain region, follow a dopamine signal or try a visual memory activity.</span>
-          </a>
+          <h1 className="sr-only">Start here</h1>
+          <GuideSpotlight />
+          <h2 className="px-4 font-serif text-2xl text-ink">ADHD explained</h2>
+          <p className="px-4 text-sm text-muted">Read a short introduction or browse the <Link to="/explore" search={{ topic: "", q: "" }}>full library</Link>.</p>
           {READER_POSTS.filter((post) => isPublicExcerpt(post.editorial_state)).map((post) => (
             <PublishedCard key={post.id} post={post} />
           ))}

@@ -1,0 +1,63 @@
+/* Activated only when the common navigation loads. Leave original guide links
+   in place as a fallback if a user opens a raw HTML copy. */
+mjb-navigation {display:contents}
+button[data-mjb-menu],button[data-mjb-dock] {display:none!important}
+@media screen {
+  html[data-mjb-overlay] {overflow:hidden}
+  html[data-mjb-page="medihacker"] .next-bar {z-index:32}
+  html[data-mjb-page="medihacker"][data-mjb-bars="hidden"] .next-bar {min-height:69px}
+  html[data-mjb-page="medihacker"] #sheet-backdrop:not([hidden]) ~ .sheet {z-index:50}
+  html[data-mjb-page="console"] #top button[data-mjb-menu] {color:var(--gold)}
+
+  html[data-mjb-page] {
+    --mjb-edge:0px; --mjb-dock-height:0px; --mjb-clearance:0px;
+    --mjb-leading:1.55; scroll-padding-top:66px; scroll-padding-bottom:90px;
+  }
+  html[data-mjb-page]:not([data-mjb-page="console"]) {
+    padding:55px 0 var(--mjb-clearance) var(--mjb-edge);
+  }
+  html[data-mjb-page] .mjb-strip {display:none}
+  html[data-mjb-page] :is(.skip,.skip-link):focus {z-index:100}
+  html[data-mjb-page][data-spacing="compact"] {--mjb-leading:1.4}
+  html[data-mjb-page][data-spacing="open"] {--mjb-leading:1.8}
+  html[data-mjb-page] :is(main p,article p,#sheet p,main li:not(.tile),.index label) {
+    line-height:var(--mjb-leading);
+    overflow-wrap:anywhere;
+  }
+  html[data-mjb-page]:not([data-scale="1"]) :is(main p,article p,#sheet p,.index label) {
+    font-size:calc(1rem * var(--read-scale,1));
+  }
+  html[data-mjb-page][data-motion="reduce"] :is(a, button, .tile, .node, .node-art) {
+    animation:none!important; transition:none!important
+  }
+  html[data-mjb-page][data-font="verdana"] :is(main p, article p) {font-family:Verdana,sans-serif}
+  html[data-mjb-page="research"] main nav:not(.jump) {top:64px}
+  html[data-mjb-page="medihacker"] .next-bar {left:var(--mjb-edge);bottom:var(--mjb-dock-height)}
+  html[data-mjb-page="medihacker"] .player {left:calc(var(--mjb-edge) + 8px);bottom:calc(78px + var(--mjb-clearance))}
+  html[data-mjb-page="medihacker"] {scroll-padding-bottom:calc(var(--mjb-clearance) + 110px)}
+  html[data-mjb-page="console"] #top [data-mjb-menu] {display:inline-flex!important; padding:0; min-width:44px}
+  html[data-mjb-page="console"] #top .brand {display:none}
+  html[data-mjb-page="console"] #top .r1-pill {display:none}
+  html[data-mjb-page="console"] body.zen-mode mjb-navigation {display:none}
+  @media(min-width:1020px) {
+    html[data-mjb-page]:not([data-mjb-page="console"])[data-mjb-rail="expanded"] {--mjb-edge:275px}
+    html[data-mjb-page]:not([data-mjb-page="console"])[data-mjb-rail="compact"] {--mjb-edge:6.75rem}
+  }
+  @media(max-width:1019px) {
+    html[data-mjb-page]:not([data-mjb-page="console"]) {
+      --mjb-clearance:calc(70px + env(safe-area-inset-bottom));
+      --mjb-dock-height:calc(56px + env(safe-area-inset-bottom))
+    }
+    html[data-mjb-page][data-mjb-bars="hidden"] {--mjb-dock-height:0px}
+    html[data-mjb-page] .next-bar {padding-bottom:10px}
+    html[data-mjb-page="medihacker"][data-mjb-bars="hidden"] .next-bar {padding-right:118px}
+  }
+  @media(max-width:768px) {
+    html[data-mjb-page="console"][data-mjb-dock-state="open"] #walk {visibility:hidden}
+    html[data-mjb-page="console"] #phone-bar {grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; padding-inline:0}
+    html[data-mjb-page="console"] #phone-bar [data-mjb-dock] {display:flex!important;color:var(--gold)}
+    html[data-mjb-page="console"][data-mjb-dock-state="open"] [data-mjb-dock] span {transform:rotate(180deg)}
+    html[data-mjb-page="console"] #phone-bar :is(button,a) {min-width:0}
+  }
+}
+@media print {mjb-navigation{display:none!important}}
