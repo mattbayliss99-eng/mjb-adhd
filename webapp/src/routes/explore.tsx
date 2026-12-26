@@ -36,6 +36,7 @@ function ExplorePage() {
     });
   };
   const needle = query.trim().toLowerCase();
+  const essays = [{"href":"/archive/are-we-treating-adhd-or-rewarding-compliance/","title":"Are we treating ADHD or rewarding compliance?","description":"How often do ADHD trials ask children whether their own quality of life improved?"},{"href":"/archive/the-hidden-cost-of-coping/","title":"The Hidden Cost of Coping","description":"What does managing ADHD cost patients and families in time, effort and opportunities?"}].filter(item => group === "all" && (item.title+" "+item.description+" ADHD").toLowerCase().includes(needle));
   const pages = useMemo(() => {
     const articles = articlesForLibrary();
     return DIRECTORY.filter((page) => {
@@ -65,7 +66,7 @@ function ExplorePage() {
     <div className="px-4 py-4">
       <h1 className="mb-2 mt-0 font-serif text-3xl text-ink">Explore</h1>
       <p className="text-sm text-muted">
-        Browse 130 published pages. The full text opens here. Three short explanations are also here.
+        Browse published pages, articles and short explanations.
       </p>
       <label className="field">
         <span>Search the library</span>
@@ -82,6 +83,7 @@ function ExplorePage() {
           ))}
         </select>
       </label>
+      {essays.length > 0 && <section className="mb-6"><h2 className="text-xl">Patient perspectives</h2><ul className="m-0 list-none p-0">{essays.map(item => <li key={item.href} className="border-b border-line py-3"><a href={item.href}>{item.title}</a><p className="mb-0 mt-1 text-sm text-muted">{item.description}</p></li>)}</ul></section>}
       {posts.length > 0 ? (
         <section className="mb-6">
           <h2 className="text-xl">Published excerpts</h2>
@@ -143,7 +145,7 @@ function ExplorePage() {
           </ul>
         </section>
       ))}
-      {pages.length === 0 ? <p>No pages match that search.</p> : null}
+      {pages.length === 0 && essays.length === 0 && posts.length === 0 ? <p>No pages match that search.</p> : null}
     </div>
   );
 }
