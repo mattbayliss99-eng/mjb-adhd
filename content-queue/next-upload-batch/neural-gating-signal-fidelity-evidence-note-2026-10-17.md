@@ -363,6 +363,14 @@ In [cultured hippocampal neurons, figure 5](https://pmc.ncbi.nlm.nih.gov/article
 
 The stronger burst went beyond the range the authors considered likely for these neurons in ordinary life. They also changed both the number of impulses and their frequency. The experiment shows why the choice of stimulus matters. It tells us about calcium entering mitochondria. Dopamine release and behaviour were outside the scope of this comparison.
 
+### Can uptake start earlier and still fall short?
+
+Yes. **The amount of calcium needed to start a response and the most calcium a mitochondrion can take up per second are two different measurements.** In [mice lacking MICU1 in neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC8932652/), researchers found that mitochondria isolated from the cortex started taking up calcium at a lower concentration. At high concentrations, their maximum uptake rate was lower too.
+
+Why does that matter for interpreting genetic studies? MICU3 works with [a partner called MICU1](https://www.nature.com/articles/s41418-018-0113-8). The mice had less MICU3 protein, yet uptake began more easily. A genetic study measuring the amount of MICU3 RNA in a whole piece of brain tissue would miss which proteins had actually assembled at a nerve ending. Even within one neuron, [axons and dendrites can differ in how they take up and clear calcium](https://pubmed.ncbi.nlm.nih.gov/42557311/).
+
+A useful experiment would measure how much calcium reaches the mitochondrion, when uptake starts, how fast it can go and how quickly it resets. A difficulty starting an everyday action cannot tell us which of those processes, if any, has changed.
+
 ### A single pulse can miss the opposite problem
 
 [Graves and colleagues, figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC7257994/) measured dopamine release in mouse brain slices. Inhibiting mitochondrial ATP production made little detectable difference to the response to one electrical pulse. A burst of five pulses revealed a reduction in release.
