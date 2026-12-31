@@ -371,6 +371,16 @@ Why does that matter for interpreting genetic studies? MICU3 works with [a partn
 
 A useful experiment would measure how much calcium reaches the mitochondrion, when uptake starts, how fast it can go and how quickly it resets. A difficulty starting an everyday action cannot tell us which of those processes, if any, has changed.
 
+### What if the second response is smaller?
+
+Imagine testing a nerve connection with eight quick pulses, a pause and four more pulses. The first response after the pause tells us how the connection responds when stimulation restarts. By the fourth response it has already handled three more signals.
+
+A longer pause can have two different effects. Some connections weaken as pulses arrive in quick succession. A pause can give them time to recover. Other connections briefly grow stronger with each pulse. Given more time, that temporary boost can fade. [Recordings from mouse and human cortex](https://pmc.ncbi.nlm.nih.gov/articles/PMC9970277/) show why the identity of the receiving cell matters when we interpret these patterns.
+
+Even a flatter response can be misleading. In [cultured mouse cortical neurons, figure 8](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002516), losing a protein called LKB1 disrupted the usual decline during a burst. Increasing the amount of MCU restored that decline while the first response remained small. The strength of the first signal and the way a connection responds to repetition can change separately.
+
+A smaller electrical response alone cannot tell us how much energy was available. To test an energy explanation we would need to measure energy supply alongside the electrical responses.
+
 ### A single pulse can miss the opposite problem
 
 [Graves and colleagues, figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC7257994/) measured dopamine release in mouse brain slices. Inhibiting mitochondrial ATP production made little detectable difference to the response to one electrical pulse. A burst of five pulses revealed a reduction in release.
