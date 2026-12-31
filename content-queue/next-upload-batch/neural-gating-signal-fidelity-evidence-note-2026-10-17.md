@@ -340,6 +340,59 @@ A useful test would follow the same region through repeated demands. Did mitocho
 
 These studies explain how to distinguish several cellular processes. They do not establish that a particular pattern of fatigue, attention or medication response identifies any of these genetic conditions.
 
+## Can a stronger signal hide a problem that a weaker one reveals?
+
+*30 December 2026 · Research for editorial review · Extend the dopamine supply chain and Open research questions Q2 and Q5. Link to Process Atlas F05 and F08.*
+
+Suppose a nerve ending responds well to a very strong electrical signal. Can we assume it also responds well to a weaker one?
+
+A strong signal can conceal a change in **how much stimulation it takes to recruit a response**. The reverse can happen too. A nerve ending can do well on the first signal and struggle through a burst. Researchers have seen both patterns, at different steps in the process.
+
+### A calcium signal does two jobs
+
+At a nerve ending, a brief rise in calcium can trigger a tiny packet of chemical messenger, called a vesicle, to fuse with the cell membrane. Calcium can also enter nearby mitochondria and help them increase production of ATP, the molecule that powers much of the work a cell does. The timing and location of the calcium rise matter for each job. [Fast dopamine release in mouse neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC7319770/) · [Energy supply in nerve endings](https://pmc.ncbi.nlm.nih.gov/articles/PMC7035162/)
+
+Calcium enters mitochondria through a channel called the mitochondrial calcium uniporter. Two proteins help explain how it works. **MCU** forms the pore. **MICU3** helps the channel respond to smaller calcium signals in some neurons.
+
+In [cultured hippocampal neurons, figure 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC7035162/), researchers reduced the amount of each protein separately and measured the calcium response inside mitochondria along the axon.
+
+| What the researchers reduced | With the weaker burst | With a much stronger burst |
+|---|---|---|
+| MICU3, a regulator | Very little calcium response | A substantial response remained |
+| MCU, the pore | Weak response | Still much weaker than in controls |
+
+The stronger burst went beyond the range the authors considered likely for these neurons in ordinary life. They also changed both the number of impulses and their frequency. The experiment shows why the choice of stimulus matters. It tells us about calcium entering mitochondria. Dopamine release and behaviour were outside the scope of this comparison.
+
+### A single pulse can miss the opposite problem
+
+[Graves and colleagues, figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC7257994/) measured dopamine release in mouse brain slices. Inhibiting mitochondrial ATP production made little detectable difference to the response to one electrical pulse. A burst of five pulses revealed a reduction in release.
+
+A [2026 study by Gao and colleagues](https://pubmed.ncbi.nlm.nih.gov/42686884/) followed the process in dopamine nerve endings in the mouse nucleus accumbens, a region involved in reward. Intense activation recruited calcium entry through MCU, boosting ATP production and helping sustain dopamine release. Disrupting MCU reduced the large dopamine responses to opioids and methamphetamine while sparing responses to the natural rewards tested.
+
+The experiments addressed different questions. The first changed energy production. The second identified one way the cell could increase supply when demand rose. Neither tested ADHD or the effect of prescribed ADHD treatment.
+
+### What happens after release?
+
+A nerve ending has to retrieve vesicle membrane and make the inside of the vesicle acidic again so it can load more transmitter. These steps take time and energy.
+
+[Rangaraju and colleagues, figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC3955179/) separated two periods of energy use. With ATP production restricted, nerve endings where the researchers blocked vesicle fusion still showed an immediate fall in ATP during stimulation. The prolonged shortfall after stimulation largely disappeared. Even if a cell has to handle the same amount of incoming calcium, fewer vesicles released could mean fewer to recycle. **Energy spent per successful release and total energy spent can change in different directions.**
+
+In [one set of experiments, figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC7035162/), researchers provided cultured neurons with fuels that forced them to rely on mitochondria for new ATP. Reducing MCU slowed retrieval and restoration of acidity. The team detected little change in vesicle fusion itself. Switching the culture medium to glucose removed the delay.
+
+[Another team](https://pmc.ncbi.nlm.nih.gov/articles/PMC4732196/) found that reducing MCU actually **accelerated** membrane retrieval in their preparation, which included glucose. The studies differed in how they stimulated the cells and measured recovery. Fuel is one variable worth tracking, though it may explain only part of the difference. A change to the fluid bathing isolated cells provides no basis for dietary advice.
+
+### What insulin-producing cells add to the picture
+
+[Georgiadou and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC7286857/) removed MCU specifically from insulin-producing beta cells in mice. When the researchers raised glucose in isolated pancreatic islets, they saw **a larger calcium rise in the cytosol**, the fluid surrounding the mitochondria. Yet less calcium accumulated inside mitochondria, ATP production increased less and the cells released less insulin.
+
+The whole animal added another surprise. Five minutes after a glucose injection into the abdomen, the mice had lower insulin levels than controls. Five minutes after glucose given by mouth, the comparison went the other way. How the signal reached the cells mattered too.
+
+### How to read a proposed link between genes
+
+Ask where the measurements first diverged. Did calcium enter the nerve ending? Did the first vesicles fuse? Did output fall during a burst? How long before the next burst produced the same response?
+
+A group of genes involved in calcium handling could affect different answers to those questions. To argue that several genetic changes reinforce one another, we would need evidence for what each change does in the relevant cells under comparable demands. The shared machinery in the pancreas and brain offers a way to frame those questions. It leaves open whether any genetic change affects both tissues in the same way.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
