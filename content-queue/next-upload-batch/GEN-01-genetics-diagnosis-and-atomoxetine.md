@@ -60,7 +60,28 @@ In a small study of 23 children and young people with ADHD, researchers took rep
 
 Other medicines can affect the same enzyme. For example, fluoxetine and paroxetine can slow the breakdown of atomoxetine. That gives a prescriber a reason to check the whole medication list, even when a genetic result is available. The UK product information explains how known poor metabolism may affect prescribing. This guidance does not require genetic testing for everyone. [1, 2]
 
-### Do patients notice a benefit?
+### What did people taking atomoxetine actually experience?
+
+A blood test and a patient report can both be accurate, even when the results seem far apart. In adult trials, the UK product information records the following percentages among people taking atomoxetine. Both groups took the medicine. [1]
+
+| Reported effect | Poor CYP2D6 metabolism | Normal CYP2D6 metabolism |
+| --- | ---: | ---: |
+| Dry mouth | 34.5% | 17.4% |
+| Difficulty sleeping (insomnia) | 19.2% | 11.3% |
+| Reduced appetite | 23.2% | 14.7% |
+| Urinary retention | 5.9% | 1.2% |
+
+For every 100 people in each group, roughly 17 more in the poor metaboliser group reported dry mouth. A Dutch guideline review found that one study reported greater symptom improvement in poor metabolisers and two found no significant difference. Side effects and benefits follow different patterns. [11]
+
+Even timing has several meanings. The US prescribing information reports a median time to peak blood concentration of 2.5 hours in poor metabolisers and 1 hour in the other groups combined. The average time for the concentration to fall by half during elimination was about 22 hours and 5 hours respectively. Neither measurement tells us how long someone can concentrate on a task. [12]
+
+### Can the same enzyme change two medicines in opposite directions?
+
+Atomoxetine is active when swallowed. CYP2D6 helps the body clear it. Codeine relies on CYP2D6 to make morphine, which accounts for much of its pain relief. Losing enzyme activity can therefore mean more circulating atomoxetine but much less morphine from codeine. Guidelines advise avoiding codeine in confirmed poor metabolisers because relief may be inadequate. [2, 13]
+
+A Finnish surgical study illustrates why the outcome matters. Researchers estimated that poor metabolisers had about 89% less exposure to morphine from codeine than normal metabolisers. Yet the clinical analysis of 987 patients found no statistically significant difference in postoperative pain by genotype. Patients received paracetamol with codeine, and only 37 were poor metabolisers. That comparison cannot isolate the contribution of codeine or establish equal effectiveness. [14, 15]
+
+### How well do ADHD treatments work overall?
 
 That question calls for treatment studies. A review of 113 randomised trials across a range of adult ADHD interventions found that both patients and clinicians reported greater short-term improvements in core symptoms with stimulants and atomoxetine than with placebo. When the reviewers counted withdrawals for any reason, they found that people allocated to atomoxetine were more likely to drop out than those allocated to placebo. The review found no clear improvement in quality of life from medication and highlighted gaps in longer-term evidence. [7]
 
@@ -74,7 +95,7 @@ The American Psychiatric Association's proposed framework for the future DSM pla
 
 ### Sources
 
-1. [UK atomoxetine product information](https://www.medicines.org.uk/emc/product/10332/smpc), sections 4.2, 4.5 and 5.2. Prescribing, interactions and exposure.
+1. [UK atomoxetine product information](https://www.medicines.org.uk/emc/product/10332/smpc), sections 4.2, 4.5, 4.8 and 5.2. Prescribing, interactions, adverse effects and exposure.
 2. [Brown and colleagues, Clinical Pharmacology & Therapeutics, 2019](https://pubmed.ncbi.nlm.nih.gov/30801677/). CPIC guidance for interpreting CYP2D6 results in atomoxetine treatment.
 3. [Demontis and colleagues, Nature Genetics, 2023](https://pubmed.ncbi.nlm.nih.gov/36702997/). Genome-wide association study of ADHD.
 4. [Demontis and colleagues, Nature, 2026](https://pubmed.ncbi.nlm.nih.gov/41224997/). Rare coding variants and neuronal biology. Published online in November 2025.
@@ -84,3 +105,8 @@ The American Psychiatric Association's proposed framework for the future DSM pla
 8. [American Psychiatric Association, 2026](https://www.psychiatry.org/news-room/news-releases/apa-releases-roadmap-for-future-of-dsm). The four proposed areas of assessment.
 9. [Biomarkers and Biological Factors Subcommittee, American Journal of Psychiatry, 2026](https://doi.org/10.1176/appi.ajp.20250877). The case for including candidates.
 10. [The diagnostic model for the future DSM, American Journal of Psychiatry, 2026](https://doi.org/10.1176/appi.ajp.20260393). How the proposed model might be used.
+11. [Dutch Pharmacogenetics Working Group guideline on atomoxetine](https://pmc.ncbi.nlm.nih.gov/articles/PMC10689464/). Evidence on efficacy and adverse effects by CYP2D6 status.
+12. [US Strattera prescribing information, 2026](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021411s053lbl.pdf#page=18), sections 12.2 and 12.3, table 9. Drug exposure and timing in adults.
+13. [CPIC guidance on CYP2D6 and opioids](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/). Conversion of codeine to morphine and prescribing considerations.
+14. [Finnish surgical study, pharmacokinetic analysis](https://pubmed.ncbi.nlm.nih.gov/39441506/). Modelled morphine exposure after codeine.
+15. [Finnish surgical study, clinical analysis](https://pubmed.ncbi.nlm.nih.gov/39542691/). Pain and side effects after ambulatory surgery.
