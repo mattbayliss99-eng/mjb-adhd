@@ -81,6 +81,14 @@ Atomoxetine is active when swallowed. CYP2D6 helps the body clear it. Codeine re
 
 A Finnish surgical study illustrates why the outcome matters. Researchers estimated that poor metabolisers had about 89% less exposure to morphine from codeine than normal metabolisers. Yet the clinical analysis of 987 patients found no statistically significant difference in postoperative pain by genotype. Patients received paracetamol with codeine, and only 37 were poor metabolisers. That comparison cannot isolate the contribution of codeine or establish equal effectiveness. [14, 15]
 
+### Does it help to take the “active form”?
+
+First ask which chemical step the body needs to perform. Red blood cells convert lisdexamfetamine (Elvanse) into dexamfetamine. A CYP2D6 result cannot predict how well that step works. [16]
+
+Coenzyme Q10 illustrates a different problem with the word *active*. In mitochondria, ubiquinone takes up electrons from complexes I and II and becomes ubiquinol. Ubiquinol passes electrons to complex III and becomes ubiquinone again. Both forms do essential work in the same cycle. [17]
+
+The formulation can still matter. In one study of seven products, the two that gave the highest blood exposure included one of each form. In another study, roughly 90% of the CoQ10 circulating in older adults was ubiquinol whichever form they swallowed. That percentage describes the mixture in blood. It cannot tell us how much of a capsule reached a muscle or how efficiently a person's mitochondria work. [18, 19]
+
 ### How well do ADHD treatments work overall?
 
 That question calls for treatment studies. A review of 113 randomised trials across a range of adult ADHD interventions found that both patients and clinicians reported greater short-term improvements in core symptoms with stimulants and atomoxetine than with placebo. When the reviewers counted withdrawals for any reason, they found that people allocated to atomoxetine were more likely to drop out than those allocated to placebo. The review found no clear improvement in quality of life from medication and highlighted gaps in longer-term evidence. [7]
@@ -110,3 +118,7 @@ The American Psychiatric Association's proposed framework for the future DSM pla
 13. [CPIC guidance on CYP2D6 and opioids](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/). Conversion of codeine to morphine and prescribing considerations.
 14. [Finnish surgical study, pharmacokinetic analysis](https://pubmed.ncbi.nlm.nih.gov/39441506/). Modelled morphine exposure after codeine.
 15. [Finnish surgical study, clinical analysis](https://pubmed.ncbi.nlm.nih.gov/39542691/). Pain and side effects after ambulatory surgery.
+16. [UK Elvanse product information](https://www.medicines.org.uk/emc/product/14089/smpc), section 5.2. How red blood cells activate lisdexamfetamine.
+17. [Mitochondrial electron transport chain](https://pmc.ncbi.nlm.nih.gov/articles/PMC7767752/). Electron transfer between complexes and the two forms of CoQ10.
+18. [Carrier lipids and CoQ10 absorption](https://pubmed.ncbi.nlm.nih.gov/30153575/). Seven formulations compared in 14 healthy young adults.
+19. [Comparative bioavailability of different CoQ10 formulations](https://pmc.ncbi.nlm.nih.gov/articles/PMC7146408/). Blood concentrations and redox state in 21 older adults.
