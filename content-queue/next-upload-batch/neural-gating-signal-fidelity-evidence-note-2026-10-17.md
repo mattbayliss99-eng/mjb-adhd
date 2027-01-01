@@ -411,6 +411,32 @@ Ask where the measurements first diverged. Did calcium enter the nerve ending? D
 
 A group of genes involved in calcium handling could affect different answers to those questions. To argue that several genetic changes reinforce one another, we would need evidence for what each change does in the relevant cells under comparable demands. The shared machinery in the pancreas and brain offers a way to frame those questions. It leaves open whether any genetic change affects both tissues in the same way.
 
+## Can a working ion channel leave a cell struggling to release its cargo?
+
+A nerve ending or an insulin-producing cell can have cargo in reserve and still struggle to release the next packet. Two questions help explain how. Is the cell getting enough energy when demand changes? Can it move the packets into position quickly enough?
+
+### A potassium channel has a second job
+
+In [experiments on insulin-producing cells, including cells from human donors](https://pmc.ncbi.nlm.nih.gov/articles/PMC5482075/), researchers compared two forms of a potassium channel called Kv2.1. The shortened form still conducted electricity and could bind a partner called syntaxin. It could no longer form the usual clusters. Unlike the full-length channel, it failed to improve recruitment of insulin granules and secretion. Removing part of a protein may change more than one function, so this comparison leaves room for other explanations.
+
+The same channel also helps organise the interior of nerve cells. [Studies of neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC6113906/) showed how Kv2 channels bind VAP proteins where the outer cell membrane comes close to an internal membrane called the endoplasmic reticulum. [A 2026 study](https://pubmed.ncbi.nlm.nih.gov/42945242/) connected these sites to two events inside nerve endings. When VAP was lost, mitochondria and the endoplasmic reticulum took up less calcium during activity. More vesicles also stayed in reserve.
+
+This matters when interpreting a recording. Seeing less calcium enter mitochondria and fewer vesicles released could point to a shared problem with the arrangement of the nerve ending. It would be premature to conclude that the mitochondria alone caused the release problem.
+
+### What if the usual route for calcium is unavailable?
+
+In [rat hippocampal neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC7035162/), reducing a protein called MICU3 made mitochondria in axons less responsive to moderate stimulation. Much stronger stimulation could still elicit calcium uptake. In a separate, longer test in the same study, the fuel available to the cell changed how well it recycled vesicles.
+
+In [mouse cortical neurons using glucose](https://pmc.ncbi.nlm.nih.gov/articles/PMC9097769/), researchers found a different way for calcium to help the cell meet demand. A protein called Aralar responds to calcium outside the mitochondrial interior. It helps transfer energy from glucose breakdown into mitochondria. Reducing the usual calcium entry channel, MCU, left the measured increase in respiration intact under those conditions. The studies examined different parts of the cell and different kinds of work. A measurement across a whole cell can miss a local difficulty at one nerve ending.
+
+There is another twist. [Cohen and colleagues](https://pubmed.ncbi.nlm.nih.gov/42129466/) showed that two calcium sensors, MICU1 and MICU2, help coordinate the activity of two metabolic enzymes even when MCU is absent. MICU1 also partners with MICU3. The researchers found different protein partners for the two pairs. We still need evidence that this enzyme mechanism operates in the nerve endings of interest.
+
+### A probe can change what happens next
+
+A [study of dopamine release in mice](https://pubmed.ncbi.nlm.nih.gov/38365841/) found that a temporary boost in release was easier to see after earlier stimulation had weakened the response. A separate [study of cerebellar synapses](https://pubmed.ncbi.nlm.nih.gov/42862892/) found that rapid stimulation could quickly reverse weakening caused by slower stimulation.
+
+This gives readers a practical check on a recovery graph. Look for the first response after the pause, then look at the next few separately. Check whether the investigators changed the length or intensity of the first burst, and whether they measured calcium, energy and release at the same site. A voltage trace alone leaves several explanations open. None of these experiments identifies a cause of ADHD or predicts an individual response to medication.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
