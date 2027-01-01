@@ -437,6 +437,30 @@ A [study of dopamine release in mice](https://pubmed.ncbi.nlm.nih.gov/38365841/)
 
 This gives readers a practical check on a recovery graph. Look for the first response after the pause, then look at the next few separately. Check whether the investigators changed the length or intensity of the first burst, and whether they measured calcium, energy and release at the same site. A voltage trace alone leaves several explanations open. None of these experiments identifies a cause of ADHD or predicts an individual response to medication.
 
+## Does a dopamine transporter on the surface tell us how fast it works?
+
+Imagine measuring a nerve ending after a burst of activity. You find the usual amount of dopamine transporter (DAT) on its surface. Can you conclude that it clears dopamine at the usual speed?
+
+There is a useful experimental reason to hesitate. Cells can change how much work each transporter does. They can also move transporters between small regions of the cell membrane. A count across the whole surface misses both details.
+
+### Two ways of looking at the same membrane
+
+[Researchers studying Kv2.1 and DAT](https://pmc.ncbi.nlm.nih.gov/articles/PMC6497934/) detected the two proteins together in rat brain material. In cells engineered to express both proteins, the amount of DAT on the surface at baseline was similar to that in cells expressing DAT alone. Yet the cells took up less of a fluorescent substance carried by DAT. The electrical current associated with transport was smaller too.
+
+This result gives us a way to separate location from function. It leaves open whether the proteins touch directly and how much this matters at a living human nerve ending.
+
+[A separate study of dopamine neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617621/) used microscopy to see how DAT gathers in tiny clusters. Stimulation dispersed some of those clusters. Blocking one route for calcium entry, the N-type channel, prevented that response. Blocking a different route, the P/Q-type channel, had little effect on it. That distinction applies to this particular change in DAT distribution. Other channels can still be important for releasing dopamine. We also need evidence that the two studies were looking at the same clusters.
+
+### A second route from electricity to chemistry
+
+A protein called PKA helps cells translate chemical messages into changes in how other proteins work. Dopamine receptors can influence PKA. Electrical activity can also reach it by another route.
+
+[In brain neurons](https://www.nature.com/articles/s41467-023-40930-6), researchers identified a small region where Kv2.1 helps position an internal membrane close to the cell surface. VAP proteins and an anchoring protein called SPHKAP help hold a particular form of PKA there. Electrical stimulation and calcium entry activated this local system without requiring a signal from a surface receptor.
+
+The position matters. This experiment examined signalling around the cell body. [Work at nerve endings](https://pubmed.ncbi.nlm.nih.gov/42945242/) examined how membrane contacts help supply vesicles for continued release. A result from one location cannot tell us exactly what happened at the other.
+
+When reading a claim that dopamine signalling changed, ask what the researchers actually measured. The amount released, the rate of clearance, the position of a transporter and the chemical response inside a cell each answer a different question. None of these experiments can establish the cause of an individual's ADHD or predict their response to medication.
+
 ## Integration instructions
 
 Extend existing `nerve-pain` page to introduce production versus spinal gating versus salience. Extend `how-medicines-act` with transported substrate versus inhibited transporter, keeping direct sodium-channel effects as separate pharmacology. Extend `open-questions` with a bounded, clinician-testable question about excitability and inhibitory feedback. Preserve current links, accessibility and uncertainty tagging. Do not auto-publish, identify any individual or infer a medicine prescription recommendation.
