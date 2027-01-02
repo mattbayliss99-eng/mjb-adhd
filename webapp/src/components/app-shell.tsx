@@ -1,13 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { FOLLOW } from "@/config/nav";
+import { CREATORS, FOLLOW } from "@/config/nav";
 import { DIRECTORY, GROUP_LABELS, GROUP_ORDER } from "@/data/reader-bank";
 import { isCataloguePage, articleByPath } from "@/data/imported";
 import { SessionProvider } from "@/lib/session";
 import { SiteFrame, type SiteLinkProps } from "./site-frame";
 
 function ReaderLink({ href, ...rest }: SiteLinkProps) {
-  if (href === "/research/" || href === "/sources/method/") return <a href={href} {...rest} />;
+  if (href === "/research/" || href === "/sources/method/" || href === CREATORS.to)
+    return <a href={href} {...rest} />;
   if (href === "/explore") return <Link to={href} search={{ topic: "", q: "" }} {...rest} />;
   return <Link to={href} activeOptions={{ exact: href === "/" }} {...rest} />;
 }

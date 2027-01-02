@@ -5,7 +5,7 @@ import { renderWebManifest } from './grok-pwa-shared.mjs';
 const html = path => read('public/'+path+'/index.html','utf8');
 const home = html('research');
 // Verify guide entry points and the six rendered menu assets before building.
-for (const dir of ['research','research/functions','brain','trace','visual-guide','visual-memory','medihacker','console']) {
+for (const dir of ['research','research/functions','brain','trace','visual-guide','visual-memory','medihacker','console','creators']) {
   assert.equal(html(dir).split('src="/mjb-ui/nav.js"').length - 1, 1, dir);
   assert.ok(html(dir).includes('href="/research/frame.css"'), dir);
 }
@@ -25,7 +25,7 @@ assert.equal(manifest.name, 'MJB ADHD');
 for (const icon of manifest.icons) assert.ok(exists('public'+icon.src), icon.src);
 for (const path of ['media/mjb-emblem.jpg','assets/og-share.jpg','favicon.svg','assets/apple-touch-icon.png','research/nav.css','og.jpg']) assert.ok(exists('public/'+path), path);
 assert.deepEqual(manifest,JSON.parse(read('public/site.webmanifest','utf8')));
-for(const dir of ['research','research/functions','brain','trace','visual-memory','visual-guide','medihacker','console','accountability/audit','reader-shell']){
+for(const dir of ['research','research/functions','brain','trace','visual-memory','visual-guide','medihacker','console','creators','accountability/audit','reader-shell']){
   const head = html(dir).split(/<\/head>|<body|<style/)[0];
   assert.equal(head.split('rel="manifest"').length-1,1,dir);
   assert.equal(head.split('rel="apple-touch-icon"').length-1,1,dir);

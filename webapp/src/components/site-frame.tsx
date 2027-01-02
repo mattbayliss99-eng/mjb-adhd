@@ -19,7 +19,7 @@ import {
 import { AlarmWatch } from "./alarm-watch";
 import { DueBanner } from "./due-banner";
 import { companion } from "./companion";
-import { DOCK, GUIDES, NAV_GROUPS, type NavItem } from "@/config/nav";
+import { CREATORS, DOCK, GUIDES, NAV_GROUPS, type NavItem } from "@/config/nav";
 import { useChromeHidden } from "@/hooks/use-chrome";
 import { unlockAudio } from "@/lib/audio";
 import { clearHomeReturn } from "@/lib/place";
@@ -230,7 +230,7 @@ export function SiteFrame({
 
   function navigation(item: NavItem, dock = false) {
     const { to, label, icon: Icon } = item;
-    const current = path === to || (to === "/research/" && guide);
+    const current = path === to || (to === "/research/" && guide && path !== CREATORS.to);
     if (to === "/settings")
       return (
         <button
