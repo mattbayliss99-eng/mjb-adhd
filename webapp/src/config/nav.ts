@@ -8,6 +8,7 @@ import {
   Mail,
   OctagonX,
   SlidersHorizontal,
+  Sparkles,
   Wrench,
   BookOpen,
   type LucideIcon,
@@ -16,8 +17,10 @@ import { linksFor } from "@/config/links";
 
 export type AppTo =
   "/" | "/explore" | "/decks" | "/tools" | "/saved" | "/help" | "/myths" | "/contact" | "/settings";
+export const CREATORS = { to: "/creators/", label: "Creator Spotlight", icon: Sparkles } as const;
+
 export type NavItem = {
-  to: AppTo | "/research/" | "/sources/method/";
+  to: AppTo | "/research/" | "/sources/method/" | typeof CREATORS.to;
   label: string;
   icon: LucideIcon;
 };
@@ -33,6 +36,7 @@ export const NAV_GROUPS: Record<"main" | "menu" | "resources", readonly NavItem[
   main: [home, guides, explore, saved],
   menu: [
     { to: "/decks", label: "Decks", icon: GalleryHorizontal },
+    CREATORS,
     { to: "/help", label: "Help", icon: HeartHandshake },
     { to: "/myths", label: "Bad assumptions", icon: OctagonX },
     { to: "/contact", label: "Follow & contact", icon: Mail },

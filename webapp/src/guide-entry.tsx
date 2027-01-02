@@ -3,15 +3,17 @@
 import { createRoot } from "react-dom/client";
 import { SiteFrame } from "@/components/site-frame";
 import { SessionProvider, usePrefs } from "@/lib/session";
-import { GUIDES } from "@/config/nav";
+import { CREATORS, GUIDES } from "@/config/nav";
 import { unlockAudio } from "@/lib/audio";
 import styles from "./styles.css?inline";
 
 const root = document.documentElement;
 const page = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
 const title =
-  GUIDES.find(({ path }) => path === page)?.name ??
-  (page === "/research/functions/" ? "Everyday functions" : "Interactive guides");
+  page === CREATORS.to
+    ? CREATORS.label
+    : GUIDES.find(({ path }) => path === page)?.name ??
+      (page === "/research/functions/" ? "Everyday functions" : "Interactive guides");
 const host = document.createElement("mjb-navigation");
 const shadow = host.attachShadow({ mode: "open" });
 const css = document.createElement("style");
